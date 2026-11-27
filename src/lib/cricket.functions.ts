@@ -191,11 +191,23 @@ async function load(): Promise<Row[]> {
 let cbCache: { at: number; data: Row[] } | null = null;
 async function lastGoodList(): Promise<Row[]> {
   const backup = await cricbuzzRows();
-  if (backup.length) return backup;
+  const savedRows = cache?.data.length ? cache.data : (await sharedGet<{ at: number; data: Row[] }>("list:current"))?.data ?? [];
+  if (backup.length) return withSavedSchedule(backup, savedRows);
   if (cache?.data.length) return cache.data;
-  const saved = await sharedGet<{ at: number; data: Row[] }>("list:current");
-  if (saved?.data?.length) { cache = { at: Date.now() - TTL + 15_000, data: saved.data }; return saved.data; }
+  if (savedRows.length) { cache = { at: Date.now() - TTL + 15_000, data: savedRows }; return savedRows; }
   return [];
+}
+/** The backup feed only lists current matches; keep the last-good schedule's not-yet-started fixtures so upcoming lists still run weeks ahead. */
+export function withSavedSchedule(backup: Row[], saved: Row[]): Row[] {
+  const now = Date.now();
+  const key = (m: Row) => [m.a.name, m.b.name].sort().join("|");
+  const extra = saved.filter(
+    (m) =>
+      !m.ended &&
+      (m.start ?? 0) > now &&
+      !backup.some((b) => b.id === m.id || (key(b) === key(m) && Math.abs((b.start ?? 0) - (m.start ?? 0)) < 18 * 3600_000)),
+  );
+  return [...backup, ...extra];
 }
 /** Same rows as the primary provider would give, built from Cricbuzz; known fixtures keep their provider id so joined contests still match. */
 async function cricbuzzRows(): Promise<Row[]> {
