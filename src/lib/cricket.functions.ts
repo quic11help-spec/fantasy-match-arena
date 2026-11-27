@@ -178,7 +178,9 @@ async function load(): Promise<Row[]> {
       .filter((m) => !hasBegun(m) && !m.matchEnded && toDate(String(m.dateTimeGMT ?? m.date)).getTime() > Date.now() - 8 * 3600_000);
     for (const m of [...wbbl, ...upcoming]) byId.set(m.id, m);
     for (const m of current) byId.set(m.id, m);
-    const data: Row[] = [...byId.values()].filter(isMain).filter((m) => !isDropped(m)).map(toRow);
+    const freshData: Row[] = [...byId.values()].filter(isMain).filter((m) => !isDropped(m)).map(toRow);
+    // Keep the already-saved 30-day schedule when a provider response temporarily omits a series.
+    const data = withUpcomingWindow(freshData, shared?.data ?? []);
     await markConfirmedLineups(data);
     cache = { at: Date.now(), data };
     await sharedPut("list:current", { at: cache.at, data }, 60_000);
@@ -197,6 +199,20 @@ async function lastGoodList(): Promise<Row[]> {
   if (savedRows.length) { cache = { at: Date.now() - TTL + 15_000, data: savedRows }; return savedRows; }
   return [];
 }
+export const UPCOMING_SCHEDULE_DAYS = 30;
+
+/** Retain saved fixtures inside the next 30 days when a fresh provider reply omits their series. */
+export function withUpcomingWindow(fresh: Row[], saved: Row[], now = Date.now()): Row[] {
+  const until = now + UPCOMING_SCHEDULE_DAYS * 86400_000;
+  const key = (m: Row) => [m.a.name, m.b.name].sort().join("|");
+  const extra = saved.filter((m) => {
+    const start = m.start ?? 0;
+    return !m.ended && m.time !== "Live" && !m.score?.a && !m.score?.b && start > now && start <= until &&
+      !fresh.some((f) => f.id === m.id || (key(f) === key(m) && Math.abs((f.start ?? 0) - start) < 18 * 3600_000));
+  });
+  return [...fresh, ...extra];
+}
+
 /** The backup feed only lists current matches; keep the last-good schedule's not-yet-started fixtures so upcoming lists still run weeks ahead. */
 export function withSavedSchedule(backup: Row[], saved: Row[]): Row[] {
   const now = Date.now();

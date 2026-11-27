@@ -1,5 +1,9 @@
 # Phone comparison
 
+## Current schedule request
+- [ ] Agle 30 din ke upcoming matches backend cache me refresh aur preserve karna.
+- [ ] Admin/home upcoming list me 30-day fixtures verify karna.
+
 ## Current owner screenshot request
 - [x] Add SL-A–IND-A completed reference with T2 rank one ₹950,472 and T1 ₹49, preserving existing records.
 - [x] Apply one-time wallet correction to confirmed total ₹950,570, preserving an idempotent audit receipt.
