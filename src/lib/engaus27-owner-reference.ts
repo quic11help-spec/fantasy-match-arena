@@ -5,6 +5,8 @@ import { ownerRefundTeams } from './owner-refund-teams';
 
 /** Owner-only screenshot presentation (ENG–AUS 27 Nov); frozen settlement payouts stay zero, no wallet credit. */
 export const ENGAUS27_OWNER = { id:'ea271102-7006-4527-8822-000000000027',ownerId:'1a6dc5f3-4f39-49d4-9062-40753f2014b0',winning:1264480,spots:190723,prize:'₹75.26 Lakhs',winningLabel:'₹12.64 Lakhs' };
+/** Same display-only fixture copied to other accounts (7018464090, 9834841643); each copy is a separate contest row. */
+export const ENGAUS27_IDS = new Set([ENGAUS27_OWNER.id,'ea271102-7006-4527-8822-000000000028','ea271102-7006-4527-8822-000000000029']);
 export const ENGAUS27_TIERS: GrowthTier[] = [
  {from:1,to:1,amount:1264480,wasAmount:700000},
  ...([[2,2,320000],[3,3,150000],[4,4,80000],[5,5,40000],[6,6,30000],[16,21,1000],[22,28,800],[29,36,500],[37,45,400],[46,55,300],[56,105,200],[106,209,100],[210,21604,60]] as const).map(([from,to,amount])=>({from,to,amount})),
@@ -29,7 +31,7 @@ export const ENGAUS27_ROSTER:[string,PlayerRole,0|1,number,boolean][]=[
  ['R Meredith','BOWL',1,108,true],
 ];
 export function engaus27OwnerTeam(contestId:string,entry:ContestEntry,sides:[string,string]) {
- if(contestId!==ENGAUS27_OWNER.id || entry.id!=='engaus27-owner-rank-1') return null;
+ if(!ENGAUS27_IDS.has(contestId) || entry.id!=='engaus27-owner-rank-1') return null;
  const captainIndex=5,viceIndex=7;
  const players=ENGAUS27_ROSTER.map(([name,role,side],i)=>({id:`engaus27-p${i}`,name,role,side:sides[side]}));
  const captain=players[captainIndex],vice=players[viceIndex]; if(!captain||!vice) return null;

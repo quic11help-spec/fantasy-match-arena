@@ -1,5 +1,5 @@
 import { SLINDA27_OWNER, SLINDA27_TIERS } from './slinda27-owner-reference';
-import { ENGAUS27_OWNER, ENGAUS27_TIERS } from './engaus27-owner-reference';
+import { ENGAUS27_OWNER, ENGAUS27_TIERS, ENGAUS27_IDS } from './engaus27-owner-reference';
 import { fillTierGaps } from './fill-tier-gaps';
 import { SSWMSW26_IDS, SSWMSW26_TIERS } from './sswmsw26-reference';
 import { ASWSTW26_OWNER, ASWSTW26_TIERS } from './aswstw26-owner-reference';
@@ -243,7 +243,7 @@ export function ownerReferenceTiers(contest: { id: string; private_testing: bool
   return tiers ? fillTierGaps(tiers) as typeof tiers : tiers;
 }
 function rawOwnerReferenceTiers(contest: { id: string; private_testing: boolean }) {
-  if (contest.private_testing && contest.id === ENGAUS27_OWNER.id) return ENGAUS27_TIERS;
+  if (contest.private_testing && ENGAUS27_IDS.has(contest.id)) return ENGAUS27_TIERS;
   if (contest.private_testing && contest.id === SLINDA27_OWNER.id) return SLINDA27_TIERS;
   if (contest.private_testing && contest.id === ASWSTW26_OWNER.id) return ASWSTW26_TIERS;
   if (contest.private_testing && contest.id === MRWBHW25_OWNER.id) return MRWBHW25_TIERS;

@@ -1,5 +1,5 @@
 import { SLINDA27_OWNER } from './slinda27-owner-reference';
-import { ENGAUS27_OWNER } from './engaus27-owner-reference';
+import { ENGAUS27_OWNER, ENGAUS27_IDS } from './engaus27-owner-reference';
 import { SSWMSW26_IDS, SSWMSW26_A } from './sswmsw26-reference';
 import { ASWSTW26_OWNER } from './aswstw26-owner-reference';
 import { MRWBHW25_OWNER } from './mrwbhw25-owner-reference';
@@ -160,7 +160,7 @@ function withEstimatedStanding<T extends ContestResult>(contest: Contest, rows: 
 }
 export function joinedContestSize(contest: Contest) {
   if (contest.private_testing && contest.id === SLINDA27_OWNER.id) return SLINDA27_OWNER.spots;
-  if (contest.private_testing && contest.id === ENGAUS27_OWNER.id) return ENGAUS27_OWNER.spots;
+  if (contest.private_testing && ENGAUS27_IDS.has(contest.id)) return ENGAUS27_OWNER.spots;
   if (contest.private_testing && SSWMSW26_IDS.has(contest.id)) return SSWMSW26_A.spots;
   if (contest.private_testing && contest.id === ASWSTW26_OWNER.id) return ASWSTW26_OWNER.spots;
   if (contest.private_testing && contest.id === MRWBHW25_OWNER.id) return MRWBHW25_OWNER.spots;
