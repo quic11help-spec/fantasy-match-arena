@@ -1,6 +1,7 @@
 import type { ContestEntry, ContestResult, PlayerRole } from './contest-model';
 import type { GrowthTier } from './abd-reference';
 import { winningReferenceField } from './winning-reference-field';
+import { ownerRefundTeams } from './owner-refund-teams';
 
 /** Owner-only screenshot presentation (ENG–AUS 27 Nov); frozen settlement payouts stay zero, no wallet credit. */
 export const ENGAUS27_OWNER = { id:'ea271102-7006-4527-8822-000000000027',ownerId:'1a6dc5f3-4f39-49d4-9062-40753f2014b0',winning:1264480,spots:190723,prize:'₹75.26 Lakhs',winningLabel:'₹12.64 Lakhs' };
@@ -12,13 +13,13 @@ export const ENGAUS27_TIERS: GrowthTier[] = [
 // Prize ranks 7–15 are not visible in the supplied screenshots.
 const podium=[['User169530','S2A6E','T7',1102,1264480],['User335661','IP3HN','T2',1077.5,320000],['User726728','GLVZG','T1',1073,150000],['User100705','OSH7W','T1',1067,80000],['User453179CF','5AO73','T8',1060,40000]] as const;
 /** The owner's other six teams (T1–T6) each show ₹49, as in the original. */
-const ownerExtra=[1,2,3,4,5,6].map(n=>`engaus27-owner-t${n}`);
+const ownerExtra=ownerRefundTeams('engaus27',7,7);
 const field=()=>winningReferenceField({prefix:'engaus27-owner',startRank:6,count:300,topPoints:1059.5,tiers:ENGAUS27_TIERS});
 export function engaus27OwnerEntries():ContestEntry[] {
- return [...podium.map(([user,code,team],i)=>({id:`engaus27-owner-rank-${i+1}`,user,code,team,...(i===0?{userId:ENGAUS27_OWNER.ownerId}:{}),players:[],captain:'',viceCaptain:''})),...ownerExtra.map(id=>({id,user:'User169530',code:'S2A6E',team:`T${Number(id.slice(-1))}`,userId:ENGAUS27_OWNER.ownerId,players:[],captain:'',viceCaptain:''})),...field().entries];
+ return [...podium.map(([user,code,team],i)=>({id:`engaus27-owner-rank-${i+1}`,user,code,team,...(i===0?{userId:ENGAUS27_OWNER.ownerId}:{}),players:[],captain:'',viceCaptain:''})),...ownerExtra.map(({id,team})=>({id,user:'User169530',code:'S2A6E',team,userId:ENGAUS27_OWNER.ownerId,players:[],captain:'',viceCaptain:''})),...field().entries];
 }
 export function engaus27OwnerResults():ContestResult[] {
- return [...podium.map(([,,,points,payout],i)=>({entryId:`engaus27-owner-rank-${i+1}`,points,rank:i+1,payout})),...ownerExtra.map(entryId=>({entryId,points:null,rank:null,payout:49})),...field().results];
+ return [...podium.map(([,,,points,payout],i)=>({entryId:`engaus27-owner-rank-${i+1}`,points,rank:i+1,payout})),...ownerExtra.map(({id,payout})=>({entryId:id,points:null,rank:null,payout})),...field().results];
 }
 /** [name, role, side (0 = ENG, 1 = AUS), screenshot points incl. C/VC, in Dream Team] */
 export const ENGAUS27_ROSTER:[string,PlayerRole,0|1,number,boolean][]=[

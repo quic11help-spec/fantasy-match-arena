@@ -37,3 +37,4 @@
 - Prediction markets carry optional options (Match Winner teams/DRAW, keys o1..o9) read through marketOptions; place_prediction takes odds from the saved option and settle_prediction accepts an option key, so one wallet path serves YES/NO and team picks. Original cards come from src/data/reference-predictions.json (scripts/sync_reference_predictions.py) and are inserted without overwriting saved odds.
 - Prediction cards read saved markets first and run ensurePredictionMarkets in the background (awaited only when no open market exists), so the screen never waits on market creation.
 - When the main cricket provider is down, the backup live feed is merged with the last-good schedule's not-started fixtures (withSavedSchedule), so upcoming lists and the admin match picker still run weeks ahead.
+- Owner screenshot fixtures list non-winning owner teams through ownerRefundTeams (every team read, stable mixed order, fixed ₹49 display refund); never wallet credit.
