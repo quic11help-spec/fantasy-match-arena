@@ -31,3 +31,4 @@ dist-ssr
 *.sln
 *.sw?
 .reference-session.json
+.our-session.json
