@@ -23,3 +23,4 @@
 - [ ] Users: pehle OTP login par purane profile se jodna
 - [ ] APITXT_API_KEY, CRICKETDATA_API_KEY secrets
 - [ ] Publish ke baad custom domain jodna
+- [ ] Saare logo/banner/photos/fonts naye project me upload karna, report dena
