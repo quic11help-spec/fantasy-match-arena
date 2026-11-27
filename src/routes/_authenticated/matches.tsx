@@ -60,7 +60,8 @@ function AllMatches() {
   const far = (m: Match) => !!m.start && m.start - Date.now() > 48 * 3600_000;
   const leagues = [...new Set(list.map((m) => m.league))];
   const visible = list.filter((m) => !series || m.league === series);
-  if (order === "Starting Soon") visible.sort((a, b) => (a.start ?? 0) - (b.start ?? 0));
+  // Upcoming fixtures always show date-wise (soonest first), whatever order tab is open.
+  visible.sort((a, b) => (a.start ?? 0) - (b.start ?? 0));
   return (
     <div className="min-h-screen bg-paper pb-24 font-roboto">
       <TopHeader />

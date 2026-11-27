@@ -1429,7 +1429,10 @@ function LiveBoardSettings() {
     })
     .sort(
       (x, y) =>
-        Number(y.time === "Live") - Number(x.time === "Live") || (y.start ?? 0) - (x.start ?? 0),
+        // Live first, then upcoming soonest-first, then completed newest-first.
+        Number(y.time === "Live") - Number(x.time === "Live") ||
+        Number(done.includes(x)) - Number(done.includes(y)) ||
+        (done.includes(x) ? (y.start ?? 0) - (x.start ?? 0) : (x.start ?? 0) - (y.start ?? 0)),
     );
   const [mk, setMk] = useState("");
   const [f, setF] = useState<LiveBoard | null>(null);
