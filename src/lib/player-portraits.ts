@@ -221,6 +221,11 @@ export function playerPortrait(name: string, playerId?: string) {
   return playerPhoto(resolvePortrait(name, playerId));
 }
 function resolvePortrait(name: string, playerId?: string) {
+  if (playerId?.startsWith('engaus27-p')) {
+    // Reuse the same original faces from earlier ENG–AUS screenshots; M Owen, J Coles and J Davies have none yet.
+    const file = ({ 'J Cox': 'auseng15-players/j-cox', 'S Harper': 'auseng21-players/s-harper', 'M Marsh': 'engaus24-players/m-marsh', 'A Donald': 'engaus24-players/a-donald-clean', 'S Curran': 'engaus24-players/s-curran', 'J Overton': 'engaus24-rank2-players/j-overton', 'L Dawson': 'auseng21-players/l-dawson', 'R Meredith': 'engaus24-players/r-meredith' } as Record<string, string>)[name];
+    return file ? allArt[`../assets/${file}.png.asset.json`]?.default.url : undefined;
+  }
   if (playerId?.startsWith('slinda27-p')) return slinda27Art[`../assets/slinda27-players/${name.toLowerCase().replaceAll(' ', '-')}.png.asset.json`]?.default.url;
   if (playerId?.startsWith('sswmsw26-p')) {
     // The supplied original shows silhouettes for Stalenberg, McKenna, Day and Prestwidge.
