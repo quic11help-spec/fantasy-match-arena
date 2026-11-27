@@ -1,0 +1,55 @@
+/* Shared source-measured geometry, limited to the five native replicas. */
+.om.native-matched, .om.native-matched .font-mont { font-family: var(--native-font); }
+.om.native-matched .come-topbar, .om.native-matched .come-category-bar { font-family: var(--font-mont); }
+:is(.om.native-matched, .sa) .come-topbar { height: 62px; }
+:is(.om.native-matched, .sa) .come-category-bar { height: 55px; min-height: 55px; padding-block: 0; top: 62px; }
+:is(.om.native-matched, .sa) .come-category-bar > a { position: relative; height: 56px; gap: 0; }
+:is(.om.native-matched, .sa) .come-category-bar > a > span:first-child { position: absolute; top: 0; width: 43px; height: 43px; }
+:is(.om.native-matched, .sa) .come-category-bar > a > span:first-child img { width: 43px; height: 43px; }
+:is(.om.native-matched, .sa) .come-category-bar > a > span:last-child { position: absolute; top: 35px; font-size: 11px; line-height: 15px; }
+.om.native-matched .om-panel { padding: 15px 10px; }
+.om.native-matched .om-amount { margin-top: 15px; }
+.om.native-matched .om-label { margin-top: 15px; line-height: 14px; }
+.om.native-matched .om-tabs { padding: 2px; margin-top: 15px; }
+.om.native-matched .om-tabs button { height: 36px; padding-top: 2px; }
+/* Busy round: source dims the whole bet panel and swaps the Bet label for a spinner. */
+.om.native-matched .om-panel.is-busy > :not(.om-bet) { opacity: 0.5; pointer-events: none; }
+.om.native-matched .om-bet:disabled { opacity: 0.35; }
+.om.native-matched .om-bet img { width: 23px; height: 23px; }
+/* Source original-button press feedback: active:scale-90. */
+.om.native-matched .om-bet, .om.native-matched .om-amount button { transition: transform 0.15s; }
+.om.native-matched .om-bet:active, .om.native-matched .om-amount button:active { transform: scale(0.9); }
+/* Source game info card: 16px/600 title with help icon, RTP 99.00% in gold, chevron. */
+.om.native-matched .od-info { margin: 18px 12px 0; padding: 14px 10px; }
+.om.native-matched .od-info b { display: flex; align-items: center; gap: 6px; font-size: 16px; line-height: 19px; font-weight: 600; }
+.om.native-matched .od-info b button { width: 16px; height: 16px; color: var(--night-tertiary); }
+.om.native-matched .od-info span { margin-top: 10px; font-size: 12px; line-height: 15px; color: var(--night-secondary); }
+.om.native-matched .od-info > p { font-size: 16px; font-weight: 600; }
+.om.native-matched .od-info em { color: #ffc600; }
+/* Source My Bets: 14px title, blue row-count picker, 40px rows in a card. */
+.om.native-matched .od-hist { margin: 24px 12px 0; padding: 0; background: none; }
+.om.native-matched .od-hist-head { display: flex; align-items: center; justify-content: space-between; height: 18px; }
+.om.native-matched .od-hist-title { margin: 0; font-size: 14px; font-weight: 600; color: #fff; }
+.om.native-matched .od-hist-head select { appearance: none; background: none; border: 0; padding-right: 14px; font-size: 13px; font-weight: 500; color: #00bbff; }
+.om.native-matched .od-hist-head label { position: relative; display: flex; align-items: center; }
+.om.native-matched .od-hist-head label svg { position: absolute; right: 0; width: 12px; height: 12px; color: #00bbff; pointer-events: none; }
+.om.native-matched .od-hist-card { margin-top: 14px; padding: 0 10px 4px; border-radius: 10px; background: var(--game-panel); }
+.om.native-matched .od-hist-cols, .om.native-matched .od-hist-row { display: grid; grid-template-columns: 130px 80px 1fr; align-items: center; font-size: 12px; font-weight: 500; }
+.om.native-matched .od-hist-cols { height: 40px; color: var(--night-secondary); border-bottom: 1px solid var(--night-line); }
+.om.native-matched .od-hist-cols span:last-child, .om.native-matched .od-hist-row > :last-child { justify-self: end; }
+.om.native-matched .od-hist-row { height: 40px; padding: 0; border: 0; color: var(--night-tertiary); }
+.om.native-matched .od-hist-row > span:first-child { display: flex; align-items: center; gap: 6px; }
+.om.native-matched .od-hist-row > span:first-child svg { width: 12px; height: 12px; color: #fff; }
+.om.native-matched .od-hist-row b { display: flex; align-items: center; gap: 5px; font-weight: 500; color: var(--night-tertiary); }
+.om.native-matched .od-hist-row b.win { color: #14cc24; }
+.om.native-matched .od-hist-row b > svg { width: 14px; height: 14px; color: var(--night-tertiary); }
+.om.native-matched .od-hist-empty { padding: 28px 0; text-align: center; font-size: 12px; color: var(--night-tertiary); }
+
+/* Source ½ / x2 keep their dark field on hover and after a tap (no highlighted state). */
+.om.native-matched .om-amount button:hover, .om.native-matched .om-amount button:focus-visible { background: transparent; color: var(--game-muted); }
+
+/* Source bet-result scroller: 60x31 pills, 13px/600, gap 13px, right-aligned 25px below the bar, newest on the right. */
+.om.native-matched .om-recent { position: absolute; top: 25px; left: 17px; right: 17px; z-index: 2; display: flex; justify-content: flex-end; gap: 13px; overflow: hidden; pointer-events: none; }
+.om.native-matched .om-recent span { flex: 0 0 auto; width: 60px; height: 31px; border-radius: 31px; text-align: center; line-height: 31px; font-size: 13px; font-weight: 600; color: var(--night-secondary); background: rgb(0 0 0 / 0.4); animation: om-recent-in 0.3s ease-out; }
+.om.native-matched .om-recent span.win { color: #fff; background: #14cb23; text-shadow: -1px -1px 0 rgb(17 110 8 / 0.4), 1px -1px 0 rgb(17 110 8 / 0.4), -1px 1px 0 rgb(17 110 8 / 0.4), 1px 1px 0 rgb(17 110 8 / 0.4); }
+@keyframes om-recent-in { from { opacity: 0; transform: translateX(30px); } }

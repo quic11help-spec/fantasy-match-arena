@@ -1,0 +1,34 @@
+.om.native-dice { background: var(--native-base); }
+.native-dice-stage { position: relative; padding: 82px 0 20px; }
+.native-dice-stage::before { content: ""; position: absolute; inset: 0 0 auto; height: 154px; background: var(--native-cap-gradient); pointer-events: none; }
+.om.native-dice .native-dice-stage .od-card { width: calc(100% - 24px); max-width: 400px; min-height: 0; aspect-ratio: 720 / 570; padding: 0; margin: 0 auto; }
+.om.native-dice .native-dice-stage .od-card > :not(.od-frame-art) { position: absolute; }
+.om.native-dice .od-stats { top: 28px; left: 10px; right: 10px; height: 43px; align-items: center; }
+.om.native-dice .od-stats > div { gap: 6px; border: 0; position: relative; }
+.om.native-dice .od-stats > div + div::before { content: ""; position: absolute; left: 0; top: 10px; width: 1px; height: 19px; background: var(--game-border); }
+.om.native-dice .od-stats span { font-size: 13px; line-height: 13px; }
+.om.native-dice .od-stats b { font-size: 15px; line-height: 22.5px; }
+.om.native-dice .od-target { top: 87px; left: 24px; right: 24px; margin: 0; font-size: 34px; gap: 5px; }
+.om.native-dice .od-target input { font-size: 34px; line-height: 51px; width: 124px; }
+.om.native-dice .od-edit { position: absolute; right: 14px; width: 32px; height: 32px; padding: 7px; }
+.om.native-dice .od-edit img { width: 18px; height: 19px; }
+.om.native-dice .od-scale { top: 167px; left: 38px; right: 38px; margin: 0; line-height: 18px; font-weight: 600; }
+.om.native-dice .od-scale span { position: relative; min-width: 12px; text-align: center; }
+.om.native-dice .od-scale img { position: absolute; top: 24px; left: 50%; transform: translateX(-50%); width: 12px; height: 8px; }
+.om.native-dice .od-slider { top: 199px; left: 28px; right: 28px; height: 20px; margin: 0; border: 5px solid var(--native-dice-rail); background: var(--game-field); }
+.om.native-dice .od-slider::before { content: ""; position: absolute; inset: 0 0 0 var(--p); background: var(--native-dice-track); border-radius: inherit; pointer-events: none; }
+.om.native-dice .od-slider[data-over="false"]::before { inset: 0 calc(100% - var(--p)) 0 0; }
+.om.native-dice .od-mode { font-size: 13px; font-weight: 600; gap: 5px; }
+.om.native-dice .od-mode svg { width: 16px; height: 16px; }
+.om.native-dice .od-panel { margin-top: 0; }
+/* Source result hexagon: 67px art, slides 0.3s to the roll, pops (scale 1.1) for 0.5s, fades after a few seconds. */
+.om.native-dice .od-slider { background: rgb(178 214 255 / 0.06); }
+.om.native-dice .od-result { position: absolute; bottom: calc(50% + 18px); width: 0; z-index: 5; pointer-events: none; transition: left 0.3s; }
+.om.native-dice .od-result-hex { position: relative; width: 67px; transform: translateX(-50%); transform-origin: center bottom; transition: opacity 0.3s, transform 0.3s; animation: od-result-pop 0.5s; }
+.om.native-dice .od-result-hex.is-hidden { opacity: 0; transform: translateX(-50%) scale(0.8); }
+.om.native-dice .od-result-hex img { display: block; width: 67px; height: auto; filter: drop-shadow(0 0 3px rgb(25 25 25 / 0.1)); }
+.om.native-dice .od-result-hex b { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 15px; font-weight: 700; text-shadow: 0 1px 0 #fff; }
+.om.native-dice .od-result-hex b.win { color: rgb(2 173 16); }
+.om.native-dice .od-result-hex b.lose { color: #f2412c; }
+@keyframes od-result-pop { 50% { transform: translateX(-50%) scale(1.1); } }
+.om.native-dice .od-mode { color: #fff; }

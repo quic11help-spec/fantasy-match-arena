@@ -10,33 +10,489 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as PlayerPhotoRouteImport } from './routes/player-photo'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as AuthenticatedAccountRouteImport } from './routes/_authenticated/account'
+import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
+import { Route as AuthenticatedCasinoRouteImport } from './routes/_authenticated/casino'
+import { Route as AuthenticatedCompletedRouteImport } from './routes/_authenticated/completed'
+import { Route as AuthenticatedContestRouteImport } from './routes/_authenticated/contest'
+import { Route as AuthenticatedDepositRouteImport } from './routes/_authenticated/deposit'
+import { Route as AuthenticatedDepositCryptoRouteImport } from './routes/_authenticated/deposit-crypto'
+import { Route as AuthenticatedExploreRouteImport } from './routes/_authenticated/explore'
+import { Route as AuthenticatedFantasyRecordRouteImport } from './routes/_authenticated/fantasy-record'
+import { Route as AuthenticatedGameHistoryRouteImport } from './routes/_authenticated/game-history'
+import { Route as AuthenticatedGamesRouteImport } from './routes/_authenticated/games'
+import { Route as AuthenticatedHelpRouteImport } from './routes/_authenticated/help'
+import { Route as AuthenticatedHomeRouteImport } from './routes/_authenticated/home'
+import { Route as AuthenticatedLiveRouteImport } from './routes/_authenticated/live'
+import { Route as AuthenticatedLiveMatchesRouteImport } from './routes/_authenticated/live-matches'
+import { Route as AuthenticatedMatchRouteImport } from './routes/_authenticated/match'
+import { Route as AuthenticatedMatchesRouteImport } from './routes/_authenticated/matches'
+import { Route as AuthenticatedMyMatchesRouteImport } from './routes/_authenticated/my-matches'
+import { Route as AuthenticatedPayRouteImport } from './routes/_authenticated/pay'
+import { Route as AuthenticatedPointsRouteImport } from './routes/_authenticated/points'
+import { Route as AuthenticatedPredictionsRouteImport } from './routes/_authenticated/predictions'
+import { Route as AuthenticatedPromosRouteImport } from './routes/_authenticated/promos'
+import { Route as AuthenticatedRaceRouteImport } from './routes/_authenticated/race'
+import { Route as AuthenticatedReferRouteImport } from './routes/_authenticated/refer'
+import { Route as AuthenticatedRewardsRouteImport } from './routes/_authenticated/rewards'
+import { Route as AuthenticatedSportsRouteImport } from './routes/_authenticated/sports'
+import { Route as AuthenticatedSupportRouteImport } from './routes/_authenticated/support'
+import { Route as AuthenticatedTeamRouteImport } from './routes/_authenticated/team'
+import { Route as AuthenticatedTransactionsRouteImport } from './routes/_authenticated/transactions'
+import { Route as AuthenticatedVipRouteImport } from './routes/_authenticated/vip'
+import { Route as AuthenticatedWithdrawRouteImport } from './routes/_authenticated/withdraw'
+import { Route as AuthenticatedCasinoPlayGameRouteImport } from './routes/_authenticated/casino_.play.$game'
+import { Route as AuthenticatedGamesPlayGameRouteImport } from './routes/_authenticated/games.play.$game'
+import { Route as ApiPublicJobsAutoCompleteRouteImport } from './routes/api/public/jobs/auto-complete'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlayerPhotoRoute = PlayerPhotoRouteImport.update({
+  id: '/player-photo',
+  path: '/player-photo',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedAccountRoute = AuthenticatedAccountRouteImport.update({
+  id: '/account',
+  path: '/account',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedCasinoRoute = AuthenticatedCasinoRouteImport.update({
+  id: '/casino',
+  path: '/casino',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedCompletedRoute = AuthenticatedCompletedRouteImport.update({
+  id: '/completed',
+  path: '/completed',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedContestRoute = AuthenticatedContestRouteImport.update({
+  id: '/contest',
+  path: '/contest',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedDepositRoute = AuthenticatedDepositRouteImport.update({
+  id: '/deposit',
+  path: '/deposit',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedDepositCryptoRoute =
+  AuthenticatedDepositCryptoRouteImport.update({
+    id: '/deposit-crypto',
+    path: '/deposit-crypto',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedExploreRoute = AuthenticatedExploreRouteImport.update({
+  id: '/explore',
+  path: '/explore',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedFantasyRecordRoute =
+  AuthenticatedFantasyRecordRouteImport.update({
+    id: '/fantasy-record',
+    path: '/fantasy-record',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedGameHistoryRoute =
+  AuthenticatedGameHistoryRouteImport.update({
+    id: '/game-history',
+    path: '/game-history',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedGamesRoute = AuthenticatedGamesRouteImport.update({
+  id: '/games',
+  path: '/games',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedHelpRoute = AuthenticatedHelpRouteImport.update({
+  id: '/help',
+  path: '/help',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedHomeRoute = AuthenticatedHomeRouteImport.update({
+  id: '/home',
+  path: '/home',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedLiveRoute = AuthenticatedLiveRouteImport.update({
+  id: '/live',
+  path: '/live',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedLiveMatchesRoute =
+  AuthenticatedLiveMatchesRouteImport.update({
+    id: '/live-matches',
+    path: '/live-matches',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedMatchRoute = AuthenticatedMatchRouteImport.update({
+  id: '/match',
+  path: '/match',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedMatchesRoute = AuthenticatedMatchesRouteImport.update({
+  id: '/matches',
+  path: '/matches',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedMyMatchesRoute = AuthenticatedMyMatchesRouteImport.update({
+  id: '/my-matches',
+  path: '/my-matches',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedPayRoute = AuthenticatedPayRouteImport.update({
+  id: '/pay',
+  path: '/pay',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedPointsRoute = AuthenticatedPointsRouteImport.update({
+  id: '/points',
+  path: '/points',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedPredictionsRoute =
+  AuthenticatedPredictionsRouteImport.update({
+    id: '/predictions',
+    path: '/predictions',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedPromosRoute = AuthenticatedPromosRouteImport.update({
+  id: '/promos',
+  path: '/promos',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedRaceRoute = AuthenticatedRaceRouteImport.update({
+  id: '/race',
+  path: '/race',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedReferRoute = AuthenticatedReferRouteImport.update({
+  id: '/refer',
+  path: '/refer',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedRewardsRoute = AuthenticatedRewardsRouteImport.update({
+  id: '/rewards',
+  path: '/rewards',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedSportsRoute = AuthenticatedSportsRouteImport.update({
+  id: '/sports',
+  path: '/sports',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedSupportRoute = AuthenticatedSupportRouteImport.update({
+  id: '/support',
+  path: '/support',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedTeamRoute = AuthenticatedTeamRouteImport.update({
+  id: '/team',
+  path: '/team',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedTransactionsRoute =
+  AuthenticatedTransactionsRouteImport.update({
+    id: '/transactions',
+    path: '/transactions',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedVipRoute = AuthenticatedVipRouteImport.update({
+  id: '/vip',
+  path: '/vip',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedWithdrawRoute = AuthenticatedWithdrawRouteImport.update({
+  id: '/withdraw',
+  path: '/withdraw',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedCasinoPlayGameRoute =
+  AuthenticatedCasinoPlayGameRouteImport.update({
+    id: '/casino_/play/$game',
+    path: '/casino/play/$game',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedGamesPlayGameRoute =
+  AuthenticatedGamesPlayGameRouteImport.update({
+    id: '/play/$game',
+    path: '/play/$game',
+    getParentRoute: () => AuthenticatedGamesRoute,
+  } as any)
+const ApiPublicJobsAutoCompleteRoute =
+  ApiPublicJobsAutoCompleteRouteImport.update({
+    id: '/api/public/jobs/auto-complete',
+    path: '/api/public/jobs/auto-complete',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/player-photo': typeof PlayerPhotoRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/account': typeof AuthenticatedAccountRoute
+  '/admin': typeof AuthenticatedAdminRoute
+  '/casino': typeof AuthenticatedCasinoRoute
+  '/completed': typeof AuthenticatedCompletedRoute
+  '/contest': typeof AuthenticatedContestRoute
+  '/deposit': typeof AuthenticatedDepositRoute
+  '/deposit-crypto': typeof AuthenticatedDepositCryptoRoute
+  '/explore': typeof AuthenticatedExploreRoute
+  '/fantasy-record': typeof AuthenticatedFantasyRecordRoute
+  '/game-history': typeof AuthenticatedGameHistoryRoute
+  '/games': typeof AuthenticatedGamesRouteWithChildren
+  '/help': typeof AuthenticatedHelpRoute
+  '/home': typeof AuthenticatedHomeRoute
+  '/live': typeof AuthenticatedLiveRoute
+  '/live-matches': typeof AuthenticatedLiveMatchesRoute
+  '/match': typeof AuthenticatedMatchRoute
+  '/matches': typeof AuthenticatedMatchesRoute
+  '/my-matches': typeof AuthenticatedMyMatchesRoute
+  '/pay': typeof AuthenticatedPayRoute
+  '/points': typeof AuthenticatedPointsRoute
+  '/predictions': typeof AuthenticatedPredictionsRoute
+  '/promos': typeof AuthenticatedPromosRoute
+  '/race': typeof AuthenticatedRaceRoute
+  '/refer': typeof AuthenticatedReferRoute
+  '/rewards': typeof AuthenticatedRewardsRoute
+  '/sports': typeof AuthenticatedSportsRoute
+  '/support': typeof AuthenticatedSupportRoute
+  '/team': typeof AuthenticatedTeamRoute
+  '/transactions': typeof AuthenticatedTransactionsRoute
+  '/vip': typeof AuthenticatedVipRoute
+  '/withdraw': typeof AuthenticatedWithdrawRoute
+  '/casino/play/$game': typeof AuthenticatedCasinoPlayGameRoute
+  '/games/play/$game': typeof AuthenticatedGamesPlayGameRoute
+  '/api/public/jobs/auto-complete': typeof ApiPublicJobsAutoCompleteRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/player-photo': typeof PlayerPhotoRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/account': typeof AuthenticatedAccountRoute
+  '/admin': typeof AuthenticatedAdminRoute
+  '/casino': typeof AuthenticatedCasinoRoute
+  '/completed': typeof AuthenticatedCompletedRoute
+  '/contest': typeof AuthenticatedContestRoute
+  '/deposit': typeof AuthenticatedDepositRoute
+  '/deposit-crypto': typeof AuthenticatedDepositCryptoRoute
+  '/explore': typeof AuthenticatedExploreRoute
+  '/fantasy-record': typeof AuthenticatedFantasyRecordRoute
+  '/game-history': typeof AuthenticatedGameHistoryRoute
+  '/games': typeof AuthenticatedGamesRouteWithChildren
+  '/help': typeof AuthenticatedHelpRoute
+  '/home': typeof AuthenticatedHomeRoute
+  '/live': typeof AuthenticatedLiveRoute
+  '/live-matches': typeof AuthenticatedLiveMatchesRoute
+  '/match': typeof AuthenticatedMatchRoute
+  '/matches': typeof AuthenticatedMatchesRoute
+  '/my-matches': typeof AuthenticatedMyMatchesRoute
+  '/pay': typeof AuthenticatedPayRoute
+  '/points': typeof AuthenticatedPointsRoute
+  '/predictions': typeof AuthenticatedPredictionsRoute
+  '/promos': typeof AuthenticatedPromosRoute
+  '/race': typeof AuthenticatedRaceRoute
+  '/refer': typeof AuthenticatedReferRoute
+  '/rewards': typeof AuthenticatedRewardsRoute
+  '/sports': typeof AuthenticatedSportsRoute
+  '/support': typeof AuthenticatedSupportRoute
+  '/team': typeof AuthenticatedTeamRoute
+  '/transactions': typeof AuthenticatedTransactionsRoute
+  '/vip': typeof AuthenticatedVipRoute
+  '/withdraw': typeof AuthenticatedWithdrawRoute
+  '/casino/play/$game': typeof AuthenticatedCasinoPlayGameRoute
+  '/games/play/$game': typeof AuthenticatedGamesPlayGameRoute
+  '/api/public/jobs/auto-complete': typeof ApiPublicJobsAutoCompleteRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/player-photo': typeof PlayerPhotoRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/_authenticated/account': typeof AuthenticatedAccountRoute
+  '/_authenticated/admin': typeof AuthenticatedAdminRoute
+  '/_authenticated/casino': typeof AuthenticatedCasinoRoute
+  '/_authenticated/completed': typeof AuthenticatedCompletedRoute
+  '/_authenticated/contest': typeof AuthenticatedContestRoute
+  '/_authenticated/deposit': typeof AuthenticatedDepositRoute
+  '/_authenticated/deposit-crypto': typeof AuthenticatedDepositCryptoRoute
+  '/_authenticated/explore': typeof AuthenticatedExploreRoute
+  '/_authenticated/fantasy-record': typeof AuthenticatedFantasyRecordRoute
+  '/_authenticated/game-history': typeof AuthenticatedGameHistoryRoute
+  '/_authenticated/games': typeof AuthenticatedGamesRouteWithChildren
+  '/_authenticated/help': typeof AuthenticatedHelpRoute
+  '/_authenticated/home': typeof AuthenticatedHomeRoute
+  '/_authenticated/live': typeof AuthenticatedLiveRoute
+  '/_authenticated/live-matches': typeof AuthenticatedLiveMatchesRoute
+  '/_authenticated/match': typeof AuthenticatedMatchRoute
+  '/_authenticated/matches': typeof AuthenticatedMatchesRoute
+  '/_authenticated/my-matches': typeof AuthenticatedMyMatchesRoute
+  '/_authenticated/pay': typeof AuthenticatedPayRoute
+  '/_authenticated/points': typeof AuthenticatedPointsRoute
+  '/_authenticated/predictions': typeof AuthenticatedPredictionsRoute
+  '/_authenticated/promos': typeof AuthenticatedPromosRoute
+  '/_authenticated/race': typeof AuthenticatedRaceRoute
+  '/_authenticated/refer': typeof AuthenticatedReferRoute
+  '/_authenticated/rewards': typeof AuthenticatedRewardsRoute
+  '/_authenticated/sports': typeof AuthenticatedSportsRoute
+  '/_authenticated/support': typeof AuthenticatedSupportRoute
+  '/_authenticated/team': typeof AuthenticatedTeamRoute
+  '/_authenticated/transactions': typeof AuthenticatedTransactionsRoute
+  '/_authenticated/vip': typeof AuthenticatedVipRoute
+  '/_authenticated/withdraw': typeof AuthenticatedWithdrawRoute
+  '/_authenticated/casino_/play/$game': typeof AuthenticatedCasinoPlayGameRoute
+  '/_authenticated/games/play/$game': typeof AuthenticatedGamesPlayGameRoute
+  '/api/public/jobs/auto-complete': typeof ApiPublicJobsAutoCompleteRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/player-photo'
+    | '/sitemap.xml'
+    | '/account'
+    | '/admin'
+    | '/casino'
+    | '/completed'
+    | '/contest'
+    | '/deposit'
+    | '/deposit-crypto'
+    | '/explore'
+    | '/fantasy-record'
+    | '/game-history'
+    | '/games'
+    | '/help'
+    | '/home'
+    | '/live'
+    | '/live-matches'
+    | '/match'
+    | '/matches'
+    | '/my-matches'
+    | '/pay'
+    | '/points'
+    | '/predictions'
+    | '/promos'
+    | '/race'
+    | '/refer'
+    | '/rewards'
+    | '/sports'
+    | '/support'
+    | '/team'
+    | '/transactions'
+    | '/vip'
+    | '/withdraw'
+    | '/casino/play/$game'
+    | '/games/play/$game'
+    | '/api/public/jobs/auto-complete'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/player-photo'
+    | '/sitemap.xml'
+    | '/account'
+    | '/admin'
+    | '/casino'
+    | '/completed'
+    | '/contest'
+    | '/deposit'
+    | '/deposit-crypto'
+    | '/explore'
+    | '/fantasy-record'
+    | '/game-history'
+    | '/games'
+    | '/help'
+    | '/home'
+    | '/live'
+    | '/live-matches'
+    | '/match'
+    | '/matches'
+    | '/my-matches'
+    | '/pay'
+    | '/points'
+    | '/predictions'
+    | '/promos'
+    | '/race'
+    | '/refer'
+    | '/rewards'
+    | '/sports'
+    | '/support'
+    | '/team'
+    | '/transactions'
+    | '/vip'
+    | '/withdraw'
+    | '/casino/play/$game'
+    | '/games/play/$game'
+    | '/api/public/jobs/auto-complete'
+  id:
+    | '__root__'
+    | '/'
+    | '/_authenticated'
+    | '/player-photo'
+    | '/sitemap.xml'
+    | '/_authenticated/account'
+    | '/_authenticated/admin'
+    | '/_authenticated/casino'
+    | '/_authenticated/completed'
+    | '/_authenticated/contest'
+    | '/_authenticated/deposit'
+    | '/_authenticated/deposit-crypto'
+    | '/_authenticated/explore'
+    | '/_authenticated/fantasy-record'
+    | '/_authenticated/game-history'
+    | '/_authenticated/games'
+    | '/_authenticated/help'
+    | '/_authenticated/home'
+    | '/_authenticated/live'
+    | '/_authenticated/live-matches'
+    | '/_authenticated/match'
+    | '/_authenticated/matches'
+    | '/_authenticated/my-matches'
+    | '/_authenticated/pay'
+    | '/_authenticated/points'
+    | '/_authenticated/predictions'
+    | '/_authenticated/promos'
+    | '/_authenticated/race'
+    | '/_authenticated/refer'
+    | '/_authenticated/rewards'
+    | '/_authenticated/sports'
+    | '/_authenticated/support'
+    | '/_authenticated/team'
+    | '/_authenticated/transactions'
+    | '/_authenticated/vip'
+    | '/_authenticated/withdraw'
+    | '/_authenticated/casino_/play/$game'
+    | '/_authenticated/games/play/$game'
+    | '/api/public/jobs/auto-complete'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  PlayerPhotoRoute: typeof PlayerPhotoRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  ApiPublicJobsAutoCompleteRoute: typeof ApiPublicJobsAutoCompleteRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +504,358 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/player-photo': {
+      id: '/player-photo'
+      path: '/player-photo'
+      fullPath: '/player-photo'
+      preLoaderRoute: typeof PlayerPhotoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/account': {
+      id: '/_authenticated/account'
+      path: '/account'
+      fullPath: '/account'
+      preLoaderRoute: typeof AuthenticatedAccountRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/admin': {
+      id: '/_authenticated/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AuthenticatedAdminRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/casino': {
+      id: '/_authenticated/casino'
+      path: '/casino'
+      fullPath: '/casino'
+      preLoaderRoute: typeof AuthenticatedCasinoRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/completed': {
+      id: '/_authenticated/completed'
+      path: '/completed'
+      fullPath: '/completed'
+      preLoaderRoute: typeof AuthenticatedCompletedRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/contest': {
+      id: '/_authenticated/contest'
+      path: '/contest'
+      fullPath: '/contest'
+      preLoaderRoute: typeof AuthenticatedContestRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/deposit': {
+      id: '/_authenticated/deposit'
+      path: '/deposit'
+      fullPath: '/deposit'
+      preLoaderRoute: typeof AuthenticatedDepositRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/deposit-crypto': {
+      id: '/_authenticated/deposit-crypto'
+      path: '/deposit-crypto'
+      fullPath: '/deposit-crypto'
+      preLoaderRoute: typeof AuthenticatedDepositCryptoRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/explore': {
+      id: '/_authenticated/explore'
+      path: '/explore'
+      fullPath: '/explore'
+      preLoaderRoute: typeof AuthenticatedExploreRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/fantasy-record': {
+      id: '/_authenticated/fantasy-record'
+      path: '/fantasy-record'
+      fullPath: '/fantasy-record'
+      preLoaderRoute: typeof AuthenticatedFantasyRecordRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/game-history': {
+      id: '/_authenticated/game-history'
+      path: '/game-history'
+      fullPath: '/game-history'
+      preLoaderRoute: typeof AuthenticatedGameHistoryRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/games': {
+      id: '/_authenticated/games'
+      path: '/games'
+      fullPath: '/games'
+      preLoaderRoute: typeof AuthenticatedGamesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/help': {
+      id: '/_authenticated/help'
+      path: '/help'
+      fullPath: '/help'
+      preLoaderRoute: typeof AuthenticatedHelpRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/home': {
+      id: '/_authenticated/home'
+      path: '/home'
+      fullPath: '/home'
+      preLoaderRoute: typeof AuthenticatedHomeRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/live': {
+      id: '/_authenticated/live'
+      path: '/live'
+      fullPath: '/live'
+      preLoaderRoute: typeof AuthenticatedLiveRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/live-matches': {
+      id: '/_authenticated/live-matches'
+      path: '/live-matches'
+      fullPath: '/live-matches'
+      preLoaderRoute: typeof AuthenticatedLiveMatchesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/match': {
+      id: '/_authenticated/match'
+      path: '/match'
+      fullPath: '/match'
+      preLoaderRoute: typeof AuthenticatedMatchRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/matches': {
+      id: '/_authenticated/matches'
+      path: '/matches'
+      fullPath: '/matches'
+      preLoaderRoute: typeof AuthenticatedMatchesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/my-matches': {
+      id: '/_authenticated/my-matches'
+      path: '/my-matches'
+      fullPath: '/my-matches'
+      preLoaderRoute: typeof AuthenticatedMyMatchesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/pay': {
+      id: '/_authenticated/pay'
+      path: '/pay'
+      fullPath: '/pay'
+      preLoaderRoute: typeof AuthenticatedPayRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/points': {
+      id: '/_authenticated/points'
+      path: '/points'
+      fullPath: '/points'
+      preLoaderRoute: typeof AuthenticatedPointsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/predictions': {
+      id: '/_authenticated/predictions'
+      path: '/predictions'
+      fullPath: '/predictions'
+      preLoaderRoute: typeof AuthenticatedPredictionsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/promos': {
+      id: '/_authenticated/promos'
+      path: '/promos'
+      fullPath: '/promos'
+      preLoaderRoute: typeof AuthenticatedPromosRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/race': {
+      id: '/_authenticated/race'
+      path: '/race'
+      fullPath: '/race'
+      preLoaderRoute: typeof AuthenticatedRaceRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/refer': {
+      id: '/_authenticated/refer'
+      path: '/refer'
+      fullPath: '/refer'
+      preLoaderRoute: typeof AuthenticatedReferRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/rewards': {
+      id: '/_authenticated/rewards'
+      path: '/rewards'
+      fullPath: '/rewards'
+      preLoaderRoute: typeof AuthenticatedRewardsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/sports': {
+      id: '/_authenticated/sports'
+      path: '/sports'
+      fullPath: '/sports'
+      preLoaderRoute: typeof AuthenticatedSportsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/support': {
+      id: '/_authenticated/support'
+      path: '/support'
+      fullPath: '/support'
+      preLoaderRoute: typeof AuthenticatedSupportRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/team': {
+      id: '/_authenticated/team'
+      path: '/team'
+      fullPath: '/team'
+      preLoaderRoute: typeof AuthenticatedTeamRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/transactions': {
+      id: '/_authenticated/transactions'
+      path: '/transactions'
+      fullPath: '/transactions'
+      preLoaderRoute: typeof AuthenticatedTransactionsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/vip': {
+      id: '/_authenticated/vip'
+      path: '/vip'
+      fullPath: '/vip'
+      preLoaderRoute: typeof AuthenticatedVipRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/withdraw': {
+      id: '/_authenticated/withdraw'
+      path: '/withdraw'
+      fullPath: '/withdraw'
+      preLoaderRoute: typeof AuthenticatedWithdrawRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/casino_/play/$game': {
+      id: '/_authenticated/casino_/play/$game'
+      path: '/casino/play/$game'
+      fullPath: '/casino/play/$game'
+      preLoaderRoute: typeof AuthenticatedCasinoPlayGameRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/games/play/$game': {
+      id: '/_authenticated/games/play/$game'
+      path: '/play/$game'
+      fullPath: '/games/play/$game'
+      preLoaderRoute: typeof AuthenticatedGamesPlayGameRouteImport
+      parentRoute: typeof AuthenticatedGamesRoute
+    }
+    '/api/public/jobs/auto-complete': {
+      id: '/api/public/jobs/auto-complete'
+      path: '/api/public/jobs/auto-complete'
+      fullPath: '/api/public/jobs/auto-complete'
+      preLoaderRoute: typeof ApiPublicJobsAutoCompleteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
+interface AuthenticatedGamesRouteChildren {
+  AuthenticatedGamesPlayGameRoute: typeof AuthenticatedGamesPlayGameRoute
+}
+
+const AuthenticatedGamesRouteChildren: AuthenticatedGamesRouteChildren = {
+  AuthenticatedGamesPlayGameRoute: AuthenticatedGamesPlayGameRoute,
+}
+
+const AuthenticatedGamesRouteWithChildren =
+  AuthenticatedGamesRoute._addFileChildren(AuthenticatedGamesRouteChildren)
+
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAccountRoute: typeof AuthenticatedAccountRoute
+  AuthenticatedAdminRoute: typeof AuthenticatedAdminRoute
+  AuthenticatedCasinoRoute: typeof AuthenticatedCasinoRoute
+  AuthenticatedCompletedRoute: typeof AuthenticatedCompletedRoute
+  AuthenticatedContestRoute: typeof AuthenticatedContestRoute
+  AuthenticatedDepositRoute: typeof AuthenticatedDepositRoute
+  AuthenticatedDepositCryptoRoute: typeof AuthenticatedDepositCryptoRoute
+  AuthenticatedExploreRoute: typeof AuthenticatedExploreRoute
+  AuthenticatedFantasyRecordRoute: typeof AuthenticatedFantasyRecordRoute
+  AuthenticatedGameHistoryRoute: typeof AuthenticatedGameHistoryRoute
+  AuthenticatedGamesRoute: typeof AuthenticatedGamesRouteWithChildren
+  AuthenticatedHelpRoute: typeof AuthenticatedHelpRoute
+  AuthenticatedHomeRoute: typeof AuthenticatedHomeRoute
+  AuthenticatedLiveRoute: typeof AuthenticatedLiveRoute
+  AuthenticatedLiveMatchesRoute: typeof AuthenticatedLiveMatchesRoute
+  AuthenticatedMatchRoute: typeof AuthenticatedMatchRoute
+  AuthenticatedMatchesRoute: typeof AuthenticatedMatchesRoute
+  AuthenticatedMyMatchesRoute: typeof AuthenticatedMyMatchesRoute
+  AuthenticatedPayRoute: typeof AuthenticatedPayRoute
+  AuthenticatedPointsRoute: typeof AuthenticatedPointsRoute
+  AuthenticatedPredictionsRoute: typeof AuthenticatedPredictionsRoute
+  AuthenticatedPromosRoute: typeof AuthenticatedPromosRoute
+  AuthenticatedRaceRoute: typeof AuthenticatedRaceRoute
+  AuthenticatedReferRoute: typeof AuthenticatedReferRoute
+  AuthenticatedRewardsRoute: typeof AuthenticatedRewardsRoute
+  AuthenticatedSportsRoute: typeof AuthenticatedSportsRoute
+  AuthenticatedSupportRoute: typeof AuthenticatedSupportRoute
+  AuthenticatedTeamRoute: typeof AuthenticatedTeamRoute
+  AuthenticatedTransactionsRoute: typeof AuthenticatedTransactionsRoute
+  AuthenticatedVipRoute: typeof AuthenticatedVipRoute
+  AuthenticatedWithdrawRoute: typeof AuthenticatedWithdrawRoute
+  AuthenticatedCasinoPlayGameRoute: typeof AuthenticatedCasinoPlayGameRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAccountRoute: AuthenticatedAccountRoute,
+  AuthenticatedAdminRoute: AuthenticatedAdminRoute,
+  AuthenticatedCasinoRoute: AuthenticatedCasinoRoute,
+  AuthenticatedCompletedRoute: AuthenticatedCompletedRoute,
+  AuthenticatedContestRoute: AuthenticatedContestRoute,
+  AuthenticatedDepositRoute: AuthenticatedDepositRoute,
+  AuthenticatedDepositCryptoRoute: AuthenticatedDepositCryptoRoute,
+  AuthenticatedExploreRoute: AuthenticatedExploreRoute,
+  AuthenticatedFantasyRecordRoute: AuthenticatedFantasyRecordRoute,
+  AuthenticatedGameHistoryRoute: AuthenticatedGameHistoryRoute,
+  AuthenticatedGamesRoute: AuthenticatedGamesRouteWithChildren,
+  AuthenticatedHelpRoute: AuthenticatedHelpRoute,
+  AuthenticatedHomeRoute: AuthenticatedHomeRoute,
+  AuthenticatedLiveRoute: AuthenticatedLiveRoute,
+  AuthenticatedLiveMatchesRoute: AuthenticatedLiveMatchesRoute,
+  AuthenticatedMatchRoute: AuthenticatedMatchRoute,
+  AuthenticatedMatchesRoute: AuthenticatedMatchesRoute,
+  AuthenticatedMyMatchesRoute: AuthenticatedMyMatchesRoute,
+  AuthenticatedPayRoute: AuthenticatedPayRoute,
+  AuthenticatedPointsRoute: AuthenticatedPointsRoute,
+  AuthenticatedPredictionsRoute: AuthenticatedPredictionsRoute,
+  AuthenticatedPromosRoute: AuthenticatedPromosRoute,
+  AuthenticatedRaceRoute: AuthenticatedRaceRoute,
+  AuthenticatedReferRoute: AuthenticatedReferRoute,
+  AuthenticatedRewardsRoute: AuthenticatedRewardsRoute,
+  AuthenticatedSportsRoute: AuthenticatedSportsRoute,
+  AuthenticatedSupportRoute: AuthenticatedSupportRoute,
+  AuthenticatedTeamRoute: AuthenticatedTeamRoute,
+  AuthenticatedTransactionsRoute: AuthenticatedTransactionsRoute,
+  AuthenticatedVipRoute: AuthenticatedVipRoute,
+  AuthenticatedWithdrawRoute: AuthenticatedWithdrawRoute,
+  AuthenticatedCasinoPlayGameRoute: AuthenticatedCasinoPlayGameRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  PlayerPhotoRoute: PlayerPhotoRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
+  ApiPublicJobsAutoCompleteRoute: ApiPublicJobsAutoCompleteRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -1,0 +1,21 @@
+/* Measured against the signed-in source at 384px; never affects other games. */
+.om.native-mines { background: var(--native-base); }
+.native-mines-stage { padding-bottom: 20px; background: var(--native-mines-stage); }
+.om.native-mines .om-strip { gap: 4px; padding: 20px 8px 0; }
+.om.native-mines .om-strip > button { padding: 0; width: 16px; height: 20px; border-radius: 0; background: transparent; }
+.om.native-mines .om-strip > button:disabled { opacity: 1; }
+.om.native-mines .om-ladder { width: 305px; height: 46px; padding: 1px 4px; gap: 8px; background: var(--native-shade); border-color: var(--game-border); }
+.om.native-mines .om-ladder > div { flex: 1; width: auto; min-width: 0; gap: 5px; padding-block: 8px 6px; }
+.om.native-mines .om-ladder > div span { font-size: 11px; line-height: 11px; color: var(--game-muted); gap: 1px; }
+.om.native-mines .om-ladder > div b { font-size: 11px; line-height: 11px; color: var(--game-muted); }
+.om.native-mines .om-ladder > div.on b { color: var(--game-win); }
+.om.native-mines .om-grid { margin-top: 15px; }
+.om.native-mines .om-grid > button { min-width: 0; opacity: 1; }
+.om.native-mines .om-counts { width: 314px; max-width: 100%; margin: 15px auto 0; padding: 0; height: 44px; }
+.om.native-mines .om-counts img { width: 58px; height: 44px; }
+.om.native-mines .om-counts span { bottom: 0; height: 20px; line-height: 20px; background: none; }
+.om.native-mines .om-panel { margin-top: 0; }
+/* Source Random Pick: 150x36 cyan button centred between the gem and mine counters during a round. */
+.om.native-mines .om-counts { position: relative; }
+.om.native-mines .om-random, .om.native-mines .om-random:hover { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 150px; height: 36px; border-radius: 7px; font-size: 14px; font-weight: 700; color: var(--game-text); background: var(--game-accent); border: 2px solid var(--game-button-line); }
+.om.native-mines .om-random:active { transform: translate(-50%, -50%) scale(0.9); }

@@ -1,0 +1,762 @@
+{
+  "IPL-2026": [
+    {
+      "user": "User274193",
+      "date": "31-05-2026 23:28",
+      "match": "RCB VS TBC",
+      "amount": "₹83,39,136"
+    },
+    {
+      "user": "User691744",
+      "date": "29-05-2026 23:25",
+      "match": "GT VS RR",
+      "amount": "₹56,93,440"
+    },
+    {
+      "user": "User266047",
+      "date": "27-05-2026 23:25",
+      "match": "SRH VS RR",
+      "amount": "₹48,46,720"
+    },
+    {
+      "user": "User397984",
+      "date": "26-05-2026 23:44",
+      "match": "RCB VS GT",
+      "amount": "₹49,40,800"
+    },
+    {
+      "user": "User286283",
+      "date": "24-05-2026 23:24",
+      "match": "KKR VS DC",
+      "amount": "₹24,23,360"
+    },
+    {
+      "user": "User176902",
+      "date": "24-05-2026 19:49",
+      "match": "MI VS RR",
+      "amount": "₹30,86,256"
+    },
+    {
+      "user": "User472462",
+      "date": "23-05-2026 23:07",
+      "match": "LSG VS PBKS",
+      "amount": "₹35,24,416"
+    },
+    {
+      "user": "User884864",
+      "date": "22-05-2026 23:30",
+      "match": "SRH VS RCB",
+      "amount": "₹41,28,960"
+    },
+    {
+      "user": "User695042",
+      "date": "21-05-2026 23:01",
+      "match": "GT VS CSK",
+      "amount": "₹37,87,840"
+    },
+    {
+      "user": "User100705",
+      "date": "21-05-2026 00:18",
+      "match": "KKR VS MI",
+      "amount": "₹38,53,696"
+    },
+    {
+      "user": "User183429",
+      "date": "19-05-2026 23:26",
+      "match": "RR VS LSG",
+      "amount": "₹6,81,712"
+    },
+    {
+      "user": "User350797",
+      "date": "18-05-2026 23:36",
+      "match": "CSK VS SRH",
+      "amount": "₹41,82,976"
+    },
+    {
+      "user": "User997647",
+      "date": "17-05-2026 23:33",
+      "match": "DC VS RR",
+      "amount": "₹32,70,080"
+    },
+    {
+      "user": "User796118",
+      "date": "17-05-2026 19:23",
+      "match": "PBKS VS RCB",
+      "amount": "₹31,76,000"
+    },
+    {
+      "user": "User478877",
+      "date": "16-05-2026 23:31",
+      "match": "KKR VS GT",
+      "amount": "₹38,02,112"
+    },
+    {
+      "user": "User776502",
+      "date": "15-05-2026 23:13",
+      "match": "LSG VS CSK",
+      "amount": "₹36,35,040"
+    },
+    {
+      "user": "User618095",
+      "date": "14-05-2026 23:22",
+      "match": "PBKS VS MI",
+      "amount": "₹39,59,776"
+    },
+    {
+      "user": "User891518",
+      "date": "14-05-2026 00:21",
+      "match": "RCB VS KKR",
+      "amount": "₹37,19,872"
+    },
+    {
+      "user": "User734888",
+      "date": "12-05-2026 22:56",
+      "match": "GT VS SRH",
+      "amount": "₹47,00,736"
+    },
+    {
+      "user": "User741102",
+      "date": "11-05-2026 23:27",
+      "match": "PBKS VS DC",
+      "amount": "₹41,99,680"
+    },
+    {
+      "user": "User260419",
+      "date": "10-05-2026 23:43",
+      "match": "RCB VS MI",
+      "amount": "₹33,52,800"
+    },
+    {
+      "user": "User422446",
+      "date": "10-05-2026 19:39",
+      "match": "CSK VS LSG",
+      "amount": "₹31,41,120"
+    },
+    {
+      "user": "User228798",
+      "date": "09-05-2026 23:06",
+      "match": "RR VS GT",
+      "amount": "₹45,64,480"
+    },
+    {
+      "user": "User818909",
+      "date": "08-05-2026 22:32",
+      "match": "DC VS KKR",
+      "amount": "₹41,92,704"
+    },
+    {
+      "user": "User367183",
+      "date": "08-05-2026 00:28",
+      "match": "LSG VS RCB",
+      "amount": "₹46,16,064"
+    },
+    {
+      "user": "User593975",
+      "date": "06-05-2026 23:09",
+      "match": "SRH VS PBKS",
+      "amount": "₹47,85,408"
+    },
+    {
+      "user": "User147118",
+      "date": "05-05-2026 23:01",
+      "match": "DC VS CSK",
+      "amount": "₹43,76,320"
+    },
+    {
+      "user": "User334583",
+      "date": "04-05-2026 23:20",
+      "match": "MI VS LSG",
+      "amount": "₹41,88,160"
+    },
+    {
+      "user": "User319002",
+      "date": "03-05-2026 23:22",
+      "match": "GT VS PBKS",
+      "amount": "₹46,30,016"
+    },
+    {
+      "user": "User789507",
+      "date": "03-05-2026 19:04",
+      "match": "SRH VS KKR",
+      "amount": "₹37,26,848"
+    },
+    {
+      "user": "User528733",
+      "date": "02-05-2026 23:12",
+      "match": "CSK VS MI",
+      "amount": "₹50,11,520"
+    },
+    {
+      "user": "User141203",
+      "date": "01-05-2026 23:26",
+      "match": "RR VS DC",
+      "amount": "₹31,09,600"
+    },
+    {
+      "user": "User629972",
+      "date": "30-04-2026 23:34",
+      "match": "GT VS RCB",
+      "amount": "₹54,16,400"
+    },
+    {
+      "user": "User353851",
+      "date": "29-04-2026 23:35",
+      "match": "MI VS SRH",
+      "amount": "₹55,05,280"
+    },
+    {
+      "user": "User973659",
+      "date": "28-04-2026 22:56",
+      "match": "PBKS VS RR",
+      "amount": "₹55,77,376"
+    },
+    {
+      "user": "User496409",
+      "date": "27-04-2026 21:57",
+      "match": "DC VS RCB",
+      "amount": "₹51,29,280"
+    },
+    {
+      "user": "User417921",
+      "date": "26-04-2026 23:49",
+      "match": "LSG VS KKR",
+      "amount": "₹42,70,080"
+    },
+    {
+      "user": "User844039",
+      "date": "26-04-2026 19:10",
+      "match": "CSK VS GT",
+      "amount": "₹42,79,648"
+    },
+    {
+      "user": "User726543",
+      "date": "25-04-2026 23:27",
+      "match": "RR VS SRH",
+      "amount": "₹44,81,760"
+    },
+    {
+      "user": "User334538",
+      "date": "25-04-2026 19:46",
+      "match": "DC VS PBKS",
+      "amount": "₹38,79,808"
+    },
+    {
+      "user": "User478919",
+      "date": "24-04-2026 23:02",
+      "match": "RCB VS GT",
+      "amount": "₹60,07,360"
+    },
+    {
+      "user": "User322475",
+      "date": "23-04-2026 23:23",
+      "match": "MI VS CSK",
+      "amount": "₹62,36,640"
+    },
+    {
+      "user": "User997478",
+      "date": "22-04-2026 23:15",
+      "match": "LSG VS RR",
+      "amount": "₹62,26,880"
+    },
+    {
+      "user": "User274962",
+      "date": "21-04-2026 23:26",
+      "match": "SRH VS DC",
+      "amount": "₹62,26,880"
+    },
+    {
+      "user": "User984382",
+      "date": "20-04-2026 23:04",
+      "match": "GT VS MI",
+      "amount": "₹62,54,752"
+    },
+    {
+      "user": "User450269",
+      "date": "19-04-2026 23:22",
+      "match": "PBKS VS LSG",
+      "amount": "₹23,75,000"
+    },
+    {
+      "user": "User227702",
+      "date": "19-04-2026 19:20",
+      "match": "KKR VS RR",
+      "amount": "₹52,08,768"
+    },
+    {
+      "user": "User694435",
+      "date": "18-04-2026 23:32",
+      "match": "SRH VS CSK",
+      "amount": "₹43,62,048"
+    },
+    {
+      "user": "User545246",
+      "date": "18-04-2026 19:29",
+      "match": "RCB VS DC",
+      "amount": "₹52,23,040"
+    },
+    {
+      "user": "User860756",
+      "date": "17-04-2026 23:21",
+      "match": "GT VS KKR",
+      "amount": "₹65,93,440"
+    },
+    {
+      "user": "User668490",
+      "date": "16-04-2026 23:00",
+      "match": "MI VS PBKS",
+      "amount": "₹66,54,400"
+    },
+    {
+      "user": "User723276",
+      "date": "15-04-2026 22:49",
+      "match": "RCB VS LSG",
+      "amount": "₹65,28,960"
+    },
+    {
+      "user": "User831594",
+      "date": "14-04-2026 23:31",
+      "match": "CSK VS KKR",
+      "amount": "₹66,54,400"
+    },
+    {
+      "user": "User474088",
+      "date": "13-04-2026 23:19",
+      "match": "SRH VS RR",
+      "amount": "₹80,52,320"
+    },
+    {
+      "user": "User577196",
+      "date": "12-04-2026 23:52",
+      "match": "MI VS RCB",
+      "amount": "₹64,46,400"
+    },
+    {
+      "user": "User898941",
+      "date": "12-04-2026 19:08",
+      "match": "LSG VS GT",
+      "amount": "₹53,48,800"
+    },
+    {
+      "user": "User929560",
+      "date": "11-04-2026 23:30",
+      "match": "CSK VS DC",
+      "amount": "₹58,03,168"
+    },
+    {
+      "user": "User536182",
+      "date": "11-04-2026 19:19",
+      "match": "PBKS VS SRH",
+      "amount": "₹55,77,376"
+    },
+    {
+      "user": "User821997",
+      "date": "11-04-2026 00:04",
+      "match": "RR VS RCB",
+      "amount": "₹77,83,360"
+    },
+    {
+      "user": "User252419",
+      "date": "09-04-2026 23:22",
+      "match": "KKR VS LSG",
+      "amount": "₹75,32,480"
+    },
+    {
+      "user": "User628571",
+      "date": "08-04-2026 23:38",
+      "match": "DC VS GT",
+      "amount": "₹81,59,680"
+    },
+    {
+      "user": "User123204",
+      "date": "08-04-2026 00:30",
+      "match": "RR VS MI",
+      "amount": "₹82,54,400"
+    },
+    {
+      "user": "User346019",
+      "date": "05-04-2026 23:16",
+      "match": "RCB VS CSK",
+      "amount": "₹70,64,480"
+    },
+    {
+      "user": "User424413",
+      "date": "05-04-2026 19:15",
+      "match": "SRH VS LSG",
+      "amount": "₹76,52,000"
+    },
+    {
+      "user": "User289017",
+      "date": "04-04-2026 23:26",
+      "match": "GT VS RR",
+      "amount": "₹74,99,800"
+    },
+    {
+      "user": "User968031",
+      "date": "04-04-2026 19:06",
+      "match": "DC VS MI",
+      "amount": "₹74,99,800"
+    },
+    {
+      "user": "User117499",
+      "date": "03-04-2026 23:25",
+      "match": "CSK VS PBKS",
+      "amount": "₹1,10,82,900"
+    },
+    {
+      "user": "User795693",
+      "date": "02-04-2026 23:09",
+      "match": "KKR VS SRH",
+      "amount": "₹1,28,15,540"
+    },
+    {
+      "user": "User541797",
+      "date": "01-04-2026 23:02",
+      "match": "LSG VS DC",
+      "amount": "₹1,31,98,720"
+    },
+    {
+      "user": "User560899",
+      "date": "31-03-2026 23:54",
+      "match": "PBKS VS GT",
+      "amount": "₹1,47,98,080"
+    },
+    {
+      "user": "User796856",
+      "date": "30-03-2026 22:40",
+      "match": "RR VS CSK",
+      "amount": "₹1,54,14,500"
+    },
+    {
+      "user": "User911563",
+      "date": "29-03-2026 23:43",
+      "match": "MI VS KKR",
+      "amount": "₹28,16,560"
+    },
+    {
+      "user": "User974698",
+      "date": "28-03-2026 23:34",
+      "match": "RCB VS SRH",
+      "amount": "₹1,87,96,480"
+    }
+  ],
+  "ICC-2026": [
+    {
+      "user": "User622857",
+      "date": "09-03-2026 01:15",
+      "match": "ICC 2026-IND VS NZ",
+      "amount": "₹1,83,96,700"
+    },
+    {
+      "user": "User621969",
+      "date": "05-03-2026 23:21",
+      "match": "ICC 2026-IND VS ENG",
+      "amount": "₹1,20,97,389"
+    },
+    {
+      "user": "User136707",
+      "date": "22-02-2026 22:35",
+      "match": "ICC 2026-IND VS SA",
+      "amount": "₹1,06,85,027"
+    },
+    {
+      "user": "User149436",
+      "date": "26-02-2026 23:04",
+      "match": "ICC 2026-IND VS ZIM",
+      "amount": "₹1,06,31,680"
+    },
+    {
+      "user": "User319115",
+      "date": "15-02-2026 22:16",
+      "match": "ICC 2026-IND VS PAK",
+      "amount": "₹99,98,520"
+    },
+    {
+      "user": "User381233",
+      "date": "07-02-2026 22:43",
+      "match": "ICC 2026-IND VS USA",
+      "amount": "₹93,28,767"
+    },
+    {
+      "user": "User152138",
+      "date": "12-02-2026 22:32",
+      "match": "ICC 2026-IND VS NAM",
+      "amount": "₹90,32,636"
+    },
+    {
+      "user": "User584495",
+      "date": "18-02-2026 22:37",
+      "match": "ICC 2026-IND VS NED",
+      "amount": "₹87,66,518"
+    },
+    {
+      "user": "User194209",
+      "date": "28-02-2026 23:16",
+      "match": "ICC 2026-SL VS PAK",
+      "amount": "₹77,36,000"
+    },
+    {
+      "user": "User472282",
+      "date": "01-03-2026 23:18",
+      "match": "ICC 2026-IND VS WI",
+      "amount": "₹71,66,709"
+    },
+    {
+      "user": "User546747",
+      "date": "25-02-2026 22:29",
+      "match": "ICC 2026-SL VS NZ",
+      "amount": "₹71,60,000"
+    },
+    {
+      "user": "User947955",
+      "date": "04-03-2026 22:26",
+      "match": "ICC 2026-SA VS NZ",
+      "amount": "₹68,00,440"
+    },
+    {
+      "user": "User257393",
+      "date": "27-02-2026 23:26",
+      "match": "ICC 2026-ENG VS NZ",
+      "amount": "₹64,98,800"
+    },
+    {
+      "user": "User769867",
+      "date": "24-02-2026 22:30",
+      "match": "ICC 2026-ENG VS PAK",
+      "amount": "₹64,25,218"
+    },
+    {
+      "user": "User372320",
+      "date": "23-02-2026 22:44",
+      "match": "ICC 2026-ZIM VS WI",
+      "amount": "₹57,13,539"
+    },
+    {
+      "user": "User164051",
+      "date": "16-02-2026 22:20",
+      "match": "ICC 2026-AUS VS SL",
+      "amount": "₹44,29,720"
+    },
+    {
+      "user": "User785316",
+      "date": "11-02-2026 22:39",
+      "match": "ICC 2026-ENG VS WI",
+      "amount": "₹40,62,920"
+    },
+    {
+      "user": "User212621",
+      "date": "10-02-2026 22:27",
+      "match": "ICC 2026-PAK VS USA",
+      "amount": "₹39,18,560"
+    },
+    {
+      "user": "User745855",
+      "date": "08-02-2026 22:49",
+      "match": "ICC 2026-SL VS IRE",
+      "amount": "₹36,65,600"
+    },
+    {
+      "user": "User260693",
+      "date": "09-02-2026 22:40",
+      "match": "ICC 2026-SA VS CAN",
+      "amount": "₹35,00,000"
+    },
+    {
+      "user": "User712725",
+      "date": "14-02-2026 22:20",
+      "match": "ICC 2026-NZ VS SA",
+      "amount": "₹31,66,240"
+    },
+    {
+      "user": "User280805",
+      "date": "19-02-2026 22:28",
+      "match": "ICC 2026-AFG VS CAN",
+      "amount": "₹31,65,520"
+    },
+    {
+      "user": "User771864",
+      "date": "08-02-2026 14:24",
+      "match": "ICC 2026-NZ VS AFG",
+      "amount": "₹31,44,320"
+    },
+    {
+      "user": "User582759",
+      "date": "19-02-2026 14:58",
+      "match": "ICC 2026-WI VS ITA",
+      "amount": "₹28,87,425"
+    },
+    {
+      "user": "User292354",
+      "date": "13-02-2026 14:36",
+      "match": "ICC 2026-AUS VS ZIM",
+      "amount": "₹27,50,463"
+    },
+    {
+      "user": "User234815",
+      "date": "11-02-2026 15:18",
+      "match": "ICC 2026-SA VS AFG",
+      "amount": "₹26,66,000"
+    },
+    {
+      "user": "User722918",
+      "date": "08-02-2026 18:35",
+      "match": "ICC 2026-ENG VS NEP",
+      "amount": "₹26,64,947"
+    },
+    {
+      "user": "User142969",
+      "date": "17-02-2026 22:20",
+      "match": "ICC 2026-SCO VS NEP",
+      "amount": "₹22,39,520"
+    },
+    {
+      "user": "User176632",
+      "date": "17-02-2026 14:36",
+      "match": "ICC 2026-NZ VS CAN",
+      "amount": "₹22,00,060"
+    },
+    {
+      "user": "User736512",
+      "date": "20-02-2026 21:25",
+      "match": "ICC 2026-AUS VS OMA",
+      "amount": "₹21,92,740"
+    },
+    {
+      "user": "User926253",
+      "date": "13-02-2026 22:05",
+      "match": "ICC 2026-USA VS NED",
+      "amount": "₹21,45,560"
+    },
+    {
+      "user": "User855937",
+      "date": "18-02-2026 14:33",
+      "match": "ICC 2026-SA VS UAE",
+      "amount": "₹21,32,000"
+    },
+    {
+      "user": "User668117",
+      "date": "16-02-2026 18:24",
+      "match": "ICC 2026-ENG VS ITA",
+      "amount": "₹21,10,600"
+    },
+    {
+      "user": "User866201",
+      "date": "11-02-2026 18:27",
+      "match": "ICC 2026-AUS VS IRE",
+      "amount": "₹20,08,598"
+    },
+    {
+      "user": "User845856",
+      "date": "09-02-2026 17:51",
+      "match": "ICC 2026-ZIM VS OMA",
+      "amount": "₹18,66,380"
+    },
+    {
+      "user": "User611947",
+      "date": "18-02-2026 18:14",
+      "match": "ICC 2026-PAK VS NAM",
+      "amount": "₹18,44,390"
+    },
+    {
+      "user": "User760456",
+      "date": "19-02-2026 18:31",
+      "match": "ICC 2026-SL VS ZIM",
+      "amount": "₹17,49,887"
+    },
+    {
+      "user": "User927242",
+      "date": "22-02-2026 18:12",
+      "match": "ICC 2026-SL VS ENG",
+      "amount": "₹17,39,365"
+    },
+    {
+      "user": "User570178",
+      "date": "14-02-2026 18:47",
+      "match": "ICC 2026-ENG VS SCO",
+      "amount": "₹14,00,158"
+    },
+    {
+      "user": "User528750",
+      "date": "12-02-2026 17:40",
+      "match": "ICC 2026-NEP VS ITA",
+      "amount": "₹13,97,660"
+    },
+    {
+      "user": "User154883",
+      "date": "26-02-2026 18:45",
+      "match": "ICC 2026-WI VS SA",
+      "amount": "₹13,58,413"
+    },
+    {
+      "user": "User264700",
+      "date": "13-02-2026 18:39",
+      "match": "ICC 2026-CAN VS UAE",
+      "amount": "₹13,19,440"
+    },
+    {
+      "user": "User413164",
+      "date": "14-02-2026 14:27",
+      "match": "ICC 2026-IRE VS OMA",
+      "amount": "₹12,66,767"
+    },
+    {
+      "user": "User954629",
+      "date": "07-02-2026 14:26",
+      "match": "ICC 2026-PAK VS NED",
+      "amount": "₹12,49,200"
+    },
+    {
+      "user": "User353745",
+      "date": "16-02-2026 14:35",
+      "match": "ICC 2026-AFG VS UAE",
+      "amount": "₹11,75,316"
+    },
+    {
+      "user": "User494393",
+      "date": "07-02-2026 18:35",
+      "match": "ICC 2026-WI VS SCO",
+      "amount": "₹11,12,800"
+    },
+    {
+      "user": "User986632",
+      "date": "12-02-2026 14:54",
+      "match": "ICC 2026-SL VS OMA",
+      "amount": "₹10,99,080"
+    },
+    {
+      "user": "User102429",
+      "date": "09-02-2026 14:03",
+      "match": "ICC 2026-SCO VS ITA",
+      "amount": "₹10,85,369"
+    },
+    {
+      "user": "User445450",
+      "date": "01-03-2026 18:25",
+      "match": "ICC 2026-ZIM VS SA",
+      "amount": "₹10,83,309"
+    },
+    {
+      "user": "User388113",
+      "date": "15-02-2026 18:16",
+      "match": "ICC 2026-USA VS NAM",
+      "amount": "₹9,01,660"
+    },
+    {
+      "user": "User740966",
+      "date": "15-02-2026 14:02",
+      "match": "ICC 2026-WI VS NEP",
+      "amount": "₹6,84,736"
+    },
+    {
+      "user": "User198033",
+      "date": "10-02-2026 18:06",
+      "match": "ICC 2026-NZ VS UAE",
+      "amount": "₹6,66,460"
+    },
+    {
+      "user": "User239464",
+      "date": "10-02-2026 14:05",
+      "match": "ICC 2026-NED VS NAM",
+      "amount": "₹3,39,980"
+    }
+  ]
+}

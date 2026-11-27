@@ -1,0 +1,34 @@
+.om.native-wheel { background: var(--native-base); }
+.native-wheel-stage { position: relative; padding-top: 71px; }
+.native-wheel-stage::before { content: ""; position: absolute; inset: 0 0 auto; height: 154px; background: var(--native-cap-gradient); pointer-events: none; }
+.om.native-wheel .ow-stage { width: calc(100% - 34px); max-width: 550px; margin: 0 auto; background: var(--native-base); }
+.om.native-wheel .ow-ring { border: 7px solid var(--wheel-low); }
+.om.native-wheel .ow-hole { inset: 38px; }
+.om.native-wheel .ow-pin { top: 7px; width: 16px; height: 42px; background: none; clip-path: none; color: var(--native-wheel-pin); }
+.om.native-wheel .ow-pin svg { width: 100%; height: 100%; }
+.om.native-wheel .ow-legend { margin-top: 20px; }
+.om.native-wheel .ow-legend > div { height: 50px; padding: 14px 0; }
+.om.native-wheel .om-panel { margin-top: 20px; }
+/* Source wheel canvas (350px): 13px dark halo, 16px segment ring, 13px dark inner ring, inner guide circle. */
+.om.native-wheel { --wheel-zero: #3e4f68; --wheel-low: #c7dbff; --wheel-safe: #14cb23; }
+.om.native-wheel .ow-stage { background: transparent; }
+.om.native-wheel .ow-stage::before { content: ""; position: absolute; inset: 6px; border-radius: 50%; background: #181d29; }
+.om.native-wheel .ow-ring { inset: 19px; border: 0; transition: transform 1s cubic-bezier(.15,.8,.25,1); }
+.om.native-wheel .ow-hole { inset: 35px; background: #101218; box-shadow: inset 0 0 0 13px #181d29; }
+.om.native-wheel .ow-hole::after { width: 55.7%; border-color: #181d29; }
+/* Source result card: 240px, 5px border (green on a win), 24px multiplier, 200x42 payout box. */
+.om.native-wheel .ow-result { position: absolute; top: 50%; left: 50%; z-index: 3; width: 240px; min-height: 140px; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 13px; border: 5px solid var(--wheel-zero); border-radius: 15px; background: #181d29; animation: ow-result-in 0.2s ease-out; }
+.om.native-wheel .ow-result.win { border-color: #14cb23; }
+.om.native-wheel .ow-result b { font-size: 24px; line-height: 30px; font-weight: 600; }
+.om.native-wheel .ow-result p { display: flex; align-items: center; justify-content: center; gap: 5px; width: 200px; height: 42px; border-radius: 7px; background: rgb(0 0 0 / 0.3); }
+.om.native-wheel .ow-result span { font-size: 24px; font-weight: 600; color: var(--night-secondary); }
+.om.native-wheel .ow-result.win span { color: #14cb24; }
+@keyframes ow-result-in { from { opacity: 0; transform: translate(-50%, -50%) scale(0.9); } }
+/* Source legend: 55px chips, 7px colour bar that fills the chip when hit, stroked label. */
+.om.native-wheel .ow-legend { margin-top: 15px; }
+.om.native-wheel .ow-legend > div { position: relative; height: 55px; padding: 0; display: grid; place-items: center; border-radius: 7px; overflow: hidden; background: #2a3546; box-shadow: none; outline: 0; font-size: 15px; }
+.om.native-wheel .ow-legend > div::before { content: ""; position: absolute; inset: auto 0 0; height: 7px; background: var(--c); transition: height 0.3s; }
+.om.native-wheel .ow-legend > div.on::before { height: 100%; }
+.om.native-wheel .ow-legend > div.on { text-shadow: -1px -1px 0 var(--s), 1px -1px 0 var(--s), -1px 1px 0 var(--s), 1px 1px 0 var(--s); }
+.om.native-wheel .ow-legend > div { z-index: 0; } .om.native-wheel .ow-legend > div::before { z-index: -1; }
+.om.native-wheel .om-recent span.tinted { color: #fff; background: var(--c); text-shadow: -1px -1px 0 var(--s), 1px -1px 0 var(--s), -1px 1px 0 var(--s), 1px 1px 0 var(--s); }

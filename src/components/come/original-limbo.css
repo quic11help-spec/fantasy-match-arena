@@ -1,0 +1,15 @@
+.om.native-limbo { background: var(--native-base); }
+.om.native-limbo .ol-stage { height: 250.5px; background: var(--native-limbo-stage); }
+.om.native-limbo .ol-stage b { position: absolute; top: 106px; left: 50%; transform: translateX(-50%); font-size: 65px; line-height: 65px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.om.native-limbo .ol-stage-art { height: 67.5px; }
+.om.native-limbo .om-panel { margin-top: 0; }
+.om.native-limbo .ol-field { height: 64px; min-height: 64px; margin-top: 15px; }
+.om.native-limbo .ol-field > div:first-child { padding: 12px 14px; }
+.om.native-limbo .ol-field span { display: block; line-height: 14px; }
+.om.native-limbo .ol-field p { margin-top: 9px; line-height: 15px; gap: 5px; align-items: baseline; }
+.om.native-limbo .ol-field input, .om.native-limbo .ol-field input[aria-label="Win Chance"] { field-sizing: content; width: auto; min-width: 0; max-width: calc(100% - 20px); flex: 0 0 auto; }
+.om.native-limbo .ol-steps button { height: auto; min-height: 0; padding: 0; border-radius: 0; }
+.om.native-limbo .om-recent { top: 26px; gap: 12.5px; }
+.om.native-limbo .om-recent span { width: auto; min-width: 0; padding: 0 12px; }
+.om.native-limbo .ol-stage b.win { color: #14cb23; }
+.om.native-limbo .ol-stage b.lose { color: var(--night-tertiary); }

@@ -1,17 +1,33 @@
 import { QueryClient } from "@tanstack/react-query";
 import { createRouter } from "@tanstack/react-router";
 import { routeTree } from "./routeTree.gen";
+import { recoverModuleLoad } from "./lib/module-recovery";
+
+if (typeof window !== "undefined") {
+  window.addEventListener("vite:preloadError", (event) => {
+    // Never preventDefault: a swallowed import resolves to undefined and crashes the route.
+    recoverModuleLoad((event as Event & { payload: unknown }).payload);
+  });
+  window.addEventListener("unhandledrejection", (event) => { recoverModuleLoad(event.reason); });
+  window.addEventListener("error", (event) => { recoverModuleLoad(event.error ?? event.message); });
+}
 
 export const getRouter = () => {
-  // One client per request: a module-level QueryClient leaks cached data between SSR requests.
-  const queryClient = new QueryClient();
+  const queryClient = new QueryClient({
+    defaultOptions: {
+      // Keep data warm so screens open instantly from cache and refresh quietly.
+      queries: { staleTime: 60_000, gcTime: 30 * 60_000, refetchOnWindowFocus: false, retry: 1 },
+    },
+  });
 
   const router = createRouter({
     routeTree,
     context: { queryClient },
     scrollRestoration: true,
-    // Lets Query own freshness; set caching defaults on the QueryClient, not the router.
+    defaultPreload: "intent",
+    defaultPreloadDelay: 0,
     defaultPreloadStaleTime: 0,
+    defaultPendingMs: 3000,
   });
 
   return router;

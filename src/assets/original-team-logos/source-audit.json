@@ -1,0 +1,509 @@
+{
+  "checkedAt": "2026-11-20",
+  "source": "Original reference site team artwork",
+  "logos": [
+    {
+      "code": "ASW",
+      "url": "https://d7ypgrwz.sportdream.net/uploads/squadLogoUriDir/AdelaideStrikersWomen.png",
+      "bytes": 15896,
+      "status": "IDENTICAL",
+      "sha256": "9ebe8e8f7ac130d342d6aac05c85dcb19bc7e6feecc798b7a032aeb2e5e02eb9"
+    },
+    {
+      "code": "MRW",
+      "url": "https://d7ypgrwz.sportdream.net/uploads/squadLogoUriDir/MelbourneRenegadesWomen.png",
+      "bytes": 15090,
+      "status": "IDENTICAL",
+      "sha256": "caad28a0fb42aa43a68a5096a068c4f15b7ddb3d11cccef70e9ce4f9cf5444b9"
+    },
+    {
+      "code": "STW",
+      "url": "https://d7ypgrwz.sportdream.net/uploads/squadLogoUriDir/SydneyThunderWomen.png",
+      "bytes": 13471,
+      "status": "NEW",
+      "sha256": "bfc8c356380f2ca9eb1c06113ce5c4057d4fd77b640e264350b406b00bb7c1bd"
+    },
+    {
+      "code": "BHW",
+      "url": "https://d7ypgrwz.sportdream.net/uploads/squadLogoUriDir/BrisbaneHeatWomen.png",
+      "bytes": 10370,
+      "status": "NEW",
+      "sha256": "7f6e238658f393d541643a50ee0b97cf7f2b4c55709f4d9e9d538a2d7a6b5063"
+    },
+    {
+      "code": "EAG",
+      "url": "https://d7ypgrwz.sportdream.net/uploads/squadLogoUriDir/EmiratesEagles.png",
+      "bytes": 77652,
+      "status": "NEW",
+      "sha256": "18ba71ecd4975fd4d36c20daeca53ac36037047d9021dd516b1c94438948b36b"
+    },
+    {
+      "code": "UT",
+      "url": "https://d7ypgrwz.sportdream.net/uploads/squadLogoUriDir/UnitedTigers.png",
+      "bytes": 42603,
+      "status": "NEW",
+      "sha256": "a1491544e6703b6a8dbb7ff0a8d44e7c268bbfb339830002659b71131a8df6cc"
+    },
+    {
+      "code": "EMB",
+      "status": "UNAVAILABLE",
+      "http": 403
+    },
+    {
+      "code": "EMR",
+      "status": "UNAVAILABLE",
+      "http": 403
+    },
+    {
+      "code": "AJM",
+      "status": "UNAVAILABLE",
+      "http": 403
+    },
+    {
+      "code": "ABD",
+      "status": "UNAVAILABLE",
+      "http": 403
+    },
+    {
+      "code": "DUB",
+      "status": "UNAVAILABLE",
+      "http": 403
+    },
+    {
+      "code": "SHA",
+      "url": "https://d7ypgrwz.sportdream.net/uploads/squadLogoUriDir/Sharjah.png",
+      "bytes": 84652,
+      "status": "NEW",
+      "sha256": "5a5563105783cd34c2e84d7c1b64f50cddf077bd57691d760d4911eab534a6f7"
+    },
+    {
+      "code": "CWR",
+      "url": "https://d7ypgrwz.sportdream.net/uploads/squadLogoUriDir/ChitwanRhinos.png",
+      "bytes": 72210,
+      "status": "NEW",
+      "sha256": "a7fe7b1c418967d6a998c203d075b654dab13cbe961088c602a6adeace60a320"
+    },
+    {
+      "code": "SPR",
+      "url": "https://d7ypgrwz.sportdream.net/uploads/squadLogoUriDir/SudurpaschimRoyals.png",
+      "bytes": 93899,
+      "status": "NEW",
+      "sha256": "ad3db6394c5141f1effe7ffce166908a99b00bb39941dbf3d2ff402093198010"
+    },
+    {
+      "code": "PKA",
+      "url": "https://d7ypgrwz.sportdream.net/uploads/squadLogoUriDir/PokharaAvengers.png",
+      "bytes": 72050,
+      "status": "NEW",
+      "sha256": "71412a84874cd8bdb660c00cc081eac40bb18b7c833f6666b58716d723b29038"
+    },
+    {
+      "code": "JKB",
+      "url": "https://d7ypgrwz.sportdream.net/uploads/squadLogoUriDir/JanakpurBolts.png",
+      "bytes": 75317,
+      "status": "NEW",
+      "sha256": "a035b8efb41151d39689e927644f94becfe70d3b410664a0746573b4c250d0c5"
+    },
+    {
+      "code": "MAS",
+      "url": "https://d7ypgrwz.sportdream.net/uploads/squadLogoUriDir/Malaysia.png",
+      "bytes": 17411,
+      "status": "NEW",
+      "sha256": "8426dfa6a2c79ba2e47ce5088b18330ff181bf4a3160555386864e6a5289571c"
+    },
+    {
+      "code": "YAS",
+      "url": "https://d7ypgrwz.sportdream.net/uploads/squadLogoUriDir/YasLions.png",
+      "bytes": 66205,
+      "status": "IDENTICAL",
+      "sha256": "904f2d9a24051aaff755c00cfe66f307ff145be5212fbf0a1960b848700beefa"
+    },
+    {
+      "code": "UAEB",
+      "url": "https://d7ypgrwz.sportdream.net/uploads/squadLogoUriDir/UAEBulls.png",
+      "bytes": 38655,
+      "status": "IDENTICAL",
+      "sha256": "15c65139da6934fc05182958ba8ce9639c5a9124db8d7f9c0b38ef6999949dfb"
+    },
+    {
+      "code": "HBW",
+      "url": "https://d7ypgrwz.sportdream.net/uploads/squadLogoUriDir/HobartHurricanesWomen.png",
+      "bytes": 16776,
+      "status": "IDENTICAL",
+      "sha256": "83637b5172fb98e3925868d0944de898db68afd712e4bef2945c1b4a4099dcfc"
+    },
+    {
+      "code": "SSW",
+      "url": "https://d7ypgrwz.sportdream.net/uploads/squadLogoUriDir/SydneySixersWomen.png",
+      "bytes": 17218,
+      "status": "IDENTICAL",
+      "sha256": "30401cdbdf554425546df7140d7b438de9c130c5b11e919bc34deac593113a26"
+    },
+    {
+      "code": "PSW",
+      "url": "https://d7ypgrwz.sportdream.net/uploads/squadLogoUriDir/PerthScorchersWomen.png",
+      "bytes": 20329,
+      "status": "IDENTICAL",
+      "sha256": "4eb3c0656c10c52940326d85c79fb580076193e8f98bbf272bf1670ab2d0eca3"
+    },
+    {
+      "code": "SLA",
+      "url": "https://d7ypgrwz.sportdream.net/uploads/squadLogoUriDir/SriLankaA.png",
+      "bytes": 82107,
+      "status": "REPLACE",
+      "sha256": "299f0ff849f73de52a64b23bf168c70ee347a028c44d4b17a54057d51768697f"
+    },
+    {
+      "code": "HK",
+      "url": "https://d7ypgrwz.sportdream.net/uploads/squadLogoUriDir/HongKongWomenUnder-19.png",
+      "bytes": 15631,
+      "status": "NEW",
+      "sha256": "3184e37c3c4b9f8a3eb8083f3f42c98ff2111a3942bdce9e07412cc1c4d0b8b4"
+    },
+    {
+      "code": "AUS",
+      "url": "https://d7ypgrwz.sportdream.net/uploads/squadLogoUriDir/Australia.png",
+      "bytes": 18320,
+      "status": "IDENTICAL",
+      "sha256": "6b061d9de80efc13121ceaecf18c3eec5ecf395e6692052f5ee00950836afe41"
+    },
+    {
+      "code": "ENG",
+      "url": "https://d7ypgrwz.sportdream.net/uploads/squadLogoUriDir/England.png",
+      "bytes": 34928,
+      "status": "IDENTICAL",
+      "sha256": "f5d4f3f4eb87e257a15aaf86562ea4f20734e59dcdecfaaba655d044a9efff8b"
+    },
+    {
+      "code": "AFA",
+      "name": "Afghanistan A",
+      "sourceCode": "AF-A",
+      "url": "https://d7ypgrwz.sportdream.net/uploads/squadLogoUriDir/Afghanistana.png",
+      "status": "REPLACE",
+      "bytes": 89836,
+      "sha256": "53ea6318f7adb0686c43aaace35dafb2341983800b228bbe6e869f1376ce4c40"
+    },
+    {
+      "code": "SW",
+      "name": "Sharjah Warriorz",
+      "sourceCode": "SW",
+      "url": "https://d7ypgrwz.sportdream.net/uploads/squadLogoUriDir/SharjahWarriors.png",
+      "status": "NEW",
+      "bytes": 17681,
+      "sha256": "5b3c0dbac17371cbf746632b97bd3b6d944153134bab75365dcbf186d4d506c9"
+    },
+    {
+      "code": "GG",
+      "name": "Gulf Giants",
+      "sourceCode": "GG",
+      "url": "https://d7ypgrwz.sportdream.net/uploads/squadLogoUriDir/GulfGiants.png",
+      "status": "NEW",
+      "bytes": 8625,
+      "sha256": "6975f779e8efbbf4a9d60db85ec37d109e561b79fa67467242fa1bceb58ac859"
+    },
+    {
+      "code": "INA",
+      "name": "India A",
+      "sourceCode": "IND-A",
+      "url": "https://d7ypgrwz.sportdream.net/uploads/squadLogoUriDir/Indiaa.png",
+      "status": "NEW",
+      "bytes": 54704,
+      "sha256": "050cd0549b20adc575b01fe8614166ed3fba88154210b8f6c241e02b40aacb13"
+    },
+    {
+      "code": "DUC",
+      "name": "Dubai Capitals",
+      "sourceCode": "DC",
+      "url": "https://d7ypgrwz.sportdream.net/uploads/squadLogoUriDir/DubaiCapitals.png",
+      "status": "NEW",
+      "bytes": 16002,
+      "sha256": "38f0bced5b009e6eff3e2c94ee221ab635cd4415c149f0732f1a5f0fa6c5cef2"
+    },
+    {
+      "code": "ADKR",
+      "name": "Abu Dhabi Knight Riders",
+      "sourceCode": "ADKR",
+      "url": "https://d7ypgrwz.sportdream.net/uploads/squadLogoUriDir/AbuDhabiKnightRiders.png",
+      "status": "NEW",
+      "bytes": 60047,
+      "sha256": "75e28b0d799e9ea1f6aa879de34e8bc8201f4aefb7d35c10d432f816ddcdae5d"
+    },
+    {
+      "code": "DV",
+      "name": "Desert Vipers",
+      "sourceCode": "DV",
+      "url": "https://d7ypgrwz.sportdream.net/uploads/squadLogoUriDir/DesertVipers.png",
+      "status": "NEW",
+      "bytes": 14948,
+      "sha256": "088462627cea844e681517521e681903d3fd365e9359816649bcc7c69d7b67f7"
+    },
+    {
+      "code": "MIE",
+      "name": "MI Emirates",
+      "sourceCode": "MIE",
+      "url": "https://d7ypgrwz.sportdream.net/uploads/squadLogoUriDir/MIEmirates.png",
+      "status": "NEW",
+      "bytes": 9774,
+      "sha256": "2eb4de0fee886d2c6f7c4bb7f92b187684af8e07acee84dcc6528346523df02d"
+    },
+    {
+      "code": "AMW",
+      "filename": "AustralianCapitalTerritoryWomen.png",
+      "url": "https://d7ypgrwz.sportdream.net/uploads/squadLogoUriDir/AustralianCapitalTerritoryWomen.png",
+      "bytes": 16250,
+      "sha256": "2d7781bfd4cfec6182a1d4e037bc4464f934e5bcc5238981858962499ed1ccf3",
+      "name": "ACT Meteors Women",
+      "sourceCode": "AM-W",
+      "status": "NEW"
+    }
+  ],
+  "extendedSource": "Full original /tour/open/v1/match/list?recommendType=1&limit=100; ACT crest from original squad CDN",
+  "homeAudit20261121": {
+    "originalLoginVerified": true,
+    "sourceComparisons": [
+      {
+        "source": "https://d7ypgrwz.sportdream.net/uploads/squadLogoUriDir/AdelaideStrikersWomen.png",
+        "filename": "AdelaideStrikersWomen.png",
+        "size": 15896,
+        "matches": "ASW.png.asset.json"
+      },
+      {
+        "source": "https://d7ypgrwz.sportdream.net/uploads/squadLogoUriDir/Afghanistana.png",
+        "filename": "Afghanistana.png",
+        "size": 89836,
+        "matches": "AFA.png.asset.json"
+      },
+      {
+        "source": "https://d7ypgrwz.sportdream.net/uploads/squadLogoUriDir/Australia.png",
+        "filename": "Australia.png",
+        "size": 18320,
+        "matches": "AUS.png.asset.json"
+      },
+      {
+        "source": "https://d7ypgrwz.sportdream.net/uploads/squadLogoUriDir/BrisbaneHeatWomen.png",
+        "filename": "BrisbaneHeatWomen.png",
+        "size": 10370,
+        "matches": "BHW.png.asset.json"
+      },
+      {
+        "source": "https://d7ypgrwz.sportdream.net/uploads/squadLogoUriDir/DesertVipers.png",
+        "filename": "DesertVipers.png",
+        "size": 14948,
+        "matches": "DV.png.asset.json"
+      },
+      {
+        "source": "https://d7ypgrwz.sportdream.net/uploads/squadLogoUriDir/England.png",
+        "filename": "England.png",
+        "size": 34928,
+        "matches": "ENG.png.asset.json"
+      },
+      {
+        "source": "https://d7ypgrwz.sportdream.net/uploads/squadLogoUriDir/GulfGiants.png",
+        "filename": "GulfGiants.png",
+        "size": 8625,
+        "matches": "GG.png.asset.json"
+      },
+      {
+        "source": "https://d7ypgrwz.sportdream.net/uploads/squadLogoUriDir/IrelandWomen.png",
+        "filename": "IrelandWomen.png",
+        "size": 13497,
+        "matches": "IRE.png.asset.json"
+      },
+      {
+        "source": "https://d7ypgrwz.sportdream.net/uploads/squadLogoUriDir/LumbiniLions.png",
+        "filename": "LumbiniLions.png",
+        "size": 95942,
+        "matches": "LBL.png.asset.json"
+      },
+      {
+        "source": "https://d7ypgrwz.sportdream.net/uploads/squadLogoUriDir/MIEmirates.png",
+        "filename": "MIEmirates.png",
+        "size": 9774,
+        "matches": "MIE.png.asset.json"
+      },
+      {
+        "source": "https://d7ypgrwz.sportdream.net/uploads/squadLogoUriDir/MelbourneRenegadesWomen.png",
+        "filename": "MelbourneRenegadesWomen.png",
+        "size": 15090,
+        "matches": "MRW.png.asset.json"
+      },
+      {
+        "source": "https://d7ypgrwz.sportdream.net/uploads/squadLogoUriDir/MelbourneStarsWomen.png",
+        "filename": "MelbourneStarsWomen.png",
+        "size": 17663,
+        "matches": "MSW.png.asset.json"
+      },
+      {
+        "source": "https://d7ypgrwz.sportdream.net/uploads/squadLogoUriDir/Nepal.png",
+        "filename": "Nepal.png",
+        "size": 64489,
+        "matches": "NEP.png.asset.json"
+      },
+      {
+        "source": "https://d7ypgrwz.sportdream.net/uploads/squadLogoUriDir/NetherlandsWomen.png",
+        "filename": "NetherlandsWomen.png",
+        "size": 38517,
+        "matches": "NED.png.asset.json"
+      },
+      {
+        "source": "https://d7ypgrwz.sportdream.net/uploads/squadLogoUriDir/PakistanWomen.png",
+        "filename": "PakistanWomen.png",
+        "size": 58132,
+        "matches": "PAK.png.asset.json"
+      },
+      {
+        "source": "https://d7ypgrwz.sportdream.net/uploads/squadLogoUriDir/ScotlandWomen.png",
+        "filename": "ScotlandWomen.png",
+        "size": 52667,
+        "matches": "SCO.png.asset.json"
+      },
+      {
+        "source": "https://d7ypgrwz.sportdream.net/uploads/squadLogoUriDir/SharjahWarriors.png",
+        "filename": "SharjahWarriors.png",
+        "size": 17681,
+        "matches": "SW.png.asset.json"
+      },
+      {
+        "source": "https://d7ypgrwz.sportdream.net/uploads/squadLogoUriDir/SriLankaWomen.png",
+        "filename": "SriLankaWomen.png",
+        "size": 16197,
+        "matches": "SL.png.asset.json"
+      },
+      {
+        "source": "https://d7ypgrwz.sportdream.net/uploads/squadLogoUriDir/SudurpaschimRoyals.png",
+        "filename": "SudurpaschimRoyals.png",
+        "size": 93899,
+        "matches": "SPR.png.asset.json"
+      },
+      {
+        "source": "https://d7ypgrwz.sportdream.net/uploads/squadLogoUriDir/UAEBulls.png",
+        "filename": "UAEBulls.png",
+        "size": 38655,
+        "matches": "UAEB.png.asset.json"
+      },
+      {
+        "source": "https://d7ypgrwz.sportdream.net/uploads/squadLogoUriDir/UnitedArabEmirates.png",
+        "filename": "UnitedArabEmirates.png",
+        "size": 29427,
+        "matches": "UAE.png.asset.json"
+      },
+      {
+        "source": "https://d7ypgrwz.sportdream.net/uploads/squadLogoUriDir/UnitedTigers.png",
+        "filename": "UnitedTigers.png",
+        "size": 42603,
+        "matches": "united-tigers.png.asset.json"
+      },
+      {
+        "source": "https://d7ypgrwz.sportdream.net/uploads/squadLogoUriDir/YasLions.png",
+        "filename": "YasLions.png",
+        "size": 66205,
+        "matches": "YAS.png.asset.json"
+      },
+      {
+        "source": "https://d7ypgrwz.sportdream.net/uploads/squadLogoUriDir/ZimbabweWomen.png",
+        "filename": "ZimbabweWomen.png",
+        "size": 13702,
+        "matches": "ZIM.png.asset.json"
+      },
+      {
+        "source": "https://d7ypgrwz.sportdream.net/uploads/squadLogoUriDir/ChitwanRhinos.png",
+        "filename": "ChitwanRhinos.png",
+        "matches": "CWR.png.asset.json",
+        "size": 72210
+      },
+      {
+        "source": "https://d7ypgrwz.sportdream.net/uploads/squadLogoUriDir/KarnaliYaks.png",
+        "filename": "KarnaliYaks.png",
+        "matches": "KYK.png.asset.json",
+        "size": 19622
+      },
+      {
+        "source": "https://d7ypgrwz.sportdream.net/uploads/squadLogoUriDir/KathmanduGorkhas.png",
+        "filename": "KathmanduGorkhas.png",
+        "matches": "KTM.png.asset.json",
+        "size": 19556
+      },
+      {
+        "source": "https://d7ypgrwz.sportdream.net/uploads/squadLogoUriDir/PokharaAvengers.png",
+        "filename": "PokharaAvengers.png",
+        "matches": "PKA.png.asset.json",
+        "size": 72050
+      },
+      {
+        "source": "https://d7ypgrwz.sportdream.net/uploads/squadLogoUriDir/ArabianAces.png",
+        "filename": "ArabianAces.png",
+        "matches": "ARA.png.asset.json",
+        "size": 78445
+      },
+      {
+        "source": "https://d7ypgrwz.sportdream.net/uploads/squadLogoUriDir/RoyalDesertChampions.png",
+        "filename": "RoyalDesertChampions.png",
+        "matches": "RDC.png.asset.json",
+        "size": 69524
+      },
+      {
+        "source": "https://d7ypgrwz.sportdream.net/uploads/squadLogoUriDir/HobartHurricanesWomen.png",
+        "filename": "HobartHurricanesWomen.png",
+        "matches": "HBW.png.asset.json",
+        "size": 16776
+      },
+      {
+        "source": "https://d7ypgrwz.sportdream.net/uploads/squadLogoUriDir/SydneyThunderWomen.png",
+        "filename": "SydneyThunderWomen.png",
+        "matches": "STW.png.asset.json",
+        "size": 13471
+      },
+      {
+        "source": "https://d7ypgrwz.sportdream.net/uploads/squadLogoUriDir/SydneySixersWomen.png",
+        "filename": "SydneySixersWomen.png",
+        "matches": "SSW.png.asset.json",
+        "size": 17218
+      },
+      {
+        "source": "https://d7ypgrwz.sportdream.net/uploads/squadLogoUriDir/PerthScorchersWomen.png",
+        "filename": "PerthScorchersWomen.png",
+        "matches": "PSW.png.asset.json",
+        "size": 20329
+      },
+      {
+        "source": "https://d7ypgrwz.sportdream.net/uploads/squadLogoUriDir/India.png",
+        "filename": "India.png",
+        "matches": "IN.png.asset.json",
+        "size": 36817
+      },
+      {
+        "source": "https://d7ypgrwz.sportdream.net/uploads/squadLogoUriDir/NewZealand.png",
+        "filename": "NewZealand.png",
+        "matches": "NZ.png.asset.json",
+        "size": 47210
+      },
+      {
+        "source": "https://d7ypgrwz.sportdream.net/uploads/squadLogoUriDir/Afghanistan.png",
+        "filename": "Afghanistan.png",
+        "matches": "AFG.png.asset.json",
+        "size": 19244
+      },
+      {
+        "source": "https://d7ypgrwz.sportdream.net/uploads/squadLogoUriDir/Zimbabwe.png",
+        "filename": "Zimbabwe.png",
+        "matches": "ZIM.png.asset.json",
+        "size": 13702
+      }
+    ],
+    "unavailableTeamSources": [
+      "EMB",
+      "EMR",
+      "AJM",
+      "ABD",
+      "DUB"
+    ],
+    "emptyOriginalFeedLogo": [
+      "BN-A"
+    ],
+    "shortCodeAliases": [
+      "KNY \u2192 KYK",
+      "LUM \u2192 LBL",
+      "POK \u2192 PKA"
+    ]
+  }
+}

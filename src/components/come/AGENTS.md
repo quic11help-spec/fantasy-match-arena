@@ -1,0 +1,33 @@
+- TeamPitch and contest Stats use a shared screenshot-extracted DT shield image for player markers and the footer legend so completed views keep the same artwork.
+- Upcoming team previews use match-ordered side metadata and the shared Flag renderer; scope preview-only header and ground sizing to avoid changing other match screens.
+- Upcoming team ground = screen-fixed green gradient (sticky layer) + photo-extracted white-alpha line/trophy layer that scrolls with players; never replace with the generic pitch image, because the owner's reference keeps colour fixed while lines move.
+- Completed TeamPitch uses the upcoming photo-extracted ground-lines layer (rounded boundary ends after bowlers, scrolls with players) over a screen-fixed green, with is-done spacing measured from the owner real-app screenshot; the top stripe band is a masked ::before so it never leaves a seam; portraits map by short name in player-portraits.
+- The completed-team (DT) screen and the Cr/Pts team preview headers are permanently locked to the owner-approved real-app reference (9 Nov 2026): never alter their sizes, positions, pills, chips, header line or scroll limits; a new request touching them must be confirmed with the owner first.
+- Player portraits must show the full head (hair not touching the top edge); scripts/health_check.py no longer exists, so check for cut-head photos with scripts/check_portraits.py and regenerate any new cutout with headroom before shipping.
+- Explore destinations use one shared source-artwork navigation with active/inactive images; never overlay it with the legacy footer bitmap because it blocks links and changes sizes.
+- Original native casino games (Mines, Dice, Limbo, Wheel, Chicken) are dedicated replicas using downloaded source artwork; casino rounds (CasinoPlayer + OriginalMines) debit/credit the real wallet only via server casino_play / casino_mines_* functions, never client math. Generic CasinoPlayer remains only for games not yet replicated.
+- Native Aviator (OriginalAviator) bets on the real wallet via casino_aviator_start/status/cash; the crash point stays server-side and cash-out multiplier uses server time, so the client can never pick a result.
+- Match overview, contest and team screens use shared reference-specific CSS and a non-zoomed phone frame; keep this styling isolated so the reference density does not alter wallet and home screens.
+- Completed team grounds auto-derive Dream Team (DT) from final API points when the admin didn't pick one, and choose male/female player placeholders from the match ("-W"/Women); keeps DT and portraits automatic.
+- Resolve team artwork through the shared team-logo alias module and render uploaded crests without circular clipping.
+- ComeLogo is the user's screenshot-extracted flat white script (come-logo-white-flat asset); never redraw or re-tint it.
+- Player background removal uses fixed corner colours and protects the central head region; never reseed from skin along side edges or delete detached face components.
+- Screenshot-extracted saved player portraits use the shared portrait resolver so future matches reuse the original faces without changing team layout.
+- Balance typography uses balance-amount; game-wallet-cache publishes server balances before animations so headers, games and return screens share one refreshed profile.
+- Splash uses a plain background before playback, never a static logo or fade.
+- Fresh root mounts replay the original splash without a persistent cooldown; reloads and browser page restores open the page directly; internal navigation must not remount it.
+- Sport tab icons (Cricket/Football/Kabaddi) and the lineup shirt icon live in src/components/come/sport-icons.tsx; every screen imports them so icons never drift between Home, All Matches, Point System and Explore.
+- Fonts: --font-page on .app-frame (Montserrat; Heebo on FANTASY_PATHS); @theme is inline so utilities go through it.
+- Screenshot groundFirst may reverse pitch side order while retaining header order, preserving reference chip colours without changing locked layouts.
+- TeamPitch uses teamDisplayTotal; incomplete rosters show unavailable points, never a fabricated zero, without changing saved results.
+- WalletBetAmount shares original-limit stake entry independent of available funds; server wallet checks reject unfunded bets, and active wagers never resize.
+- Screenshot player faces register in player-portraits and use existing portraitPlacement; preserve locked frame CSS and keep DT/C/VC badges outside image bytes.
+- Flag selects artwork through teamLogoArtwork (source, saved, legacy); size changes dimensions only so screen density cannot swap identity.
+<!-- AGENT-MEMORY:BEGIN -->
+- Source-measured casino styling stays under .om and its game-info dialog; never resize or recolor the shared withdrawal screen to match a bank subsection.
+- Never reintroduce Aviator demo balances, fabricated players or local wagers.
+- Native game sounds use verified source recordings through game-sound; useWalletRound passes game identity, while standalone Mines/Dice trigger their own source events so no synthesized sound replaces original audio.
+- Prediction box geometry stays inside prediction-* selectors and compensates the existing frame zoom; isolating source measurements preserves locked match/wallet layouts and market state.
+<!-- AGENT-MEMORY:END -->
+- Screenshot cutouts whose shoulders were hidden by the DT shield are completed with scripts/restore_portrait_shoulders.py (mirror the visible shoulder, strip shield yellow only on non-yellow jerseys) so faces never look cut off.
+- Original Games catalog artwork can be visible without a playable integration: mark those tiles unavailable and keep server-settled wallet games separately accessible; never restore local demo engines as substitutes.

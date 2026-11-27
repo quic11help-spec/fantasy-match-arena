@@ -1,0 +1,25 @@
+# Phone comparison
+
+## Current owner screenshot request
+- [x] Add SL-A–IND-A completed reference with T2 rank one ₹950,472 and T1 ₹49, preserving existing records.
+- [x] Apply one-time wallet correction to confirmed total ₹950,570, preserving an idempotent audit receipt.
+- [x] Hide published Lovable badge permanently.
+- [x] Verify owner completed card, winnings, team points and provide screenshots.
+
+- [x] Inspect the reported mobile-hook error: React is explicitly imported; no current diagnostic reproduces the report.
+- [x] Capture fresh equal-sized phone views of public original screens and signed-in app screens; 42 labeled screenshots delivered.
+- [ ] Complete Create Team and captain comparison: original match opens login; current role tabs checked but eleven-player draft not completed.
+- [ ] Compare saved DT/CR teams: blocked by missing original session/screenshots and no saved teams in the test account.
+- [ ] Correct outstanding display differences: needs same-state original references for protected views; no speculative UI edits applied.
+- [x] Deliver screenshots with a precise checked / different / blocked report; temporary test profile removed, existing financial data unchanged.- [ ] Log into the original site with OTP and compare old/completed matches (All Matches, DT/CR teams) without asking again.
+
+- [x] SL-A–IND-A completed match home screen par dikhana
+- [x] Purani winning har baar ₹49/₹100 rakhne ka rule code me check
+- [x] Owner balance clear karke ₹9,50,570 wapas add
+
+## Migration (current)
+- [ ] Schema Lovable Cloud me lagana
+- [ ] Data import (12 CSV)
+- [ ] Users: pehle OTP login par purane profile se jodna
+- [ ] APITXT_API_KEY, CRICKETDATA_API_KEY secrets
+- [ ] Publish ke baad custom domain jodna

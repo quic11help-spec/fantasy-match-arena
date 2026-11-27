@@ -1,0 +1,26 @@
+.om.native-chicken { background: var(--native-base); }
+.om.native-chicken .oc-road { background: var(--native-base); }
+.om.native-chicken .oc-side { flex-basis: 114px; border: 0; background: none; }
+.om.native-chicken .oc-side::before { content: ""; position: absolute; right: 0; top: 0; width: 22px; height: 310px; background: linear-gradient(var(--native-chicken-divider) 0 79px,transparent 79px 94px,var(--native-chicken-divider) 94px 168px,transparent 168px); }
+.om.native-chicken .oc-side::after { content: ""; position: absolute; left: 0; top: 169px; width: 92px; height: 56px; background: repeating-linear-gradient(90deg,var(--native-chicken-divider) 0 21px,transparent 21px 24px); border-radius: 2px; }
+.om.native-chicken .oc-traffic-art { left: 17.5px; height: 123.5px; }
+.oc-traffic-bulb { position: absolute; left: 39px; top: 66px; width: 16px; height: 16px; border-radius: 50%; background: var(--native-traffic-light); }
+.om.native-chicken .oc-grass { left: 12px; bottom: 10px; }
+.om.native-chicken .oc-lane { height: 290px; margin-top: 5px; border-color: var(--native-chicken-divider); }
+.om.native-chicken .oc-hole { position: absolute; top: 177px; height: 40px; }
+.om.native-chicken .oc-mult { position: absolute; top: 232px; width: 76px; height: 28px; padding: 0; border-radius: 14px; line-height: 28px; text-align: center; background: var(--native-chicken-chip); font-weight: 600; }
+.om.native-chicken .oc-mult.cur { background: var(--game-win); color: var(--native-base); }
+.om.native-chicken .oc-lane .oc-chick { position: absolute; top: 165px; left: 50%; transform: translateX(-50%); animation: chicken-step-in .2s ease-out; }
+.om.native-chicken .oc-side .oc-chick { top: 170px; z-index: 2; }
+.om.native-chicken .oc-car { top: 142px; }
+.oc-ambient-car { position: absolute; top: -110px; width: 50px; height: 110px; z-index: 1; pointer-events: none; animation: chicken-traffic 5s linear infinite; }
+.oc-lane:nth-child(6n) .oc-ambient-car { animation-delay: -2.5s; }
+.oc-lane.done .oc-ambient-car, .oc-lane:has(.oc-car) .oc-ambient-car { display: none; }
+.om.native-chicken .om-panel { margin-top: 0; }
+.om.native-chicken .oc-go { height: 40px; margin-top: 15px; }
+.oc-select-wrap { position: relative; margin-top: 8px; }
+.om.native-chicken .oc-select { appearance: none; height: 40px; padding-right: 40px; font-size: 15px; font-weight: 600; }
+.oc-select-wrap > svg { position: absolute; right: 12px; top: 12px; width: 16px; height: 16px; color: var(--game-muted); pointer-events: none; }
+@keyframes chicken-traffic { to { transform: translateY(440px); } }
+@keyframes chicken-step-in { from { transform: translateX(-85px); } to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .oc-ambient-car { animation: none; top: 80px; } .om.native-chicken .oc-lane .oc-chick { animation: none; } }
