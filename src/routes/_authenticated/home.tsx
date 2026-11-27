@@ -149,7 +149,8 @@ function Home() {
   const list0 = publicFeed?.matchesAt ? (filter === "Starting Soon" ? [...base].sort((a, b) => (a.start ?? 0) - (b.start ?? 0)) : base).slice(0, 5) : hasReference ? base.slice(0, 5) : !live
     ? filter === "Recommended" ? recommended : filter === "Starting Soon" ? startingSoon : popular
     : filter === "Starting Soon" ? base.filter((m) => !m.footer) : filter === "Popular" ? base.slice(0, 5) : base;
-  const list = list0.filter((m) => !isLiveMatch(m));
+  // Upcoming fixtures always show date-wise (soonest first), whatever tab is open.
+  const list = list0.filter((m) => !isLiveMatch(m)).sort((a, b) => (a.start ?? 0) - (b.start ?? 0));
   const qc = useQueryClient();
   useEffect(() => { [kabaddiComing, footballComing].forEach((u) => { const i = new Image(); i.src = u; }); }, []);
   useEffect(() => {
