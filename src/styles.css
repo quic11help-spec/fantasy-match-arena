@@ -1204,7 +1204,7 @@ html:has(.app-frame.light-chrome), body:has(.app-frame.light-chrome) { backgroun
 @font-face { font-family: "Heebo"; src: url("/fonts/heebo-black.ttf") format("truetype"); font-weight: 900; font-style: normal; font-display: block; }
 /* Live browser inspection, 15 Nov: real cards use Cadillac for digits/codes and Heebo for supporting text. */
 @font-face { font-family: "Match Cadillac Medium"; src: url("/fonts/match-cadillac-medium.ttf") format("truetype"); font-weight: 500; font-style: normal; font-display: block; }
-@font-face { font-family: "Prediction Cadillac Regular"; src: url("/__l5e/assets-v1/6c8774b1-2b46-4088-a3a5-018fc952ecb6/prediction-cadillac-regular.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: block; }
+@font-face { font-family: "Prediction Cadillac Regular"; src: url("/__l5e/assets-v1/94161564-f4ec-457b-a99a-f5c2b7961f49/prediction-cadillac-regular.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: block; }
 /* Original 384px phone measurements, compensated only for the existing 0.88 frame zoom. */
 .prediction-home-section { padding-inline: 17.739px; color: var(--prediction-pick-text); }
 .prediction-home-section h2 { font-family: var(--font-match-semibold); font-weight: 600; font-size: 17.739px; }
@@ -1564,11 +1564,11 @@ html:has(.app-frame.light-chrome), body:has(.app-frame.light-chrome) { backgroun
 .native-game-limits > div { display: flex; justify-content: space-between; gap: 12px; padding-block: 10px; border-bottom: 1px solid var(--game-border); }
 .native-game-limits dt { color: var(--game-muted); }
 @media (prefers-reduced-motion: reduce) { .om .ow-ring { transition: none; } }
-@font-face { font-family: "Come Native Montserrat"; src: url("/__l5e/assets-v1/89ecd324-e05d-4085-b761-fc7e3891c70f/native-Medium.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: block; }
-@font-face { font-family: "Come Native Montserrat"; src: url("/__l5e/assets-v1/8233e556-4749-46af-b588-9f141cc1e7c0/native-SemiBold.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: block; }
-@font-face { font-family: "Come Native Montserrat"; src: url("/__l5e/assets-v1/85313d40-7a20-47be-82fc-5603c3fc62e0/native-Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: block; }
-@font-face { font-family: "Come Aviator Inter"; src: url("/__l5e/assets-v1/57d53e9d-fe4c-4ed4-86c2-0755b6a43c11/aviator-inter-regular.woff2") format("truetype"); font-weight: 400; font-style: normal; font-display: block; }
-@font-face { font-family: "Come Aviator Inter"; src: url("/__l5e/assets-v1/ddde491b-15dd-42f7-aa56-aefd036171f6/aviator-inter-bold.woff2") format("truetype"); font-weight: 700; font-style: normal; font-display: block; }
+@font-face { font-family: "Come Native Montserrat"; src: url("/__l5e/assets-v1/553bfe8f-e72b-4778-a99b-01be82287ec2/native-Medium.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: block; }
+@font-face { font-family: "Come Native Montserrat"; src: url("/__l5e/assets-v1/c3996523-6a98-48b1-ad2e-241737c03a24/native-SemiBold.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: block; }
+@font-face { font-family: "Come Native Montserrat"; src: url("/__l5e/assets-v1/63555dd5-4794-4dc9-a085-f33ec0558560/native-Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: block; }
+@font-face { font-family: "Come Aviator Inter"; src: url("/__l5e/assets-v1/b3f09209-e8a8-447e-b7b2-9ac2be7cf872/aviator-inter-regular.woff2") format("truetype"); font-weight: 400; font-style: normal; font-display: block; }
+@font-face { font-family: "Come Aviator Inter"; src: url("/__l5e/assets-v1/d8291d11-cd36-436d-98e5-4abadfdb4ed0/aviator-inter-bold.woff2") format("truetype"); font-weight: 700; font-style: normal; font-display: block; }
 
 /* Home Cricket / Football / Kabaddi tabs — measured from the original Fantasy page at 384px (26 Nov).
    Original rendered px ÷ 0.88 frame zoom: row 42.4px with 1px rule, tab padding 8/10, icon 17.6px + 3.9px gap,
