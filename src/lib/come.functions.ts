@@ -5,6 +5,7 @@ import { teamPoints } from "./team-scoring";
 import type { LiveBoard } from "./live-demo";
 import { z } from "zod";
 import { bankFieldsSchema, completeBankSchema } from "./bank-form";
+import { assertActiveAccount, cleanSuspensionReason } from "./account-safety";
 
 type Ctx = { supabase: any; userId: string };
 
@@ -29,6 +30,7 @@ export const adminSaveLeaderboard = createServerFn({ method: "POST" })
   });
 
 async function assertAdmin(context: Ctx) {
+  await assertActiveAccount(context);
   const { data } = await context.supabase.rpc("has_role", { _user_id: context.userId, _role: "admin" });
   if (!data) throw new Error("Only admins can do this");
 }
@@ -112,6 +114,7 @@ export const requestDeposit = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .validator((d: { amount: number; method: string; utr: string; upi: string; ref?: string | undefined; aadhaar?: string | undefined }) => d)
   .handler(async ({ data, context }) => {
+    await assertActiveAccount(context);
     const amount = Number(data.amount);
     const ref = data.ref ? String(data.ref).slice(0, 40) : undefined;
     if (ref) {
@@ -136,6 +139,7 @@ export const requestWithdraw = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .validator((d: { amount: number; name: string; account: string; ifsc: string }) => bankFieldsSchema.extend({ amount: z.number().finite().min(110) }).refine(b => Boolean(b.name && b.account && b.ifsc), "Enter all bank details").parse(d))
   .handler(async ({ data, context }) => {
+    await assertActiveAccount(context);
     const amount = Number(data.amount);
     const name = String(data.name ?? "").trim();
     const account = String(data.account ?? "").replace(/\s/g, "");
@@ -293,6 +297,26 @@ export const adminSetAdmin = createServerFn({ method: "POST" })
     return { username: `${p.username ?? ""} (${p.short_id})` };
   });
 
+/** Suspend or reactivate a non-admin account; the database verifies admin access and writes the audit row atomically. */
+export const adminSetSuspension = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .validator((d: { userId: string; suspend: boolean; reason?: string }) => z.object({
+    userId: z.string().uuid(),
+    suspend: z.boolean(),
+    reason: z.string().max(240).optional(),
+  }).parse(d))
+  .handler(async ({ data, context }) => {
+    await assertAdmin(context);
+    const reason = cleanSuspensionReason(data.reason, data.suspend);
+    const { data: username, error } = await context.supabase.rpc("admin_set_account_suspension", {
+      _target: data.userId,
+      _suspend: data.suspend,
+      _reason: reason,
+    });
+    if (error) throw new Error(error.message);
+    return { ok: true, username: String(username ?? "") };
+  });
+
 export const adminListAdmins = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {
@@ -323,6 +347,7 @@ export const saveOwnBank = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .validator((d: { name: string; account: string; ifsc: string }) => completeBankSchema.parse(d))
   .handler(async ({ data, context }) => {
+    await assertActiveAccount(context);
     const db = await admin();
     const { error } = await db.from("profiles").update({ bank_details: data, bank_set_at: new Date().toISOString() }).eq("id", context.userId);
     if (error) throw new Error("Could not save bank account");

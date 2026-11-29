@@ -7,6 +7,7 @@ import { normalizePlayerRole, playerPhoto } from "./player-presentation";
 import { fetchDream11Points, fetchLiveFeed } from "./dream11-points";
 import { liveSnapshot, type LiveSnapshot } from "./live-snapshot";
 import { LIVE_POINTS_CACHE_MS } from "./live-refresh";
+import { assertActiveAccount } from "./account-safety";
 
 type Row = Match & { ended: boolean };
 let cache: { at: number; data: Row[] } | null = null;
@@ -500,7 +501,8 @@ export const listMatchPosters = createServerFn({ method: "GET" }).middleware([re
 });
 
 /** Makes the poster for the next upcoming match that has none yet (at most one per call). */
-export const ensureMatchPoster = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth]).handler(async (): Promise<{ made: string | null }> => {
+export const ensureMatchPoster = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth]).handler(async ({ context }): Promise<{ made: string | null }> => {
+  await assertActiveAccount(context);
   const now = Date.now();
   const upcoming = (await liveList()).filter((m) => !m.footer && m.time !== "Live" && (m.start ?? 0) > now + 30 * 60_000)
     .filter((u) => !BUNDLED_POSTERS.includes(posterPair(u).split("@")[0]!))
@@ -545,7 +547,8 @@ export const ensureMatchPoster = createServerFn({ method: "POST" }).middleware([
 });
 
 /** Every upcoming match gets its own YES/NO questions automatically (locked at match start); idempotent via the unique (question, lock_at) index. */
-export const ensurePredictionMarkets = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth]).handler(async (): Promise<{ added: number }> => {
+export const ensurePredictionMarkets = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth]).handler(async ({ context }): Promise<{ added: number }> => {
+  await assertActiveAccount(context);
   const { predictionTemplates } = await import("./prediction-templates");
   const now = Date.now();
   const list = (await liveList()).filter((m) => m.time !== "Live" && (m.start ?? 0) > now + 60_000).slice(0, 20);

@@ -1,5 +1,6 @@
 import { createFileRoute, Outlet, redirect } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
+import { AccountSuspensionGate } from "@/components/come/AccountSuspensionGate";
 
 /** Session check that survives brief network drops and token-refresh races. */
 async function hasSession() {
@@ -24,5 +25,5 @@ export const Route = createFileRoute("/_authenticated")({
   beforeLoad: async () => {
     if (!(await hasSession())) throw redirect({ to: "/" });
   },
-  component: () => <Outlet />,
+  component: () => <AccountSuspensionGate><Outlet /></AccountSuspensionGate>,
 });

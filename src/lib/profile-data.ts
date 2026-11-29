@@ -23,6 +23,8 @@ export async function loadProfile(db: SupabaseClient<Database>) {
     userCode: (p.user_code ?? "").trim(),
     balance: Number(p.balance),
     withdrawable: Number(p.withdrawable),
+    suspended: Boolean(p.suspended_at),
+    suspensionReason: p.suspension_reason ?? "",
     isAdmin: Boolean(role.data),
   };
 }

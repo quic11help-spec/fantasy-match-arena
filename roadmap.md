@@ -1,8 +1,15 @@
 # Phone comparison
 
 ## Current schedule request
-- [ ] Agle 30 din ke upcoming matches backend cache me refresh aur preserve karna.
-- [ ] Admin/home upcoming list me 30-day fixtures verify karna.
+- [x] Agle 30 din ke upcoming matches backend cache me refresh aur preserve karna.
+- [x] Admin/home upcoming list ke liye 63 backend fixtures aur 30-day retention tests verify karna.
+
+## Account safety request
+- [x] Admin se account suspend/reactivate karne ka secure backend aur audit reason.
+- [x] Suspended accounts ke protected/paid actions block karna, existing wallet/history preserve karna.
+- [x] OTP ke baad professional suspension screen me Contact Head Office dikhana; number admin-configurable banana.
+- [x] Account rules, related regressions aur full test suite pass; database grants/RLS verify.
+- [ ] Real signed-in admin/suspended-user browser check: saved session unavailable; preview mein OTP login karke verify karna.
 
 ## Current owner screenshot request
 - [x] Add SL-A–IND-A completed reference with T2 rank one ₹950,472 and T1 ₹49, preserving existing records.

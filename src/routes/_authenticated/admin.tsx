@@ -18,6 +18,7 @@ import { teamPoints } from "@/lib/team-scoring";
 import { toast } from "sonner";
 import { savedBank } from "@/lib/saved-bank";
 import { bankForm as parseBankForm } from "@/lib/bank-form";
+import { normalizeHeadOfficePhone } from "@/lib/account-safety";
 import { supabase } from "@/integrations/supabase/client";
 import { useProfile } from "@/hooks/use-profile";
 import { getCompletedMatches, getLiveMatches, getMatchPoints } from "@/lib/cricket.functions";
@@ -45,6 +46,7 @@ import {
   adminUpdateWin,
   adminSetAdmin,
   adminListAdmins,
+  adminSetSuspension,
 } from "@/lib/come.functions";
 
 export const Route = createFileRoute("/_authenticated/admin")({
@@ -376,6 +378,8 @@ function UserRow({
     short_id: number;
     user_code: string | null;
     bank_details?: unknown;
+    suspended_at: string | null;
+    suspension_reason: string | null;
   };
 }) {
   const setBankFn = useServerFn(adminSetBank);
@@ -386,6 +390,9 @@ function UserRow({
   const [name, setNamev] = useState(u.username ?? "");
   const setCode = useServerFn(adminSetUserCode);
   const [ucode, setUcode] = useState(u.user_code ?? "");
+  const setSuspension = useServerFn(adminSetSuspension);
+  const [reason, setReason] = useState(u.suspension_reason ?? "");
+  const [safetyBusy, setSafetyBusy] = useState(false);
   const [open, setOpen] = useState(false);
   const bankBlock = (
           <div className="space-y-2 rounded-[10px] bg-night-deep p-2.5">
@@ -419,7 +426,10 @@ function UserRow({
         className="flex w-full items-center justify-between text-left"
       >
         <span className="min-w-0">
-          <span className="block font-semibold text-night-text">{u.username || "No name"}</span>
+          <span className="block font-semibold text-night-text">
+            {u.username || "No name"}
+            {u.suspended_at && <span className="ml-2 rounded bg-brand-red/15 px-2 py-0.5 text-[10px] font-bold text-brand-red">Suspended</span>}
+          </span>
           <span className="block text-[12px] text-night-sub">Phone: +91 {u.phone}</span>
           <span className="block text-[12px] text-night-sub">
             User ID: {u.short_id}
@@ -489,6 +499,39 @@ function UserRow({
             </button>
           </div>
           {bankBlock}
+          <div className="space-y-2 rounded-[10px] border border-night-line bg-night-deep p-2.5">
+            <p className="text-[13px] font-semibold text-night-text">Account safety</p>
+            <p className="text-[12px] text-night-sub">
+              {u.suspended_at ? "This account cannot log in or start paid actions. Its wallet and history are unchanged." : "Suspend only when you find suspicious or fraudulent activity."}
+            </p>
+            <input
+              className={field}
+              placeholder={u.suspended_at ? "Reactivation note (optional)" : "Suspension reason (required)"}
+              value={reason}
+              onChange={(e) => setReason(e.target.value.slice(0, 240))}
+            />
+            <button
+              type="button"
+              disabled={safetyBusy}
+              className={`h-10 w-full rounded-[10px] text-[13px] font-semibold ${u.suspended_at ? "bg-brand-teal text-night-text" : "bg-brand-red text-night-text"} disabled:opacity-50`}
+              onClick={async () => {
+                if (safetyBusy) return;
+                setSafetyBusy(true);
+                try {
+                  const result = await setSuspension({ data: { userId: u.id, suspend: !u.suspended_at, reason } });
+                  toast.success(u.suspended_at ? `${result.username || "User"} reactivated` : `${result.username || "User"} suspended`);
+                  setReason("");
+                  qc.invalidateQueries({ queryKey: ["admin-users"] });
+                } catch (err) {
+                  toast.error((err as Error).message);
+                } finally {
+                  setSafetyBusy(false);
+                }
+              }}
+            >
+              {safetyBusy ? "Saving..." : u.suspended_at ? "Reactivate account" : "Suspend account"}
+            </button>
+          </div>
           <div className="flex gap-2">
             <input
               className={field}
@@ -686,6 +729,40 @@ function WinRow({
   );
 }
 
+function HeadOfficeContactSettings() {
+  const qc = useQueryClient();
+  const { data } = useQuery({
+    queryKey: ["head-office-contact-admin"],
+    queryFn: async () => (await supabase.from("app_settings").select("head_office_phone").eq("id", 1).maybeSingle()).data,
+  });
+  const [draft, setDraft] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const value = draft ?? data?.head_office_phone ?? "";
+  const save = async () => {
+    const normalized = normalizeHeadOfficePhone(value);
+    if (value.trim() && !normalized) return toast.error("Enter a valid 10–15 digit contact number");
+    setBusy(true);
+    const { error } = await supabase.from("app_settings").update({ head_office_phone: normalized || null, updated_at: new Date().toISOString() }).eq("id", 1);
+    setBusy(false);
+    if (error) return toast.error("Could not save Head Office contact");
+    setDraft(null);
+    qc.invalidateQueries({ queryKey: ["head-office-contact-admin"] });
+    qc.invalidateQueries({ queryKey: ["head-office-contact"] });
+    toast.success("Head Office contact updated");
+    return undefined;
+  };
+  return (
+    <div className="space-y-2.5 rounded-xl border border-night-line p-3">
+      <p className="text-[14px] font-semibold text-night-text">Head Office contact</p>
+      <p className="text-[12px] text-night-sub">This number appears on the suspended account screen after OTP login.</p>
+      <input className={field} inputMode="tel" placeholder="e.g. +91 98765 43210" value={value} onChange={(e) => setDraft(e.target.value.slice(0, 20))} />
+      <button type="button" disabled={busy} className="h-10 w-full rounded-[10px] bg-brand-teal text-[13px] font-semibold text-night-text disabled:opacity-50" onClick={save}>
+        {busy ? "Saving..." : "Save Head Office number"}
+      </button>
+    </div>
+  );
+}
+
 function AdminAccess() {
   const qc = useQueryClient();
   const set = useServerFn(adminSetAdmin);
@@ -714,7 +791,9 @@ function AdminAccess() {
     }
   };
   return (
-    <div className="space-y-2.5 rounded-xl border border-brand-yellow/50 p-3">
+    <div className="space-y-4">
+      <HeadOfficeContactSettings />
+      <div className="space-y-2.5 rounded-xl border border-brand-yellow/50 p-3">
       <p className="text-[14px] font-semibold text-night-text">Admin access</p>
       <p className="text-[12px] text-night-sub">
         Enter a 10-digit phone number or user ID. They get the full Admin Panel after reopening the
@@ -750,6 +829,7 @@ function AdminAccess() {
           Admins: {admins.map((a) => `${a.name} · ${a.phone}`).join(", ")}
         </div>
       )}
+      </div>
     </div>
   );
 }

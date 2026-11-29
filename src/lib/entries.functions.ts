@@ -10,9 +10,11 @@ import { screenshotSquad } from "./reference-squad";
 import { templateBySlug, templatePayout } from "./contest-catalog";
 import { matchTemplate, matchMega } from "./reference-contests";
 import { savedSquadPlayer } from './player-presentation';
+import { assertActiveAccount } from './account-safety';
 
 export const preparePaidContest = createServerFn({method:"POST"}).middleware([requireSupabaseAuth])
  .validator((d:{match:Match;slug?:string})=>{if(d.slug&&d.slug!=="mega"&&!matchTemplate(d.match,d.slug)&&!templateBySlug(d.slug))throw new Error("Unknown contest");return d;}).handler(async({data,context})=>{
+  await assertActiveAccount(context);
   const provider=data.match.providerId || data.match.id;
   const tpl=data.slug&&data.slug!=="mega"?(matchTemplate(data.match,data.slug)??templateBySlug(data.slug)):undefined;
   const byKind=(q:any)=>tpl?q.eq("contest_slug",tpl.slug):q.is("contest_slug",null).eq("entry_fee",49);
@@ -54,6 +56,7 @@ export const preparePaidContest = createServerFn({method:"POST"}).middleware([re
 type ContestPlayerLike={id:string;name:string;role?:"WK"|"BAT"|"AR"|"BOWL";side?:string;credits?:number;image?:string};
 export const savePaidTeam=createServerFn({method:"POST"}).middleware([requireSupabaseAuth])
  .validator((d:{match:Match;entry:ContestEntry})=>{validatePaidTeam(d.entry);return d;}).handler(async({data,context})=>{
+  await assertActiveAccount(context);
   const key=process.env["CRICKETDATA_API_KEY"];
   const provider=data.match.providerId||data.match.id;
   const raw=key?await fetch(`https://api.cricapi.com/v1/match_squad?apikey=${key}&id=${encodeURIComponent(provider)}`).then(r=>r.json()).catch(()=>({})) as {data?:{teamName?:string;players?:{id?:string;name?:string;role?:string;credits?:number}[]}[]}:{};
@@ -77,7 +80,8 @@ export const savePaidTeam=createServerFn({method:"POST"}).middleware([requireSup
   if(error) throw new Error("Could not save team");return {id,entry};
  });
 export const joinPaidContest=createServerFn({method:"POST"}).middleware([requireSupabaseAuth])
- .validator((d:{contestId:string;teamId:string})=>d).handler(async({data,context})=>{
+  .validator((d:{contestId:string;teamId:string})=>d).handler(async({data,context})=>{
+  await assertActiveAccount(context);
   const {data:id,error}=await context.supabase.rpc("join_paid_contest",{_contest:data.contestId,_team:data.teamId});
   if(error)throw new Error(error.message);return {id};
  });

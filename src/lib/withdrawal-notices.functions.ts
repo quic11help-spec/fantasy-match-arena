@@ -1,6 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { validateNotice, type WithdrawalNotice, type WithdrawalTarget } from "./withdrawal-notices";
+import { assertActiveAccount } from "./account-safety";
 
 export const getWithdrawalNotices = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
@@ -28,6 +29,7 @@ export const sendWithdrawalNotice = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .validator(validateNotice)
   .handler(async ({ context, data }) => {
+    await assertActiveAccount(context);
     const { data: id, error } = await context.supabase.rpc("send_withdrawal_notice", {
       _transaction_id: data.transactionId,
       _title: data.title,

@@ -14,9 +14,45 @@ export type Database = {
   }
   public: {
     Tables: {
+      account_suspensions: {
+        Row: {
+          action: string
+          actor_id: string | null
+          created_at: string
+          id: string
+          reason: string
+          user_id: string
+        }
+        Insert: {
+          action: string
+          actor_id?: string | null
+          created_at?: string
+          id?: string
+          reason: string
+          user_id: string
+        }
+        Update: {
+          action?: string
+          actor_id?: string | null
+          created_at?: string
+          id?: string
+          reason?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "account_suspensions_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       app_settings: {
         Row: {
           banners_on: boolean
+          head_office_phone: string | null
           id: number
           live_board: Json
           match_megas: Json
@@ -27,6 +63,7 @@ export type Database = {
         }
         Insert: {
           banners_on?: boolean
+          head_office_phone?: string | null
           id?: number
           live_board?: Json
           match_megas?: Json
@@ -37,6 +74,7 @@ export type Database = {
         }
         Update: {
           banners_on?: boolean
+          head_office_phone?: string | null
           id?: number
           live_board?: Json
           match_megas?: Json
@@ -452,6 +490,9 @@ export type Database = {
           id: string
           phone: string
           short_id: number
+          suspended_at: string | null
+          suspended_by: string | null
+          suspension_reason: string | null
           user_code: string | null
           username: string | null
           withdrawable: number
@@ -464,6 +505,9 @@ export type Database = {
           id: string
           phone: string
           short_id?: number
+          suspended_at?: string | null
+          suspended_by?: string | null
+          suspension_reason?: string | null
           user_code?: string | null
           username?: string | null
           withdrawable?: number
@@ -476,6 +520,9 @@ export type Database = {
           id?: string
           phone?: string
           short_id?: number
+          suspended_at?: string | null
+          suspended_by?: string | null
+          suspension_reason?: string | null
           user_code?: string | null
           username?: string | null
           withdrawable?: number
@@ -636,6 +683,10 @@ export type Database = {
       admin_decide_tx: {
         Args: { _approve: boolean; _id: string }
         Returns: undefined
+      }
+      admin_set_account_suspension: {
+        Args: { _reason: string; _suspend: boolean; _target: string }
+        Returns: string
       }
       casino_aviator_cash: { Args: { _round: string }; Returns: Json }
       casino_aviator_mult: { Args: { _ms: number }; Returns: number }
