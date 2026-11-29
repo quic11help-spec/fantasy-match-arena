@@ -3,7 +3,7 @@ import { useState } from "react";
 import { formatINR } from "@/lib/inr";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
-import { ChevronLeft, Search, Plus, Trash2, Save } from "lucide-react";
+import { ChevronLeft, Search, Plus, Trash2, Save, ShieldAlert } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PredictionAdmin } from "@/components/come/PredictionAdmin";
 import { ContestAdmin } from "@/components/come/ContestAdmin";
@@ -70,6 +70,7 @@ const field =
 
 type Tab =
   | "users"
+  | "suspended"
   | "bank"
   | "notifications"
   | "money"
@@ -85,6 +86,7 @@ type Tab =
   | "contests";
 const TABS: [Tab, string][] = [
   ["users", "Users"],
+  ["suspended", "Suspended"],
   ["bank", "Bank Account"],
   ["notifications", "Notifications"],
   ["money", "Add Money"],
@@ -135,6 +137,7 @@ function Admin() {
       </div>
       <div className="px-4 pt-4">
         {tab === "users" && <Users />}
+        {tab === "suspended" && <SuspendedAccounts />}
         {tab === "bank" && <Users bankOnly />}
         {tab === "notifications" && <WithdrawalNotificationAdmin />}
         {tab === "money" && <AddFunds />}
@@ -390,9 +393,6 @@ function UserRow({
   const [name, setNamev] = useState(u.username ?? "");
   const setCode = useServerFn(adminSetUserCode);
   const [ucode, setUcode] = useState(u.user_code ?? "");
-  const setSuspension = useServerFn(adminSetSuspension);
-  const [reason, setReason] = useState(u.suspension_reason ?? "");
-  const [safetyBusy, setSafetyBusy] = useState(false);
   const [open, setOpen] = useState(false);
   const bankBlock = (
           <div className="space-y-2 rounded-[10px] bg-night-deep p-2.5">
@@ -499,39 +499,6 @@ function UserRow({
             </button>
           </div>
           {bankBlock}
-          <div className="space-y-2 rounded-[10px] border border-night-line bg-night-deep p-2.5">
-            <p className="text-[13px] font-semibold text-night-text">Account safety</p>
-            <p className="text-[12px] text-night-sub">
-              {u.suspended_at ? "This account cannot log in or start paid actions. Its wallet and history are unchanged." : "Suspend only when you find suspicious or fraudulent activity."}
-            </p>
-            <input
-              className={field}
-              placeholder={u.suspended_at ? "Reactivation note (optional)" : "Suspension reason (required)"}
-              value={reason}
-              onChange={(e) => setReason(e.target.value.slice(0, 240))}
-            />
-            <button
-              type="button"
-              disabled={safetyBusy}
-              className={`h-10 w-full rounded-[10px] text-[13px] font-semibold ${u.suspended_at ? "bg-brand-teal text-night-text" : "bg-brand-red text-night-text"} disabled:opacity-50`}
-              onClick={async () => {
-                if (safetyBusy) return;
-                setSafetyBusy(true);
-                try {
-                  const result = await setSuspension({ data: { userId: u.id, suspend: !u.suspended_at, reason } });
-                  toast.success(u.suspended_at ? `${result.username || "User"} reactivated` : `${result.username || "User"} suspended`);
-                  setReason("");
-                  qc.invalidateQueries({ queryKey: ["admin-users"] });
-                } catch (err) {
-                  toast.error((err as Error).message);
-                } finally {
-                  setSafetyBusy(false);
-                }
-              }}
-            >
-              {safetyBusy ? "Saving..." : u.suspended_at ? "Reactivate account" : "Suspend account"}
-            </button>
-          </div>
           <div className="flex gap-2">
             <input
               className={field}
@@ -567,6 +534,161 @@ function UserRow({
           </div>
         </div>
       )}
+    </div>
+  );
+}
+
+function SuspendedAccounts() {
+  const qc = useQueryClient();
+  const setSuspension = useServerFn(adminSetSuspension);
+  const [reason, setReason] = useState("");
+  const [q, setQ] = useState("");
+  const [busyId, setBusyId] = useState<string | null>(null);
+  const { data: all = [] } = useQuery({
+    queryKey: ["admin-users"],
+    staleTime: 30_000,
+    queryFn: async () =>
+      (await supabase.from("profiles").select("*").order("created_at", { ascending: false }))
+        .data ?? [],
+  });
+  const { data: history = [] } = useQuery({
+    queryKey: ["admin-suspension-history"],
+    staleTime: 30_000,
+    queryFn: async () =>
+      (
+        await supabase
+          .from("account_suspensions")
+          .select("id, user_id, action, reason, created_at")
+          .order("created_at", { ascending: false })
+          .limit(20)
+      ).data ?? [],
+  });
+  const suspended = all.filter((u) => u.suspended_at);
+  const ql = q.trim().toLowerCase();
+  const matches = ql
+    ? all
+        .filter((u) => !u.suspended_at && `${u.username ?? ""} ${u.phone} ${u.short_id}`.toLowerCase().includes(ql))
+        .slice(0, 8)
+    : [];
+  const names = new Map(all.map((u) => [u.id, `${u.username || "No name"} · +91 ${u.phone}`]));
+  const run = async (u: { id: string; username: string | null }, suspend: boolean) => {
+    if (busyId) return;
+    setBusyId(u.id);
+    try {
+      const r = await setSuspension({ data: { userId: u.id, suspend, reason } });
+      toast.success(suspend ? `${r.username || "User"} suspended` : `${r.username || "User"} reactivated`);
+      setReason("");
+      qc.invalidateQueries({ queryKey: ["admin-users"] });
+      qc.invalidateQueries({ queryKey: ["admin-suspension-history"] });
+    } catch (err) {
+      toast.error((err as Error).message);
+    } finally {
+      setBusyId(null);
+    }
+  };
+  return (
+    <div className="space-y-4">
+      <div className="rounded-xl border border-brand-red/40 bg-night-deep p-3">
+        <div className="flex items-center gap-2">
+          <ShieldAlert className="size-5 shrink-0 text-brand-red" aria-hidden="true" />
+          <p className="text-[14px] font-semibold text-night-text">Suspended accounts ({suspended.length})</p>
+        </div>
+        <p className="mt-1 text-[12px] leading-5 text-night-sub">
+          These accounts cannot log in or start paid actions. Their wallet, teams and history stay
+          untouched. Reactivate any time.
+        </p>
+        {!suspended.length && (
+          <p className="mt-3 text-[13px] text-night-sub">No account is suspended right now.</p>
+        )}
+        <div className="mt-3 space-y-2.5">
+          {suspended.map((u) => (
+            <div key={u.id} className="rounded-[10px] border border-night-line bg-night-tile p-3">
+              <p className="text-[14px] font-semibold text-night-text">{u.username || "No name"}</p>
+              <p className="text-[12px] text-night-sub">Phone: +91 {u.phone} · User ID: {u.short_id}</p>
+              <p className="mt-1 text-[12px] text-night-sub">
+                Suspended: {u.suspended_at ? new Date(u.suspended_at).toLocaleString() : "—"}
+              </p>
+              <p className="mt-1 text-[12px] text-night-text">
+                Reason: {u.suspension_reason || "Not recorded"}
+              </p>
+              <button
+                type="button"
+                disabled={busyId === u.id}
+                onClick={() => run(u, false)}
+                className="mt-2 h-10 w-full rounded-[10px] bg-brand-teal text-[13px] font-semibold text-night-text disabled:opacity-50"
+              >
+                {busyId === u.id ? "Saving..." : "Reactivate account"}
+              </button>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className="space-y-2.5 rounded-xl border border-night-line p-3">
+        <p className="text-[14px] font-semibold text-night-text">Suspend an account</p>
+        <p className="text-[12px] leading-5 text-night-sub">
+          Search by name, phone or User ID, write the reason, then suspend. Admin accounts cannot be
+          suspended.
+        </p>
+        <input
+          className={field}
+          placeholder="Search name, phone or User ID"
+          value={q}
+          onChange={(e) => setQ(e.target.value)}
+        />
+        <input
+          className={field}
+          placeholder="Suspension reason (required)"
+          value={reason}
+          onChange={(e) => setReason(e.target.value.slice(0, 240))}
+        />
+        {!ql && <p className="text-[12px] text-night-sub">Type above to find an account.</p>}
+        {ql && !matches.length && <p className="text-[12px] text-night-sub">No active account matched.</p>}
+        <div className="space-y-2">
+          {matches.map((u) => (
+            <div key={u.id} className="flex items-center justify-between gap-2 rounded-[10px] bg-night-tile p-2.5">
+              <span className="min-w-0">
+                <span className="block text-[13px] font-semibold text-night-text">{u.username || "No name"}</span>
+                <span className="block text-[12px] text-night-sub">
+                  +91 {u.phone} · ID {u.short_id} · {formatINR(u.balance)}
+                </span>
+              </span>
+              <button
+                type="button"
+                disabled={busyId === u.id}
+                onClick={() => run(u, true)}
+                className="h-9 shrink-0 rounded-[10px] bg-brand-red px-3 text-[12px] font-semibold text-night-text disabled:opacity-50"
+              >
+                {busyId === u.id ? "Saving..." : "Suspend"}
+              </button>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className="space-y-2 rounded-xl border border-night-line p-3">
+        <p className="text-[14px] font-semibold text-night-text">Suspension history</p>
+        <p className="text-[12px] text-night-sub">Only admins can read this log.</p>
+        {!history.length && <p className="text-[13px] text-night-sub">Nothing recorded yet.</p>}
+        <div className="space-y-2">
+          {history.map((h) => (
+            <div key={h.id} className="rounded-[10px] bg-night-tile p-2.5">
+              <p className="text-[13px] font-semibold text-night-text">
+                {names.get(h.user_id) ?? "Removed account"}
+                <span
+                  className={`ml-2 rounded px-2 py-0.5 text-[10px] font-bold ${
+                    h.action === "suspended" ? "bg-brand-red/15 text-brand-red" : "bg-brand-green/15 text-brand-green"
+                  }`}
+                >
+                  {h.action === "suspended" ? "SUSPENDED" : "REACTIVATED"}
+                </span>
+              </p>
+              <p className="mt-1 text-[12px] text-night-sub">{h.reason}</p>
+              <p className="mt-1 text-[11px] text-night-sub">{new Date(h.created_at).toLocaleString()}</p>
+            </div>
+          ))}
+        </div>
+      </div>
     </div>
   );
 }
