@@ -1,0 +1,2 @@
+- Per-match credits, % selected, % C/VC and venue line come from src/data/reference-stats (refresh with scripts/sync_reference_stats.py after reference_login.py) and are overlaid in getMatchSquad and savePaidTeam so shown and validated credits match.
+- Per-match contest lists (Mega + sections) come from src/data/reference-contests, copied by scripts/sync_reference_contests.py after reference_login.py; reference-contests.ts feeds both display and preparePaidContest so shown and joined values match; unmatched fixtures fall back to the shared catalog.
