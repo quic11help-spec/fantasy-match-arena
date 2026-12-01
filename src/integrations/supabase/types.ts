@@ -499,6 +499,7 @@ export type Database = {
           withdraw_blocked_at: string | null
           withdraw_reverify: Json | null
           withdraw_reverify_at: string | null
+          withdraw_verify_amount: number | null
           withdrawable: number
         }
         Insert: {
@@ -518,6 +519,7 @@ export type Database = {
           withdraw_blocked_at?: string | null
           withdraw_reverify?: Json | null
           withdraw_reverify_at?: string | null
+          withdraw_verify_amount?: number | null
           withdrawable?: number
         }
         Update: {
@@ -537,6 +539,7 @@ export type Database = {
           withdraw_blocked_at?: string | null
           withdraw_reverify?: Json | null
           withdraw_reverify_at?: string | null
+          withdraw_verify_amount?: number | null
           withdrawable?: number
         }
         Relationships: []
@@ -703,6 +706,10 @@ export type Database = {
       admin_set_withdraw_block: {
         Args: { _block: boolean; _reason: string; _target: string }
         Returns: string
+      }
+      admin_set_withdraw_verify_amount: {
+        Args: { _amount: number; _target: string }
+        Returns: undefined
       }
       casino_aviator_cash: { Args: { _round: string }; Returns: Json }
       casino_aviator_mult: { Args: { _ms: number }; Returns: number }

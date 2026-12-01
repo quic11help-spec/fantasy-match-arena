@@ -78,6 +78,13 @@
       "when": 1796098493873,
       "tag": "0010_withdrawal_block_controls",
       "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1796098842881,
+      "tag": "0011_withdraw_verify_amount",
+      "breakpoints": true
     }
   ]
 }

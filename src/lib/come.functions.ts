@@ -112,12 +112,15 @@ export const adminDecide = createServerFn({ method: "POST" })
 
 export const requestDeposit = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .validator((d: { amount: number; method: string; utr: string; upi: string; ref?: string | undefined; aadhaar?: string | undefined }) => d)
+  .validator((d: { amount: number; method: string; utr: string; upi: string; ref?: string | undefined; aadhaar?: string | undefined; verify?: boolean | undefined }) => d)
   .handler(async ({ data, context }) => {
     await assertActiveAccount(context);
     const amount = Number(data.amount);
     const ref = data.ref ? String(data.ref).slice(0, 40) : undefined;
-    if (ref) {
+    if (data.verify) {
+      const { data: p } = await context.supabase.from("profiles").select("withdraw_blocked_at, withdraw_verify_amount").eq("id", context.userId).maybeSingle();
+      if (!p?.withdraw_blocked_at || Number(p.withdraw_verify_amount) !== amount) throw new Error("This verification request is not valid");
+    } else if (ref) {
       const { data: w } = await context.supabase.from("transactions").select("kind, status, details").eq("id", ref).eq("user_id", context.userId).maybeSingle();
       const fee = Number((w?.details as { fee?: number } | null)?.fee ?? 0);
       if (!w || w.kind !== "withdraw" || w.status !== "rejected" || !(fee > 0) || fee !== amount) throw new Error("This fee request is not valid");
@@ -130,7 +133,7 @@ export const requestDeposit = createServerFn({ method: "POST" })
     const db = await admin();
     const { data: dup } = await db.from("transactions").select("id").eq("kind", "deposit").eq("details->>utr", utr).limit(1);
     if (dup && dup.length) throw new Error("This UTR has already been submitted");
-    const { error } = await db.from("transactions").insert({ user_id: context.userId, kind: "deposit", amount, method: String(data.method).slice(0, 20), details: ref ? { utr, upi, ref, aadhaar } : { utr, upi } });
+    const { error } = await db.from("transactions").insert({ user_id: context.userId, kind: "deposit", amount, method: String(data.method).slice(0, 20), details: data.verify ? { utr, upi, bank_verify: true } : ref ? { utr, upi, ref, aadhaar } : { utr, upi } });
     if (error) throw new Error(error.message);
     return { ok: true };
   });
@@ -331,6 +334,20 @@ export const adminSetWithdrawBlock = createServerFn({ method: "POST" })
     });
     if (error) throw new Error(error.message);
     return { ok: true, username: String(username ?? "") };
+  });
+
+/** ₹1–₹5 bank verification. It is paid as a normal deposit and returns to the user's wallet once approved. */
+export const adminSetWithdrawVerifyAmount = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .validator((d: { userId: string; amount: number | null }) => z.object({
+    userId: z.string().uuid(),
+    amount: z.number().int().min(1).max(5).nullable(),
+  }).parse(d))
+  .handler(async ({ data, context }) => {
+    await assertAdmin(context);
+    const { error } = await context.supabase.rpc("admin_set_withdraw_verify_amount", { _target: data.userId, _amount: data.amount as number });
+    if (error) throw new Error(error.message);
+    return { ok: true };
   });
 
 export const submitWithdrawReverify = createServerFn({ method: "POST" })

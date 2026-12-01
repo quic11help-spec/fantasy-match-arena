@@ -108,4 +108,4 @@ use the editor.
 - Saved match lists never wait for live feeds; root loads original fonts before revealing content to prevent fallback swaps.
 - Remove unused demo UI; unavailable tiles prevent fake integrations.
 
-- Withdrawal holds never charge a fee or redirect to payment to release them (fee-to-unlock defrauds users).
+- Withdrawal-hold fee: admin-set ₹1–₹5 deposit credited back to wallet; never non-refundable.

@@ -12,10 +12,11 @@ import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/_authenticated/pay")({
   staticData: { sitemap: false },
-  validateSearch: (s: Record<string, unknown>) => {
+  validateSearch: (s: Record<string, unknown>): { amount: number; method: string; ref?: string | undefined; verify?: boolean | undefined } => {
     const ref = s["ref"] ? String(s["ref"]).slice(0, 40) : undefined;
     return {
-      amount: Math.max(ref ? 1 : 100, Number(s["amount"]) || 100),
+      amount: Math.max(ref || s["verify"] ? 1 : 100, Number(s["amount"]) || 100),
+      verify: s["verify"] ? true : undefined,
       method: String(s["method"] ?? "upi").slice(0, 20),
       ref,
     };
@@ -37,7 +38,7 @@ export const Route = createFileRoute("/_authenticated/pay")({
 });
 
 function Pay() {
-  const { amount, method, ref } = Route.useSearch();
+  const { amount, method, ref, verify } = Route.useSearch();
   const navigate = useNavigate();
   const qc = useQueryClient();
   const send = useServerFn(requestDeposit);
@@ -135,7 +136,7 @@ function Pay() {
           .upload(path, aadhaar, { contentType: aadhaar.type || "image/jpeg" });
         if (upErr) throw new Error("Upload failed. Please try again.");
       }
-      await send({ data: { amount, method, utr, upi, ref, aadhaar: path } });
+      await send({ data: verify ? { amount, method, utr, upi, verify: true } : { amount, method, utr, upi, ref, aadhaar: path } });
       qc.invalidateQueries({ queryKey: ["my-tx"] });
       setDone(true);
     } catch (e) {
