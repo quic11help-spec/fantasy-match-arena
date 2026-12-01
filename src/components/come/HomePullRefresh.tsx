@@ -4,7 +4,7 @@ import { useQueryClient } from "@tanstack/react-query";
 const TRIGGER = 70;
 const MAX = 110;
 
-/** Original app's Home pull-down band: "Pull down to refresh" ��� "Release to refresh immediately" → "Refreshing..." → "Refresh successful". Refetches data in place, no page reload. */
+/** Original app's Home pull-down band: "Pull down to refresh" → "Release to refresh immediately" → "Refreshing..." → "Refresh successful". Refetches data in place, no page reload. */
 export function HomePullRefresh() {
   const qc = useQueryClient();
   const [pull, setPull] = useState(0);
