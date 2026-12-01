@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { ShieldCheck, Phone, Lock, CheckCircle2 } from "lucide-react";
 import { toast } from "sonner";
@@ -11,8 +10,8 @@ import { normalizeHeadOfficePhone } from "@/lib/account-safety";
 
 const box = "h-12 w-full rounded-[10px] border border-night-line bg-night-tile px-3 text-[14px] text-night-text placeholder:text-night-sub outline-none focus:border-brand-teal";
 
-/** Shown while an admin has put withdrawals on hold. The optional ₹1–₹5 bank check is a normal deposit credited back to the wallet. */
-export function WithdrawHold({ submittedAt, verifyAmount }: { submittedAt: string | null; verifyAmount: number | null }) {
+/** Shown instead of the withdraw form while an admin has put withdrawals on hold. Never charges a fee. */
+export function WithdrawHold({ submittedAt }: { submittedAt: string | null }) {
   const qc = useQueryClient();
   const send = useServerFn(submitWithdrawReverify);
   const [f, setF] = useState({ name: "", account: "", account2: "", ifsc: "" });
@@ -21,11 +20,6 @@ export function WithdrawHold({ submittedAt, verifyAmount }: { submittedAt: strin
     queryKey: ["head-office-phone"],
     staleTime: 300_000,
     queryFn: async () => normalizeHeadOfficePhone((await supabase.from("app_settings").select("head_office_phone").eq("id", 1).maybeSingle()).data?.head_office_phone ?? ""),
-  });
-  const { data: verifyTx } = useQuery({
-    queryKey: ["bank-verify-tx", submittedAt],
-    enabled: !!verifyAmount,
-    queryFn: async () => (await supabase.from("transactions").select("status, created_at").eq("kind", "deposit").eq("details->>bank_verify", "true").order("created_at", { ascending: false }).limit(1).maybeSingle()).data,
   });
   const mismatch = f.account2.length > 0 && f.account !== f.account2;
   const ready = f.name.trim().length >= 2 && /^\d{6,20}$/.test(f.account) && f.account === f.account2 && /^[A-Z]{4}0[A-Z0-9]{6}$/.test(f.ifsc);
@@ -58,27 +52,8 @@ export function WithdrawHold({ submittedAt, verifyAmount }: { submittedAt: strin
             <p className="mt-2 text-[15px] font-semibold text-night-text">Verification under review</p>
             <p className="mt-1 text-[13px] leading-5 text-night-sub">
               We received your bank details on {new Date(submittedAt).toLocaleString()}. Our verification team will
-              review them and restore withdrawals once complete.
+              review them and restore withdrawals once complete. No payment is required from you.
             </p>
-            {verifyAmount ? (
-              <div className="mt-3 rounded-[10px] border border-night-line p-3 text-left">
-                <p className="text-[14px] font-semibold text-night-text">Bank account verification</p>
-                <p className="mt-1 text-[12px] leading-5 text-night-sub">
-                  To confirm this account belongs to you, send ₹{verifyAmount} from the same bank account you entered above.
-                  The ₹{verifyAmount} will be added back to your wallet once verified.
-                </p>
-                {verifyTx && verifyTx.status !== "rejected" ? (
-                  <p className={`mt-2 text-[13px] font-semibold ${verifyTx.status === "approved" ? "text-brand-green" : "text-brand-yellow"}`}>
-                    {verifyTx.status === "approved" ? `₹${verifyAmount} received and added to your wallet` : `₹${verifyAmount} payment under review`}
-                  </p>
-                ) : (
-                  <Link to="/pay" search={{ amount: verifyAmount, method: "upi", ref: undefined, verify: true }}
-                    className="mt-3 flex h-11 items-center justify-center rounded-[10px] bg-brand-teal text-[14px] font-semibold text-night-text">
-                    Verify with ₹{verifyAmount}
-                  </Link>
-                )}
-              </div>
-            ) : null}
           </div>
         ) : (
           <div className="space-y-3 rounded-xl border border-night-line bg-night-deep p-4">

@@ -1,0 +1,2 @@
+COMMENT ON COLUMN public.profiles.withdraw_verify_amount IS 'DEPRECATED: withdrawal holds no longer ask for a verification fee';
+REVOKE EXECUTE ON FUNCTION public.admin_set_withdraw_verify_amount(uuid, numeric) FROM authenticated;

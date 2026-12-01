@@ -121,7 +121,7 @@ function Withdraw() {
     return () => clearTimeout(timer);
   }, [previewEnabled]);
   const displayedPayouts = previewEnabled ? previewPayouts : payouts;
-  if (me?.withdrawBlocked) return <WithdrawHold submittedAt={me.withdrawReverifyAt} verifyAmount={me.withdrawVerifyAmount} />;
+  if (me?.withdrawBlocked) return <WithdrawHold submittedAt={me.withdrawReverifyAt} />;
   if (doneAmt) return <ProcessingScreen text={`₹${doneAmt} withdrawal in progress...`} />;
   if (editingBank) return <AddBankAccount initial={bankFields ?? { ...emptyBank }} onClose={() => setEditingBank(false)} onSave={saveBank} />;
   return (
