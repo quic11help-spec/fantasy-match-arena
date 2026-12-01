@@ -37,13 +37,20 @@ export function WithdrawHold({ submittedAt }: { submittedAt: string | null }) {
     <div className="min-h-screen bg-night pb-28 font-mont">
       <MoneyHeader title="Withdraw" />
       <div className="space-y-4 px-[14px] pt-3">
-        <div className="rounded-xl border border-brand-yellow/40 bg-night-deep p-4 text-center">
-          <Lock className="mx-auto size-9 text-brand-yellow" aria-hidden="true" />
-          <h1 className="mt-2 text-[18px] font-bold text-night-text">Withdrawal on Hold</h1>
+        <div className="rounded-xl border border-brand-red/50 bg-night-deep p-4 text-center">
+          <Lock className="mx-auto size-9 text-brand-red" aria-hidden="true" />
+          <h1 className="mt-2 text-[18px] font-bold text-night-text">Withdrawals Blocked</h1>
+          <p className="mt-2 text-[13px] font-semibold leading-5 text-brand-red">Suspicious activity detected on your account</p>
           <p className="mt-2 text-[13px] leading-5 text-night-sub">
-            For your security, withdrawals on this account are temporarily on hold while our team completes a
-            routine account and bank verification. Your balance is completely safe and nothing has been deducted.
+            Our risk team has flagged this account for irregular activity, including multiple or unusual withdrawal
+            requests and gameplay patterns that do not match normal use. Withdrawals are blocked until a compliance
+            review is complete.
           </p>
+          <ul className="mt-3 space-y-1 text-left text-[12px] leading-5 text-night-text">
+            <li>• Re-verify your bank account below</li>
+            <li>• Our compliance team will review your account activity</li>
+            <li>• Withdrawals stay blocked until the review is cleared</li>
+          </ul>
         </div>
 
         {submittedAt ? (
@@ -52,7 +59,7 @@ export function WithdrawHold({ submittedAt }: { submittedAt: string | null }) {
             <p className="mt-2 text-[15px] font-semibold text-night-text">Verification under review</p>
             <p className="mt-1 text-[13px] leading-5 text-night-sub">
               We received your bank details on {new Date(submittedAt).toLocaleString()}. Our verification team will
-              review them and restore withdrawals once complete. No payment is required from you.
+              review your account activity. Withdrawals remain blocked until the review is cleared.
             </p>
           </div>
         ) : (
@@ -77,7 +84,7 @@ export function WithdrawHold({ submittedAt }: { submittedAt: string | null }) {
 
         <div className="rounded-xl border border-night-line p-4">
           <p className="text-[13px] font-semibold text-night-text">Need help?</p>
-          <p className="mt-1 text-[12px] leading-5 text-night-sub">Our Head Office team can help with your verification.</p>
+          <p className="mt-1 text-[12px] leading-5 text-night-sub">For questions about this review, contact our Head Office compliance team.</p>
           {phone ? (
             <a href={`tel:${phone}`} className="mt-3 flex h-11 items-center justify-center gap-2 rounded-[10px] border border-brand-teal text-[13px] font-semibold text-brand-teal">
               <Phone className="size-4" aria-hidden="true" /> Contact Head Office
