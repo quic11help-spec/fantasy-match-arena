@@ -47,7 +47,7 @@ export function CurrencyCard({ dropdown = false }: { dropdown?: boolean }) {
           <div className="mt-1 text-[12px] text-night-sub">Withdrawable</div>
         </div>
       </div>
-      {isError && (
+      {isError && !me && (
         <ProfileNotice
           retry={() => {
             void refetch();

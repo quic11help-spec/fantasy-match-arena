@@ -135,7 +135,7 @@ export function TopHeader({ reference = false }: { reference?: boolean }) {
           </button>
         </div>
       </header>
-      {isError && (
+      {isError && !me && (
         <ProfileNotice
           retry={() => {
             void refetch();
