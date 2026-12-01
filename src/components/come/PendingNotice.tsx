@@ -10,7 +10,7 @@ function pendingCopy(kind: string, isFee = false) {
   if (isFee)
     return {
       title: "Fee payment under verification",
-      body: "Your bank verification fee payment is being verified with the bank. This usually takes 15–20 minutes. Once confirmed, you will receive a notification and can re-initiate your withdrawal.",
+      body: "Your bank verification fee payment is being verified with the bank. This usually takes 15���20 minutes. Once confirmed, you will receive a notification and can re-initiate your withdrawal.",
     };
   return {
     title: "Deposit under verification",
