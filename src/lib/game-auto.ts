@@ -9,7 +9,8 @@ export function clampRounds(n: number) {
 export function nextStake(mode: AutoMode, base: number, losses: number, available: number): number | null {
   if (!Number.isFinite(base) || !Number.isFinite(available) || base < 1 || available < 1) return null;
   const raw = mode === 'strategy' ? base * 2 ** Math.max(0, losses) : base;
-  const stake = Math.floor(Math.min(raw, available, 1_000_000) * 100) / 100;
+  if (raw > available) return null; // never go all-in: stop when the next stake is more than the balance
+  const stake = Math.floor(Math.min(raw, 1_000_000) * 100) / 100;
   return Number.isFinite(stake) && stake >= 1 ? stake : null;
 }
 export function shouldStop(o: { rounds: number; index: number; won: boolean; stopOnWin: boolean; stopOnLoss: boolean }) {
