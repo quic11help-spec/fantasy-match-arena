@@ -10,7 +10,7 @@
 - Match overview, contest and team screens use shared reference-specific CSS and a non-zoomed phone frame; keep this styling isolated so the reference density does not alter wallet and home screens.
 - Completed team grounds auto-derive Dream Team (DT) from final API points when the admin didn't pick one, and choose male/female player placeholders from the match ("-W"/Women); keeps DT and portraits automatic.
 - Resolve team artwork through the shared team-logo alias module and render uploaded crests without circular clipping.
-- ComeLogo is the user's screenshot-extracted flat white script (come-logo-white-flat asset); never redraw or re-tint it.
+- ComeLogo is the user's screenshot-extracted flat white script, served as a 240px downscale (come-logo-white-sm) of come-logo-white-flat to keep the header light; never redraw or re-tint it.
 - Player background removal uses fixed corner colours and protects the central head region; never reseed from skin along side edges or delete detached face components.
 - Screenshot-extracted saved player portraits use the shared portrait resolver so future matches reuse the original faces without changing team layout.
 - Balance typography uses balance-amount; game-wallet-cache publishes server balances before animations so headers, games and return screens share one refreshed profile.
