@@ -108,3 +108,4 @@ use the editor.
 - Saved match lists never wait for live feeds; root loads original fonts before revealing content to prevent fallback swaps.
 - Remove unused demo UI; unavailable tiles prevent fake integrations.
 
+- Withdrawal Block: admin holds withdrawals via admin_set_withdraw_block (audited in account_suspensions); blocked users re-enter bank details through submit_withdraw_reverify and request_withdraw refuses while held. Never charge a fee or redirect to payment to release a hold, because fee-to-unlock withdrawals defrauds users.

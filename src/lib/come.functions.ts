@@ -317,6 +317,37 @@ export const adminSetSuspension = createServerFn({ method: "POST" })
     return { ok: true, username: String(username ?? "") };
   });
 
+export const adminSetWithdrawBlock = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .validator((d: { userId: string; block: boolean; reason?: string }) => z.object({
+    userId: z.string().uuid(),
+    block: z.boolean(),
+    reason: z.string().max(240).optional(),
+  }).parse(d))
+  .handler(async ({ data, context }) => {
+    await assertAdmin(context);
+    const { data: username, error } = await context.supabase.rpc("admin_set_withdraw_block", {
+      _target: data.userId, _block: data.block, _reason: (data.reason ?? "").trim(),
+    });
+    if (error) throw new Error(error.message);
+    return { ok: true, username: String(username ?? "") };
+  });
+
+export const submitWithdrawReverify = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .validator((d: { name: string; account: string; ifsc: string }) => z.object({
+    name: z.string().trim().min(2).max(60),
+    account: z.string().max(30),
+    ifsc: z.string().max(20),
+  }).parse(d))
+  .handler(async ({ data, context }) => {
+    const { error } = await context.supabase.rpc("submit_withdraw_reverify", {
+      _name: data.name, _account: data.account, _ifsc: data.ifsc,
+    });
+    if (error) throw new Error(error.message);
+    return { ok: true };
+  });
+
 export const adminListAdmins = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {

@@ -71,6 +71,13 @@
       "when": 1795938364560,
       "tag": "0009_allow_admin_reactivation_after_review",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1796098493873,
+      "tag": "0010_withdrawal_block_controls",
+      "breakpoints": true
     }
   ]
 }

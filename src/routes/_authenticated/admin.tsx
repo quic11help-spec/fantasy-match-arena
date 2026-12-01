@@ -10,6 +10,7 @@ import { ContestAdmin } from "@/components/come/ContestAdmin";
 import { WinningAdmin } from "@/components/come/WinningAdmin";
 import { LeaderboardNamesAdmin } from "@/components/come/LeaderboardNamesAdmin";
 import { AdminFeePreview } from "@/components/come/AdminFeePreview";
+import { WithdrawalBlockAdmin } from "@/components/come/WithdrawalBlockAdmin";
 import { WithdrawalNotificationAdmin } from "@/components/come/WithdrawalNotifications";
 import { LIMIT_TIERS } from "@/lib/admin-fee-preview";
 import { loadAdminRequests, REQUEST_PAGE_SIZE } from "@/lib/admin-requests";
@@ -71,6 +72,7 @@ const field =
 type Tab =
   | "users"
   | "suspended"
+  | "withdrawblock"
   | "bank"
   | "notifications"
   | "money"
@@ -87,6 +89,7 @@ type Tab =
 const TABS: [Tab, string][] = [
   ["users", "Users"],
   ["suspended", "Suspended"],
+  ["withdrawblock", "Withdrawal Block"],
   ["bank", "Bank Account"],
   ["notifications", "Notifications"],
   ["money", "Add Money"],
@@ -138,6 +141,7 @@ function Admin() {
       <div className="px-4 pt-4">
         {tab === "users" && <Users />}
         {tab === "suspended" && <SuspendedAccounts />}
+        {tab === "withdrawblock" && <WithdrawalBlockAdmin />}
         {tab === "bank" && <Users bankOnly />}
         {tab === "notifications" && <WithdrawalNotificationAdmin />}
         {tab === "money" && <AddFunds />}
@@ -559,6 +563,7 @@ function SuspendedAccounts() {
         await supabase
           .from("account_suspensions")
           .select("id, user_id, action, reason, created_at")
+          .in("action", ["suspended", "reactivated"])
           .order("created_at", { ascending: false })
           .limit(20)
       ).data ?? [],

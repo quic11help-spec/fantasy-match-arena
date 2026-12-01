@@ -495,6 +495,10 @@ export type Database = {
           suspension_reason: string | null
           user_code: string | null
           username: string | null
+          withdraw_block_reason: string | null
+          withdraw_blocked_at: string | null
+          withdraw_reverify: Json | null
+          withdraw_reverify_at: string | null
           withdrawable: number
         }
         Insert: {
@@ -510,6 +514,10 @@ export type Database = {
           suspension_reason?: string | null
           user_code?: string | null
           username?: string | null
+          withdraw_block_reason?: string | null
+          withdraw_blocked_at?: string | null
+          withdraw_reverify?: Json | null
+          withdraw_reverify_at?: string | null
           withdrawable?: number
         }
         Update: {
@@ -525,6 +533,10 @@ export type Database = {
           suspension_reason?: string | null
           user_code?: string | null
           username?: string | null
+          withdraw_block_reason?: string | null
+          withdraw_blocked_at?: string | null
+          withdraw_reverify?: Json | null
+          withdraw_reverify_at?: string | null
           withdrawable?: number
         }
         Relationships: []
@@ -688,6 +700,10 @@ export type Database = {
         Args: { _reason: string; _suspend: boolean; _target: string }
         Returns: string
       }
+      admin_set_withdraw_block: {
+        Args: { _block: boolean; _reason: string; _target: string }
+        Returns: string
+      }
       casino_aviator_cash: { Args: { _round: string }; Returns: Json }
       casino_aviator_mult: { Args: { _ms: number }; Returns: number }
       casino_aviator_start: { Args: { _bet: number }; Returns: Json }
@@ -784,6 +800,10 @@ export type Database = {
       settle_prediction: {
         Args: { _market: string; _result: string }
         Returns: number
+      }
+      submit_withdraw_reverify: {
+        Args: { _account: string; _ifsc: string; _name: string }
+        Returns: undefined
       }
       system_credit_match_winning: {
         Args: {

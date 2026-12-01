@@ -25,6 +25,8 @@ export async function loadProfile(db: SupabaseClient<Database>) {
     withdrawable: Number(p.withdrawable),
     suspended: Boolean(p.suspended_at),
     suspensionReason: p.suspension_reason ?? "",
+    withdrawBlocked: Boolean(p.withdraw_blocked_at),
+    withdrawReverifyAt: p.withdraw_reverify_at ?? null,
     isAdmin: Boolean(role.data),
   };
 }

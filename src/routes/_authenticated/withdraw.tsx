@@ -8,6 +8,7 @@ import { CurrencyCard, MoneyHeader } from "@/components/come/MoneyHeader";
 import { withdrawalAmountsForUser } from "@/lib/come-data";
 import { useProfile } from "@/hooks/use-profile";
 import { requestWithdraw, recentPayouts } from "@/lib/come.functions";
+import { WithdrawHold } from "@/components/come/WithdrawHold";
 import { ProcessingScreen } from "@/components/come/ProcessingScreen";
 import { PendingNotice, WithdrawalReceipt } from "@/components/come/PendingNotice";
 import { Button } from "@/components/ui/button";
@@ -120,6 +121,7 @@ function Withdraw() {
     return () => clearTimeout(timer);
   }, [previewEnabled]);
   const displayedPayouts = previewEnabled ? previewPayouts : payouts;
+  if (me?.withdrawBlocked) return <WithdrawHold submittedAt={me.withdrawReverifyAt} />;
   if (doneAmt) return <ProcessingScreen text={`₹${doneAmt} withdrawal in progress...`} />;
   if (editingBank) return <AddBankAccount initial={bankFields ?? { ...emptyBank }} onClose={() => setEditingBank(false)} onSave={saveBank} />;
   return (
