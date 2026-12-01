@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "373d6408-4523-483d-b32a-eb76b34a6445",
-  "project_id": "99eda7af-ead6-40f8-a206-04bfcfe411c1",
-  "url": "/__l5e/assets-v1/373d6408-4523-483d-b32a-eb76b34a6445/f-sana.png",
-  "r2_key": "a/v1/99eda7af-ead6-40f8-a206-04bfcfe411c1/373d6408-4523-483d-b32a-eb76b34a6445/f-sana.png",
-  "original_filename": "f-sana.png",
-  "size": 474808,
   "content_type": "image/png",
-  "created_at": "2026-11-27T12:44:10Z"
+  "created_at": "2026-11-27T12:44:10Z",
+  "original_filename": "f-sana.png",
+  "project_id": "060783d2-5d12-46d8-baae-6c41b6215675",
+  "r2_key": "a/v1/060783d2-5d12-46d8-baae-6c41b6215675/373d6408-4523-483d-b32a-eb76b34a6445/f-sana.png",
+  "size": 474808,
+  "url": "/__l5e/assets-v1/373d6408-4523-483d-b32a-eb76b34a6445/f-sana.png",
+  "version": 1
 }

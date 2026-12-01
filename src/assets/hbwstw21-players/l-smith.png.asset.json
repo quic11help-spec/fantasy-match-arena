@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "16c7e471-de89-42f6-b6af-0df2d75b24ab",
-  "project_id": "99eda7af-ead6-40f8-a206-04bfcfe411c1",
-  "url": "/__l5e/assets-v1/16c7e471-de89-42f6-b6af-0df2d75b24ab/hbwstw21-l-smith.png",
-  "r2_key": "a/v1/99eda7af-ead6-40f8-a206-04bfcfe411c1/16c7e471-de89-42f6-b6af-0df2d75b24ab/hbwstw21-l-smith.png",
-  "original_filename": "hbwstw21-l-smith.png",
-  "size": 14964,
   "content_type": "image/png",
-  "created_at": "2026-11-27T12:41:23Z"
+  "created_at": "2026-11-27T12:41:23Z",
+  "original_filename": "hbwstw21-l-smith.png",
+  "project_id": "060783d2-5d12-46d8-baae-6c41b6215675",
+  "r2_key": "a/v1/060783d2-5d12-46d8-baae-6c41b6215675/16c7e471-de89-42f6-b6af-0df2d75b24ab/hbwstw21-l-smith.png",
+  "size": 14964,
+  "url": "/__l5e/assets-v1/16c7e471-de89-42f6-b6af-0df2d75b24ab/hbwstw21-l-smith.png",
+  "version": 1
 }

@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "2010fd74-8b8f-45f7-8e53-7662c50e9704",
-  "project_id": "99eda7af-ead6-40f8-a206-04bfcfe411c1",
-  "url": "/__l5e/assets-v1/2010fd74-8b8f-45f7-8e53-7662c50e9704/fantasy-bhw-asw.png",
-  "r2_key": "a/v1/99eda7af-ead6-40f8-a206-04bfcfe411c1/2010fd74-8b8f-45f7-8e53-7662c50e9704/fantasy-bhw-asw.png",
-  "original_filename": "fantasy-bhw-asw.png",
-  "size": 144804,
   "content_type": "image/png",
-  "created_at": "2026-11-27T12:40:06Z"
+  "created_at": "2026-11-27T12:40:06Z",
+  "original_filename": "fantasy-bhw-asw.png",
+  "project_id": "060783d2-5d12-46d8-baae-6c41b6215675",
+  "r2_key": "a/v1/060783d2-5d12-46d8-baae-6c41b6215675/2010fd74-8b8f-45f7-8e53-7662c50e9704/fantasy-bhw-asw.png",
+  "size": 144804,
+  "url": "/__l5e/assets-v1/2010fd74-8b8f-45f7-8e53-7662c50e9704/fantasy-bhw-asw.png",
+  "version": 1
 }

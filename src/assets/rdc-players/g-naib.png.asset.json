@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "6249e049-6f06-4e81-8061-8c5fe776f2f6",
-  "project_id": "99eda7af-ead6-40f8-a206-04bfcfe411c1",
-  "url": "/__l5e/assets-v1/6249e049-6f06-4e81-8061-8c5fe776f2f6/g-naib.png",
-  "r2_key": "a/v1/99eda7af-ead6-40f8-a206-04bfcfe411c1/6249e049-6f06-4e81-8061-8c5fe776f2f6/g-naib.png",
-  "original_filename": "g-naib.png",
-  "size": 82995,
   "content_type": "image/png",
-  "created_at": "2026-11-27T12:44:15Z"
+  "created_at": "2026-11-27T12:44:15Z",
+  "original_filename": "g-naib.png",
+  "project_id": "060783d2-5d12-46d8-baae-6c41b6215675",
+  "r2_key": "a/v1/060783d2-5d12-46d8-baae-6c41b6215675/6249e049-6f06-4e81-8061-8c5fe776f2f6/g-naib.png",
+  "size": 82995,
+  "url": "/__l5e/assets-v1/6249e049-6f06-4e81-8061-8c5fe776f2f6/g-naib.png",
+  "version": 1
 }

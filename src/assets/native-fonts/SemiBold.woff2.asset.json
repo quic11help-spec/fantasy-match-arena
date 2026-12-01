@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "c3996523-6a98-48b1-ad2e-241737c03a24",
-  "project_id": "99eda7af-ead6-40f8-a206-04bfcfe411c1",
-  "url": "/__l5e/assets-v1/c3996523-6a98-48b1-ad2e-241737c03a24/native-SemiBold.woff2",
-  "r2_key": "a/v1/99eda7af-ead6-40f8-a206-04bfcfe411c1/c3996523-6a98-48b1-ad2e-241737c03a24/native-SemiBold.woff2",
-  "original_filename": "native-SemiBold.woff2",
-  "size": 128544,
   "content_type": "font/woff2",
-  "created_at": "2026-11-27T12:42:45Z"
+  "created_at": "2026-11-27T12:42:45Z",
+  "original_filename": "native-SemiBold.woff2",
+  "project_id": "060783d2-5d12-46d8-baae-6c41b6215675",
+  "r2_key": "a/v1/060783d2-5d12-46d8-baae-6c41b6215675/c3996523-6a98-48b1-ad2e-241737c03a24/native-SemiBold.woff2",
+  "size": 128544,
+  "url": "/__l5e/assets-v1/c3996523-6a98-48b1-ad2e-241737c03a24/native-SemiBold.woff2",
+  "version": 1
 }

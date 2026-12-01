@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "76e51327-7ed7-44f6-b916-4b612fca683a",
-  "project_id": "99eda7af-ead6-40f8-a206-04bfcfe411c1",
-  "url": "/__l5e/assets-v1/76e51327-7ed7-44f6-b916-4b612fca683a/mrwbhw25-s-molineux.png",
-  "r2_key": "a/v1/99eda7af-ead6-40f8-a206-04bfcfe411c1/76e51327-7ed7-44f6-b916-4b612fca683a/mrwbhw25-s-molineux.png",
-  "original_filename": "mrwbhw25-s-molineux.png",
-  "size": 24255,
   "content_type": "image/png",
-  "created_at": "2026-11-27T12:42:37Z"
+  "created_at": "2026-11-27T12:42:37Z",
+  "original_filename": "mrwbhw25-s-molineux.png",
+  "project_id": "060783d2-5d12-46d8-baae-6c41b6215675",
+  "r2_key": "a/v1/060783d2-5d12-46d8-baae-6c41b6215675/76e51327-7ed7-44f6-b916-4b612fca683a/mrwbhw25-s-molineux.png",
+  "size": 24255,
+  "url": "/__l5e/assets-v1/76e51327-7ed7-44f6-b916-4b612fca683a/mrwbhw25-s-molineux.png",
+  "version": 1
 }

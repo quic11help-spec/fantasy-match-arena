@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "d3370c86-2994-4675-81ff-24133f8db28b",
-  "project_id": "99eda7af-ead6-40f8-a206-04bfcfe411c1",
-  "url": "/__l5e/assets-v1/d3370c86-2994-4675-81ff-24133f8db28b/ggmie24-d-wiese.png",
-  "r2_key": "a/v1/99eda7af-ead6-40f8-a206-04bfcfe411c1/d3370c86-2994-4675-81ff-24133f8db28b/ggmie24-d-wiese.png",
-  "original_filename": "ggmie24-d-wiese.png",
-  "size": 21088,
   "content_type": "image/png",
-  "created_at": "2026-11-27T12:41:02Z"
+  "created_at": "2026-11-27T12:41:02Z",
+  "original_filename": "ggmie24-d-wiese.png",
+  "project_id": "060783d2-5d12-46d8-baae-6c41b6215675",
+  "r2_key": "a/v1/060783d2-5d12-46d8-baae-6c41b6215675/d3370c86-2994-4675-81ff-24133f8db28b/ggmie24-d-wiese.png",
+  "size": 21088,
+  "url": "/__l5e/assets-v1/d3370c86-2994-4675-81ff-24133f8db28b/ggmie24-d-wiese.png",
+  "version": 1
 }

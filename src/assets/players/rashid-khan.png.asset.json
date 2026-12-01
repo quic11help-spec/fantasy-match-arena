@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "7d405950-c678-409b-a882-a263a34a5225",
-  "project_id": "99eda7af-ead6-40f8-a206-04bfcfe411c1",
-  "url": "/__l5e/assets-v1/7d405950-c678-409b-a882-a263a34a5225/player-rashid-khan.png",
-  "r2_key": "a/v1/99eda7af-ead6-40f8-a206-04bfcfe411c1/7d405950-c678-409b-a882-a263a34a5225/player-rashid-khan.png",
-  "original_filename": "player-rashid-khan.png",
-  "size": 27310,
   "content_type": "image/png",
-  "created_at": "2026-11-27T12:43:52Z"
+  "created_at": "2026-11-27T12:43:52Z",
+  "original_filename": "player-rashid-khan.png",
+  "project_id": "060783d2-5d12-46d8-baae-6c41b6215675",
+  "r2_key": "a/v1/060783d2-5d12-46d8-baae-6c41b6215675/7d405950-c678-409b-a882-a263a34a5225/player-rashid-khan.png",
+  "size": 27310,
+  "url": "/__l5e/assets-v1/7d405950-c678-409b-a882-a263a34a5225/player-rashid-khan.png",
+  "version": 1
 }

@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "3d6b85da-a1b8-40e6-9ed6-570917f78546",
-  "project_id": "99eda7af-ead6-40f8-a206-04bfcfe411c1",
-  "url": "/__l5e/assets-v1/3d6b85da-a1b8-40e6-9ed6-570917f78546/l-croospulle.png",
-  "r2_key": "a/v1/99eda7af-ead6-40f8-a206-04bfcfe411c1/3d6b85da-a1b8-40e6-9ed6-570917f78546/l-croospulle.png",
-  "original_filename": "l-croospulle.png",
-  "size": 14533,
   "content_type": "image/png",
-  "created_at": "2026-11-27T12:44:22Z"
+  "created_at": "2026-11-27T12:44:22Z",
+  "original_filename": "l-croospulle.png",
+  "project_id": "060783d2-5d12-46d8-baae-6c41b6215675",
+  "r2_key": "a/v1/060783d2-5d12-46d8-baae-6c41b6215675/3d6b85da-a1b8-40e6-9ed6-570917f78546/l-croospulle.png",
+  "size": 14533,
+  "url": "/__l5e/assets-v1/3d6b85da-a1b8-40e6-9ed6-570917f78546/l-croospulle.png",
+  "version": 1
 }

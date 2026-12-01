@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "e78c3cd0-8bde-4eee-9626-0b1257206aee",
-  "project_id": "99eda7af-ead6-40f8-a206-04bfcfe411c1",
-  "url": "/__l5e/assets-v1/e78c3cd0-8bde-4eee-9626-0b1257206aee/player-sikandar-raza.png",
-  "r2_key": "a/v1/99eda7af-ead6-40f8-a206-04bfcfe411c1/e78c3cd0-8bde-4eee-9626-0b1257206aee/player-sikandar-raza.png",
-  "original_filename": "player-sikandar-raza.png",
-  "size": 22090,
   "content_type": "image/png",
-  "created_at": "2026-11-27T12:43:58Z"
+  "created_at": "2026-11-27T12:43:58Z",
+  "original_filename": "player-sikandar-raza.png",
+  "project_id": "060783d2-5d12-46d8-baae-6c41b6215675",
+  "r2_key": "a/v1/060783d2-5d12-46d8-baae-6c41b6215675/e78c3cd0-8bde-4eee-9626-0b1257206aee/player-sikandar-raza.png",
+  "size": 22090,
+  "url": "/__l5e/assets-v1/e78c3cd0-8bde-4eee-9626-0b1257206aee/player-sikandar-raza.png",
+  "version": 1
 }

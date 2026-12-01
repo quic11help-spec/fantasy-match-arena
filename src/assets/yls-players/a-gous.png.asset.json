@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "397fd85b-ea4c-425e-b7a7-502442d7f662",
-  "project_id": "99eda7af-ead6-40f8-a206-04bfcfe411c1",
-  "url": "/__l5e/assets-v1/397fd85b-ea4c-425e-b7a7-502442d7f662/yls-players-a-gous-hd.png",
-  "r2_key": "a/v1/99eda7af-ead6-40f8-a206-04bfcfe411c1/397fd85b-ea4c-425e-b7a7-502442d7f662/yls-players-a-gous-hd.png",
-  "original_filename": "yls-players-a-gous-hd.png",
-  "size": 982706,
   "content_type": "image/png",
-  "created_at": "2026-11-27T12:45:19Z"
+  "created_at": "2026-11-27T12:45:19Z",
+  "original_filename": "yls-players-a-gous-hd.png",
+  "project_id": "060783d2-5d12-46d8-baae-6c41b6215675",
+  "r2_key": "a/v1/060783d2-5d12-46d8-baae-6c41b6215675/397fd85b-ea4c-425e-b7a7-502442d7f662/yls-players-a-gous-hd.png",
+  "size": 982706,
+  "url": "/__l5e/assets-v1/397fd85b-ea4c-425e-b7a7-502442d7f662/yls-players-a-gous-hd.png",
+  "version": 1
 }

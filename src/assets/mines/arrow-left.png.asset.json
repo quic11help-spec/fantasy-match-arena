@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "241f76df-8496-4ef4-adfe-d03a5d56be2d",
-  "project_id": "99eda7af-ead6-40f8-a206-04bfcfe411c1",
-  "url": "/__l5e/assets-v1/241f76df-8496-4ef4-adfe-d03a5d56be2d/arrow-left.png",
-  "r2_key": "a/v1/99eda7af-ead6-40f8-a206-04bfcfe411c1/241f76df-8496-4ef4-adfe-d03a5d56be2d/arrow-left.png",
-  "original_filename": "arrow-left.png",
-  "size": 1283,
   "content_type": "image/png",
-  "created_at": "2026-11-27T12:42:24Z"
+  "created_at": "2026-11-27T12:42:24Z",
+  "original_filename": "arrow-left.png",
+  "project_id": "060783d2-5d12-46d8-baae-6c41b6215675",
+  "r2_key": "a/v1/060783d2-5d12-46d8-baae-6c41b6215675/241f76df-8496-4ef4-adfe-d03a5d56be2d/arrow-left.png",
+  "size": 1283,
+  "url": "/__l5e/assets-v1/241f76df-8496-4ef4-adfe-d03a5d56be2d/arrow-left.png",
+  "version": 1
 }

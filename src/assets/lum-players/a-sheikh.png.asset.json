@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "05569f92-fa35-440b-b46a-b53900cb78f2",
-  "project_id": "99eda7af-ead6-40f8-a206-04bfcfe411c1",
-  "url": "/__l5e/assets-v1/05569f92-fa35-440b-b46a-b53900cb78f2/lum-a-sheikh.png",
-  "r2_key": "a/v1/99eda7af-ead6-40f8-a206-04bfcfe411c1/05569f92-fa35-440b-b46a-b53900cb78f2/lum-a-sheikh.png",
-  "original_filename": "lum-a-sheikh.png",
-  "size": 17621,
   "content_type": "image/png",
-  "created_at": "2026-11-27T12:42:18Z"
+  "created_at": "2026-11-27T12:42:18Z",
+  "original_filename": "lum-a-sheikh.png",
+  "project_id": "060783d2-5d12-46d8-baae-6c41b6215675",
+  "r2_key": "a/v1/060783d2-5d12-46d8-baae-6c41b6215675/05569f92-fa35-440b-b46a-b53900cb78f2/lum-a-sheikh.png",
+  "size": 17621,
+  "url": "/__l5e/assets-v1/05569f92-fa35-440b-b46a-b53900cb78f2/lum-a-sheikh.png",
+  "version": 1
 }

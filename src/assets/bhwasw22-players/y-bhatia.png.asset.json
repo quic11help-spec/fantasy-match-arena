@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "8726b9ad-83c4-4f78-a317-cf712848f83b",
-  "project_id": "99eda7af-ead6-40f8-a206-04bfcfe411c1",
-  "url": "/__l5e/assets-v1/8726b9ad-83c4-4f78-a317-cf712848f83b/y-bhatia.png",
-  "r2_key": "a/v1/99eda7af-ead6-40f8-a206-04bfcfe411c1/8726b9ad-83c4-4f78-a317-cf712848f83b/y-bhatia.png",
-  "original_filename": "y-bhatia.png",
-  "size": 1009342,
   "content_type": "image/png",
-  "created_at": "2026-11-27T12:38:51Z"
+  "created_at": "2026-11-27T12:38:51Z",
+  "original_filename": "y-bhatia.png",
+  "project_id": "060783d2-5d12-46d8-baae-6c41b6215675",
+  "r2_key": "a/v1/060783d2-5d12-46d8-baae-6c41b6215675/8726b9ad-83c4-4f78-a317-cf712848f83b/y-bhatia.png",
+  "size": 1009342,
+  "url": "/__l5e/assets-v1/8726b9ad-83c4-4f78-a317-cf712848f83b/y-bhatia.png",
+  "version": 1
 }

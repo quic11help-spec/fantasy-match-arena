@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "f4f23f98-48ea-4fb2-add5-31f5f662b8d1",
-  "project_id": "99eda7af-ead6-40f8-a206-04bfcfe411c1",
-  "url": "/__l5e/assets-v1/f4f23f98-48ea-4fb2-add5-31f5f662b8d1/lum-r-paudel.png",
-  "r2_key": "a/v1/99eda7af-ead6-40f8-a206-04bfcfe411c1/f4f23f98-48ea-4fb2-add5-31f5f662b8d1/lum-r-paudel.png",
-  "original_filename": "lum-r-paudel.png",
-  "size": 19119,
   "content_type": "image/png",
-  "created_at": "2026-11-27T12:42:24Z"
+  "created_at": "2026-11-27T12:42:24Z",
+  "original_filename": "lum-r-paudel.png",
+  "project_id": "060783d2-5d12-46d8-baae-6c41b6215675",
+  "r2_key": "a/v1/060783d2-5d12-46d8-baae-6c41b6215675/f4f23f98-48ea-4fb2-add5-31f5f662b8d1/lum-r-paudel.png",
+  "size": 19119,
+  "url": "/__l5e/assets-v1/f4f23f98-48ea-4fb2-add5-31f5f662b8d1/lum-r-paudel.png",
+  "version": 1
 }

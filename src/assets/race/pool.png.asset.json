@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "073cc18d-f1cb-4f3e-a686-5039b302c939",
-  "project_id": "99eda7af-ead6-40f8-a206-04bfcfe411c1",
-  "url": "/__l5e/assets-v1/073cc18d-f1cb-4f3e-a686-5039b302c939/race-pool.png",
-  "r2_key": "a/v1/99eda7af-ead6-40f8-a206-04bfcfe411c1/073cc18d-f1cb-4f3e-a686-5039b302c939/race-pool.png",
-  "original_filename": "race-pool.png",
-  "size": 52285,
   "content_type": "image/png",
-  "created_at": "2026-11-27T12:44:10Z"
+  "created_at": "2026-11-27T12:44:10Z",
+  "original_filename": "race-pool.png",
+  "project_id": "060783d2-5d12-46d8-baae-6c41b6215675",
+  "r2_key": "a/v1/060783d2-5d12-46d8-baae-6c41b6215675/073cc18d-f1cb-4f3e-a686-5039b302c939/race-pool.png",
+  "size": 52285,
+  "url": "/__l5e/assets-v1/073cc18d-f1cb-4f3e-a686-5039b302c939/race-pool.png",
+  "version": 1
 }

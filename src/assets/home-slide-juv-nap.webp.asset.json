@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "3d7b2c86-6bb8-4887-9790-5cfda30e46b9",
-  "project_id": "99eda7af-ead6-40f8-a206-04bfcfe411c1",
-  "url": "/__l5e/assets-v1/3d7b2c86-6bb8-4887-9790-5cfda30e46b9/home-slide-juv-nap.webp",
-  "r2_key": "a/v1/99eda7af-ead6-40f8-a206-04bfcfe411c1/3d7b2c86-6bb8-4887-9790-5cfda30e46b9/home-slide-juv-nap.webp",
-  "original_filename": "home-slide-juv-nap.webp",
-  "size": 87348,
   "content_type": "image/webp",
-  "created_at": "2026-11-27T12:37:49Z"
+  "created_at": "2026-11-27T12:37:49Z",
+  "original_filename": "home-slide-juv-nap.webp",
+  "project_id": "060783d2-5d12-46d8-baae-6c41b6215675",
+  "r2_key": "a/v1/060783d2-5d12-46d8-baae-6c41b6215675/3d7b2c86-6bb8-4887-9790-5cfda30e46b9/home-slide-juv-nap.webp",
+  "size": 87348,
+  "url": "/__l5e/assets-v1/3d7b2c86-6bb8-4887-9790-5cfda30e46b9/home-slide-juv-nap.webp",
+  "version": 1
 }

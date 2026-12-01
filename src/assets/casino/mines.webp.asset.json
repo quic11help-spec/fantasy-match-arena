@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "348f27c5-db64-4547-88fd-2bc4ffe52297",
-  "project_id": "99eda7af-ead6-40f8-a206-04bfcfe411c1",
-  "url": "/__l5e/assets-v1/348f27c5-db64-4547-88fd-2bc4ffe52297/mines.webp",
-  "r2_key": "a/v1/99eda7af-ead6-40f8-a206-04bfcfe411c1/348f27c5-db64-4547-88fd-2bc4ffe52297/mines.webp",
-  "original_filename": "mines.webp",
-  "size": 25631,
   "content_type": "image/jpeg",
-  "created_at": "2026-11-27T12:39:10Z"
+  "created_at": "2026-11-27T12:39:10Z",
+  "original_filename": "mines.webp",
+  "project_id": "060783d2-5d12-46d8-baae-6c41b6215675",
+  "r2_key": "a/v1/060783d2-5d12-46d8-baae-6c41b6215675/348f27c5-db64-4547-88fd-2bc4ffe52297/mines.webp",
+  "size": 25631,
+  "url": "/__l5e/assets-v1/348f27c5-db64-4547-88fd-2bc4ffe52297/mines.webp",
+  "version": 1
 }

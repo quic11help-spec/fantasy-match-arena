@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "2753d1dd-804b-416c-8f5a-993404ff7f24",
-  "project_id": "99eda7af-ead6-40f8-a206-04bfcfe411c1",
-  "url": "/__l5e/assets-v1/2753d1dd-804b-416c-8f5a-993404ff7f24/a-gardner.png",
-  "r2_key": "a/v1/99eda7af-ead6-40f8-a206-04bfcfe411c1/2753d1dd-804b-416c-8f5a-993404ff7f24/a-gardner.png",
-  "original_filename": "a-gardner.png",
-  "size": 27180,
   "content_type": "image/png",
-  "created_at": "2026-11-27T12:44:40Z"
+  "created_at": "2026-11-27T12:44:40Z",
+  "original_filename": "a-gardner.png",
+  "project_id": "060783d2-5d12-46d8-baae-6c41b6215675",
+  "r2_key": "a/v1/060783d2-5d12-46d8-baae-6c41b6215675/2753d1dd-804b-416c-8f5a-993404ff7f24/a-gardner.png",
+  "size": 27180,
+  "url": "/__l5e/assets-v1/2753d1dd-804b-416c-8f5a-993404ff7f24/a-gardner.png",
+  "version": 1
 }

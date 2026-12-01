@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "202f0b79-9823-4d9b-b274-aa7416d9f580",
-  "project_id": "99eda7af-ead6-40f8-a206-04bfcfe411c1",
-  "url": "/__l5e/assets-v1/202f0b79-9823-4d9b-b274-aa7416d9f580/ssw-l-bell.png",
-  "r2_key": "a/v1/99eda7af-ead6-40f8-a206-04bfcfe411c1/202f0b79-9823-4d9b-b274-aa7416d9f580/ssw-l-bell.png",
-  "original_filename": "ssw-l-bell.png",
-  "size": 182499,
   "content_type": "image/png",
-  "created_at": "2026-11-27T12:44:40Z"
+  "created_at": "2026-11-27T12:44:40Z",
+  "original_filename": "ssw-l-bell.png",
+  "project_id": "060783d2-5d12-46d8-baae-6c41b6215675",
+  "r2_key": "a/v1/060783d2-5d12-46d8-baae-6c41b6215675/202f0b79-9823-4d9b-b274-aa7416d9f580/ssw-l-bell.png",
+  "size": 182499,
+  "url": "/__l5e/assets-v1/202f0b79-9823-4d9b-b274-aa7416d9f580/ssw-l-bell.png",
+  "version": 1
 }

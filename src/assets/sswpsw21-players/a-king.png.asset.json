@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "cea85cd7-8430-43ae-ba03-883dcab4695e",
-  "project_id": "99eda7af-ead6-40f8-a206-04bfcfe411c1",
-  "url": "/__l5e/assets-v1/cea85cd7-8430-43ae-ba03-883dcab4695e/a-king.png",
-  "r2_key": "a/v1/99eda7af-ead6-40f8-a206-04bfcfe411c1/cea85cd7-8430-43ae-ba03-883dcab4695e/a-king.png",
-  "original_filename": "a-king.png",
-  "size": 29252,
   "content_type": "image/png",
-  "created_at": "2026-11-27T12:44:46Z"
+  "created_at": "2026-11-27T12:44:46Z",
+  "original_filename": "a-king.png",
+  "project_id": "060783d2-5d12-46d8-baae-6c41b6215675",
+  "r2_key": "a/v1/060783d2-5d12-46d8-baae-6c41b6215675/cea85cd7-8430-43ae-ba03-883dcab4695e/a-king.png",
+  "size": 29252,
+  "url": "/__l5e/assets-v1/cea85cd7-8430-43ae-ba03-883dcab4695e/a-king.png",
+  "version": 1
 }

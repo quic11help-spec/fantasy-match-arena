@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "156578e6-be7b-4cea-8dcf-a661347e15d2",
-  "project_id": "99eda7af-ead6-40f8-a206-04bfcfe411c1",
-  "url": "/__l5e/assets-v1/156578e6-be7b-4cea-8dcf-a661347e15d2/chicken.png",
-  "r2_key": "a/v1/99eda7af-ead6-40f8-a206-04bfcfe411c1/156578e6-be7b-4cea-8dcf-a661347e15d2/chicken.png",
-  "original_filename": "chicken.png",
-  "size": 6888,
   "content_type": "image/png",
-  "created_at": "2026-11-27T12:39:25Z"
+  "created_at": "2026-11-27T12:39:25Z",
+  "original_filename": "chicken.png",
+  "project_id": "060783d2-5d12-46d8-baae-6c41b6215675",
+  "r2_key": "a/v1/060783d2-5d12-46d8-baae-6c41b6215675/156578e6-be7b-4cea-8dcf-a661347e15d2/chicken.png",
+  "size": 6888,
+  "url": "/__l5e/assets-v1/156578e6-be7b-4cea-8dcf-a661347e15d2/chicken.png",
+  "version": 1
 }

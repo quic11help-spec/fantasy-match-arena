@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "9492d4f0-a092-4f70-8b12-942a61522a83",
-  "project_id": "99eda7af-ead6-40f8-a206-04bfcfe411c1",
-  "url": "/__l5e/assets-v1/9492d4f0-a092-4f70-8b12-942a61522a83/pakwslw23-t-hassan-v3.png",
-  "r2_key": "a/v1/99eda7af-ead6-40f8-a206-04bfcfe411c1/9492d4f0-a092-4f70-8b12-942a61522a83/pakwslw23-t-hassan-v3.png",
-  "original_filename": "pakwslw23-t-hassan-v3.png",
-  "size": 17346,
   "content_type": "image/png",
-  "created_at": "2026-11-27T12:43:30Z"
+  "created_at": "2026-11-27T12:43:30Z",
+  "original_filename": "pakwslw23-t-hassan-v3.png",
+  "project_id": "060783d2-5d12-46d8-baae-6c41b6215675",
+  "r2_key": "a/v1/060783d2-5d12-46d8-baae-6c41b6215675/9492d4f0-a092-4f70-8b12-942a61522a83/pakwslw23-t-hassan-v3.png",
+  "size": 17346,
+  "url": "/__l5e/assets-v1/9492d4f0-a092-4f70-8b12-942a61522a83/pakwslw23-t-hassan-v3.png",
+  "version": 1
 }

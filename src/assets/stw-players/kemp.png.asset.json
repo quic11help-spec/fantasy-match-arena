@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "e927b741-f7ae-4b47-b85e-ec7ba3d8c351",
-  "project_id": "99eda7af-ead6-40f8-a206-04bfcfe411c1",
-  "url": "/__l5e/assets-v1/e927b741-f7ae-4b47-b85e-ec7ba3d8c351/kemp.png",
-  "r2_key": "a/v1/99eda7af-ead6-40f8-a206-04bfcfe411c1/e927b741-f7ae-4b47-b85e-ec7ba3d8c351/kemp.png",
-  "original_filename": "kemp.png",
-  "size": 59121,
   "content_type": "image/png",
-  "created_at": "2026-11-27T12:44:46Z"
+  "created_at": "2026-11-27T12:44:46Z",
+  "original_filename": "kemp.png",
+  "project_id": "060783d2-5d12-46d8-baae-6c41b6215675",
+  "r2_key": "a/v1/060783d2-5d12-46d8-baae-6c41b6215675/e927b741-f7ae-4b47-b85e-ec7ba3d8c351/kemp.png",
+  "size": 59121,
+  "url": "/__l5e/assets-v1/e927b741-f7ae-4b47-b85e-ec7ba3d8c351/kemp.png",
+  "version": 1
 }

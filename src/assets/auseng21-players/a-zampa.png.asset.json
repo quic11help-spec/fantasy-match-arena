@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "eabae381-02ce-4088-8f84-28ac7f65fc9c",
-  "project_id": "99eda7af-ead6-40f8-a206-04bfcfe411c1",
-  "url": "/__l5e/assets-v1/eabae381-02ce-4088-8f84-28ac7f65fc9c/a-zampa.png",
-  "r2_key": "a/v1/99eda7af-ead6-40f8-a206-04bfcfe411c1/eabae381-02ce-4088-8f84-28ac7f65fc9c/a-zampa.png",
-  "original_filename": "a-zampa.png",
-  "size": 21296,
   "content_type": "image/png",
-  "created_at": "2026-11-27T12:38:37Z"
+  "created_at": "2026-11-27T12:38:37Z",
+  "original_filename": "a-zampa.png",
+  "project_id": "060783d2-5d12-46d8-baae-6c41b6215675",
+  "r2_key": "a/v1/060783d2-5d12-46d8-baae-6c41b6215675/eabae381-02ce-4088-8f84-28ac7f65fc9c/a-zampa.png",
+  "size": 21296,
+  "url": "/__l5e/assets-v1/eabae381-02ce-4088-8f84-28ac7f65fc9c/a-zampa.png",
+  "version": 1
 }

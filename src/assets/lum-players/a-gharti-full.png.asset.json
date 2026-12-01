@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "056b1067-bfae-4db8-88a5-6b14cf0b11e8",
-  "project_id": "99eda7af-ead6-40f8-a206-04bfcfe411c1",
-  "url": "/__l5e/assets-v1/056b1067-bfae-4db8-88a5-6b14cf0b11e8/a-gharti-full.png",
-  "r2_key": "a/v1/99eda7af-ead6-40f8-a206-04bfcfe411c1/056b1067-bfae-4db8-88a5-6b14cf0b11e8/a-gharti-full.png",
-  "original_filename": "a-gharti-full.png",
-  "size": 16484,
   "content_type": "image/png",
-  "created_at": "2026-11-27T12:42:17Z"
+  "created_at": "2026-11-27T12:42:17Z",
+  "original_filename": "a-gharti-full.png",
+  "project_id": "060783d2-5d12-46d8-baae-6c41b6215675",
+  "r2_key": "a/v1/060783d2-5d12-46d8-baae-6c41b6215675/056b1067-bfae-4db8-88a5-6b14cf0b11e8/a-gharti-full.png",
+  "size": 16484,
+  "url": "/__l5e/assets-v1/056b1067-bfae-4db8-88a5-6b14cf0b11e8/a-gharti-full.png",
+  "version": 1
 }

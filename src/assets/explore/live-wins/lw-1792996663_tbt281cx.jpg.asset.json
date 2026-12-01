@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "3f0475c1-036a-4bb7-bcad-ce5e9238fd0e",
-  "project_id": "99eda7af-ead6-40f8-a206-04bfcfe411c1",
-  "url": "/__l5e/assets-v1/3f0475c1-036a-4bb7-bcad-ce5e9238fd0e/lw-1792996663_tbt281cx.jpg",
-  "r2_key": "a/v1/99eda7af-ead6-40f8-a206-04bfcfe411c1/3f0475c1-036a-4bb7-bcad-ce5e9238fd0e/lw-1792996663_tbt281cx.jpg",
-  "original_filename": "lw-1792996663_tbt281cx.jpg",
-  "size": 25631,
   "content_type": "image/jpeg",
-  "created_at": "2026-11-27T12:40:25Z"
+  "created_at": "2026-11-27T12:40:25Z",
+  "original_filename": "lw-1792996663_tbt281cx.jpg",
+  "project_id": "060783d2-5d12-46d8-baae-6c41b6215675",
+  "r2_key": "a/v1/060783d2-5d12-46d8-baae-6c41b6215675/3f0475c1-036a-4bb7-bcad-ce5e9238fd0e/lw-1792996663_tbt281cx.jpg",
+  "size": 25631,
+  "url": "/__l5e/assets-v1/3f0475c1-036a-4bb7-bcad-ce5e9238fd0e/lw-1792996663_tbt281cx.jpg",
+  "version": 1
 }

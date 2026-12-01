@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "f226398c-52ad-40cb-a2ef-a6c7be9b3bf7",
-  "project_id": "99eda7af-ead6-40f8-a206-04bfcfe411c1",
-  "url": "/__l5e/assets-v1/f226398c-52ad-40cb-a2ef-a6c7be9b3bf7/ind-full-j-duffy-full.png",
-  "r2_key": "a/v1/99eda7af-ead6-40f8-a206-04bfcfe411c1/f226398c-52ad-40cb-a2ef-a6c7be9b3bf7/ind-full-j-duffy-full.png",
-  "original_filename": "ind-full-j-duffy-full.png",
-  "size": 19010,
   "content_type": "image/png",
-  "created_at": "2026-11-27T12:41:32Z"
+  "created_at": "2026-11-27T12:41:32Z",
+  "original_filename": "ind-full-j-duffy-full.png",
+  "project_id": "060783d2-5d12-46d8-baae-6c41b6215675",
+  "r2_key": "a/v1/060783d2-5d12-46d8-baae-6c41b6215675/f226398c-52ad-40cb-a2ef-a6c7be9b3bf7/ind-full-j-duffy-full.png",
+  "size": 19010,
+  "url": "/__l5e/assets-v1/f226398c-52ad-40cb-a2ef-a6c7be9b3bf7/ind-full-j-duffy-full.png",
+  "version": 1
 }

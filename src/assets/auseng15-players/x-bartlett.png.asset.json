@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "16fdd411-e5d6-46b2-9443-3f098d55ac21",
-  "project_id": "99eda7af-ead6-40f8-a206-04bfcfe411c1",
-  "url": "/__l5e/assets-v1/16fdd411-e5d6-46b2-9443-3f098d55ac21/x-bartlett.png",
-  "r2_key": "a/v1/99eda7af-ead6-40f8-a206-04bfcfe411c1/16fdd411-e5d6-46b2-9443-3f098d55ac21/x-bartlett.png",
-  "original_filename": "x-bartlett.png",
-  "size": 30503,
   "content_type": "image/png",
-  "created_at": "2026-11-27T12:38:29Z"
+  "created_at": "2026-11-27T12:38:29Z",
+  "original_filename": "x-bartlett.png",
+  "project_id": "060783d2-5d12-46d8-baae-6c41b6215675",
+  "r2_key": "a/v1/060783d2-5d12-46d8-baae-6c41b6215675/16fdd411-e5d6-46b2-9443-3f098d55ac21/x-bartlett.png",
+  "size": 30503,
+  "url": "/__l5e/assets-v1/16fdd411-e5d6-46b2-9443-3f098d55ac21/x-bartlett.png",
+  "version": 1
 }

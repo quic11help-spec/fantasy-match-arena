@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "39598a88-ad27-4c96-9e21-7fc616d2cb10",
-  "project_id": "99eda7af-ead6-40f8-a206-04bfcfe411c1",
-  "url": "/__l5e/assets-v1/39598a88-ad27-4c96-9e21-7fc616d2cb10/united-tigers.png",
-  "r2_key": "a/v1/99eda7af-ead6-40f8-a206-04bfcfe411c1/39598a88-ad27-4c96-9e21-7fc616d2cb10/united-tigers.png",
-  "original_filename": "united-tigers.png",
-  "size": 42603,
   "content_type": "image/png",
-  "created_at": "2026-11-27T12:43:24Z"
+  "created_at": "2026-11-27T12:43:24Z",
+  "original_filename": "united-tigers.png",
+  "project_id": "060783d2-5d12-46d8-baae-6c41b6215675",
+  "r2_key": "a/v1/060783d2-5d12-46d8-baae-6c41b6215675/39598a88-ad27-4c96-9e21-7fc616d2cb10/united-tigers.png",
+  "size": 42603,
+  "url": "/__l5e/assets-v1/39598a88-ad27-4c96-9e21-7fc616d2cb10/united-tigers.png",
+  "version": 1
 }

@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "2949a8ce-9387-4ab2-869c-d4101165f205",
-  "project_id": "99eda7af-ead6-40f8-a206-04bfcfe411c1",
-  "url": "/__l5e/assets-v1/2949a8ce-9387-4ab2-869c-d4101165f205/a-gous.png",
-  "r2_key": "a/v1/99eda7af-ead6-40f8-a206-04bfcfe411c1/2949a8ce-9387-4ab2-869c-d4101165f205/a-gous.png",
-  "original_filename": "a-gous.png",
-  "size": 12846,
   "content_type": "image/png",
-  "created_at": "2026-11-27T12:39:38Z"
+  "created_at": "2026-11-27T12:39:38Z",
+  "original_filename": "a-gous.png",
+  "project_id": "060783d2-5d12-46d8-baae-6c41b6215675",
+  "r2_key": "a/v1/060783d2-5d12-46d8-baae-6c41b6215675/2949a8ce-9387-4ab2-869c-d4101165f205/a-gous.png",
+  "size": 12846,
+  "url": "/__l5e/assets-v1/2949a8ce-9387-4ab2-869c-d4101165f205/a-gous.png",
+  "version": 1
 }

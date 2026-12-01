@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "6c496278-2a62-4c67-a6b6-33cff589201e",
-  "project_id": "99eda7af-ead6-40f8-a206-04bfcfe411c1",
-  "url": "/__l5e/assets-v1/6c496278-2a62-4c67-a6b6-33cff589201e/bradcurrie.png",
-  "r2_key": "a/v1/99eda7af-ead6-40f8-a206-04bfcfe411c1/6c496278-2a62-4c67-a6b6-33cff589201e/bradcurrie.png",
-  "original_filename": "bradcurrie.png",
-  "size": 66388,
   "content_type": "image/png",
-  "created_at": "2026-11-27T12:44:27Z"
+  "created_at": "2026-11-27T12:44:27Z",
+  "original_filename": "bradcurrie.png",
+  "project_id": "060783d2-5d12-46d8-baae-6c41b6215675",
+  "r2_key": "a/v1/060783d2-5d12-46d8-baae-6c41b6215675/6c496278-2a62-4c67-a6b6-33cff589201e/bradcurrie.png",
+  "size": 66388,
+  "url": "/__l5e/assets-v1/6c496278-2a62-4c67-a6b6-33cff589201e/bradcurrie.png",
+  "version": 1
 }

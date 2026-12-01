@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "dfa40d01-7208-46da-a00a-33c56702281c",
-  "project_id": "99eda7af-ead6-40f8-a206-04bfcfe411c1",
-  "url": "/__l5e/assets-v1/dfa40d01-7208-46da-a00a-33c56702281c/flattened-chicken.png",
-  "r2_key": "a/v1/99eda7af-ead6-40f8-a206-04bfcfe411c1/dfa40d01-7208-46da-a00a-33c56702281c/flattened-chicken.png",
-  "original_filename": "flattened-chicken.png",
-  "size": 6416,
   "content_type": "image/png",
-  "created_at": "2026-11-27T12:39:25Z"
+  "created_at": "2026-11-27T12:39:25Z",
+  "original_filename": "flattened-chicken.png",
+  "project_id": "060783d2-5d12-46d8-baae-6c41b6215675",
+  "r2_key": "a/v1/060783d2-5d12-46d8-baae-6c41b6215675/dfa40d01-7208-46da-a00a-33c56702281c/flattened-chicken.png",
+  "size": 6416,
+  "url": "/__l5e/assets-v1/dfa40d01-7208-46da-a00a-33c56702281c/flattened-chicken.png",
+  "version": 1
 }

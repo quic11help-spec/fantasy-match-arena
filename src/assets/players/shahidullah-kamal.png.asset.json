@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "cfd3f8d3-909e-4995-8e33-d63e91b3f01a",
-  "project_id": "99eda7af-ead6-40f8-a206-04bfcfe411c1",
-  "url": "/__l5e/assets-v1/cfd3f8d3-909e-4995-8e33-d63e91b3f01a/player-shahidullah-kamal.png",
-  "r2_key": "a/v1/99eda7af-ead6-40f8-a206-04bfcfe411c1/cfd3f8d3-909e-4995-8e33-d63e91b3f01a/player-shahidullah-kamal.png",
-  "original_filename": "player-shahidullah-kamal.png",
-  "size": 21117,
   "content_type": "image/png",
-  "created_at": "2026-11-27T12:43:58Z"
+  "created_at": "2026-11-27T12:43:58Z",
+  "original_filename": "player-shahidullah-kamal.png",
+  "project_id": "060783d2-5d12-46d8-baae-6c41b6215675",
+  "r2_key": "a/v1/060783d2-5d12-46d8-baae-6c41b6215675/cfd3f8d3-909e-4995-8e33-d63e91b3f01a/player-shahidullah-kamal.png",
+  "size": 21117,
+  "url": "/__l5e/assets-v1/cfd3f8d3-909e-4995-8e33-d63e91b3f01a/player-shahidullah-kamal.png",
+  "version": 1
 }

@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "8cf0704d-9e03-4578-ad48-41453ac89dbd",
-  "project_id": "99eda7af-ead6-40f8-a206-04bfcfe411c1",
-  "url": "/__l5e/assets-v1/8cf0704d-9e03-4578-ad48-41453ac89dbd/mohammadwasim.png",
-  "r2_key": "a/v1/99eda7af-ead6-40f8-a206-04bfcfe411c1/8cf0704d-9e03-4578-ad48-41453ac89dbd/mohammadwasim.png",
-  "original_filename": "mohammadwasim.png",
-  "size": 78840,
   "content_type": "image/png",
-  "created_at": "2026-11-27T12:44:34Z"
+  "created_at": "2026-11-27T12:44:34Z",
+  "original_filename": "mohammadwasim.png",
+  "project_id": "060783d2-5d12-46d8-baae-6c41b6215675",
+  "r2_key": "a/v1/060783d2-5d12-46d8-baae-6c41b6215675/8cf0704d-9e03-4578-ad48-41453ac89dbd/mohammadwasim.png",
+  "size": 78840,
+  "url": "/__l5e/assets-v1/8cf0704d-9e03-4578-ad48-41453ac89dbd/mohammadwasim.png",
+  "version": 1
 }

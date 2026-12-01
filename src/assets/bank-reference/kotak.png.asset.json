@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "6b991f77-598b-4b30-9a5d-9ba1fa7a3b54",
-  "project_id": "99eda7af-ead6-40f8-a206-04bfcfe411c1",
-  "url": "/__l5e/assets-v1/6b991f77-598b-4b30-9a5d-9ba1fa7a3b54/bank-reference-kotak.png",
-  "r2_key": "a/v1/99eda7af-ead6-40f8-a206-04bfcfe411c1/6b991f77-598b-4b30-9a5d-9ba1fa7a3b54/bank-reference-kotak.png",
-  "original_filename": "bank-reference-kotak.png",
-  "size": 6984,
   "content_type": "image/png",
-  "created_at": "2026-11-27T12:38:44Z"
+  "created_at": "2026-11-27T12:38:44Z",
+  "original_filename": "bank-reference-kotak.png",
+  "project_id": "060783d2-5d12-46d8-baae-6c41b6215675",
+  "r2_key": "a/v1/060783d2-5d12-46d8-baae-6c41b6215675/6b991f77-598b-4b30-9a5d-9ba1fa7a3b54/bank-reference-kotak.png",
+  "size": 6984,
+  "url": "/__l5e/assets-v1/6b991f77-598b-4b30-9a5d-9ba1fa7a3b54/bank-reference-kotak.png",
+  "version": 1
 }

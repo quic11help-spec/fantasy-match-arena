@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "67a6f16c-3565-48fb-9417-da145ba6e4a4",
-  "project_id": "99eda7af-ead6-40f8-a206-04bfcfe411c1",
-  "url": "/__l5e/assets-v1/67a6f16c-3565-48fb-9417-da145ba6e4a4/tab-games-off.png",
-  "r2_key": "a/v1/99eda7af-ead6-40f8-a206-04bfcfe411c1/67a6f16c-3565-48fb-9417-da145ba6e4a4/tab-games-off.png",
-  "original_filename": "tab-games-off.png",
-  "size": 4690,
   "content_type": "image/png",
-  "created_at": "2026-11-27T12:39:18Z"
+  "created_at": "2026-11-27T12:39:18Z",
+  "original_filename": "tab-games-off.png",
+  "project_id": "060783d2-5d12-46d8-baae-6c41b6215675",
+  "r2_key": "a/v1/060783d2-5d12-46d8-baae-6c41b6215675/67a6f16c-3565-48fb-9417-da145ba6e4a4/tab-games-off.png",
+  "size": 4690,
+  "url": "/__l5e/assets-v1/67a6f16c-3565-48fb-9417-da145ba6e4a4/tab-games-off.png",
+  "version": 1
 }

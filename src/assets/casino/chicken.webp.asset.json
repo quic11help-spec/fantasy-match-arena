@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "092f21e5-0191-4ca1-a776-cca16d10d8a4",
-  "project_id": "99eda7af-ead6-40f8-a206-04bfcfe411c1",
-  "url": "/__l5e/assets-v1/092f21e5-0191-4ca1-a776-cca16d10d8a4/chicken.webp",
-  "r2_key": "a/v1/99eda7af-ead6-40f8-a206-04bfcfe411c1/092f21e5-0191-4ca1-a776-cca16d10d8a4/chicken.webp",
-  "original_filename": "chicken.webp",
-  "size": 32751,
   "content_type": "image/jpeg",
-  "created_at": "2026-11-27T12:38:58Z"
+  "created_at": "2026-11-27T12:38:58Z",
+  "original_filename": "chicken.webp",
+  "project_id": "060783d2-5d12-46d8-baae-6c41b6215675",
+  "r2_key": "a/v1/060783d2-5d12-46d8-baae-6c41b6215675/092f21e5-0191-4ca1-a776-cca16d10d8a4/chicken.webp",
+  "size": 32751,
+  "url": "/__l5e/assets-v1/092f21e5-0191-4ca1-a776-cca16d10d8a4/chicken.webp",
+  "version": 1
 }

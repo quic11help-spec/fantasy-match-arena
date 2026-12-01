@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "6d86a179-19ff-497d-a1aa-1d17539c7977",
-  "project_id": "99eda7af-ead6-40f8-a206-04bfcfe411c1",
-  "url": "/__l5e/assets-v1/6d86a179-19ff-497d-a1aa-1d17539c7977/snakes-source.png",
-  "r2_key": "a/v1/99eda7af-ead6-40f8-a206-04bfcfe411c1/6d86a179-19ff-497d-a1aa-1d17539c7977/snakes-source.png",
-  "original_filename": "snakes-source.png",
-  "size": 50185,
   "content_type": "image/jpeg",
-  "created_at": "2026-11-27T12:40:59Z"
+  "created_at": "2026-11-27T12:40:59Z",
+  "original_filename": "snakes-source.png",
+  "project_id": "060783d2-5d12-46d8-baae-6c41b6215675",
+  "r2_key": "a/v1/060783d2-5d12-46d8-baae-6c41b6215675/6d86a179-19ff-497d-a1aa-1d17539c7977/snakes-source.png",
+  "size": 50185,
+  "url": "/__l5e/assets-v1/6d86a179-19ff-497d-a1aa-1d17539c7977/snakes-source.png",
+  "version": 1
 }

@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "8ff1eef7-1c16-450c-804f-cc603265d8f8",
-  "project_id": "99eda7af-ead6-40f8-a206-04bfcfe411c1",
-  "url": "/__l5e/assets-v1/8ff1eef7-1c16-450c-804f-cc603265d8f8/f-zaman.png",
-  "r2_key": "a/v1/99eda7af-ead6-40f8-a206-04bfcfe411c1/8ff1eef7-1c16-450c-804f-cc603265d8f8/f-zaman.png",
-  "original_filename": "f-zaman.png",
-  "size": 26241,
   "content_type": "image/png",
-  "created_at": "2026-11-27T12:45:11Z"
+  "created_at": "2026-11-27T12:45:11Z",
+  "original_filename": "f-zaman.png",
+  "project_id": "060783d2-5d12-46d8-baae-6c41b6215675",
+  "r2_key": "a/v1/060783d2-5d12-46d8-baae-6c41b6215675/8ff1eef7-1c16-450c-804f-cc603265d8f8/f-zaman.png",
+  "size": 26241,
+  "url": "/__l5e/assets-v1/8ff1eef7-1c16-450c-804f-cc603265d8f8/f-zaman.png",
+  "version": 1
 }

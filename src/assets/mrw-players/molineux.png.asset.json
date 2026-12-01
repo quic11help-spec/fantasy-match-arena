@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "248bc685-907f-49ff-8186-bfb1d648a72a",
-  "project_id": "99eda7af-ead6-40f8-a206-04bfcfe411c1",
-  "url": "/__l5e/assets-v1/248bc685-907f-49ff-8186-bfb1d648a72a/molineux.png",
-  "r2_key": "a/v1/99eda7af-ead6-40f8-a206-04bfcfe411c1/248bc685-907f-49ff-8186-bfb1d648a72a/molineux.png",
-  "original_filename": "molineux.png",
-  "size": 977207,
   "content_type": "image/png",
-  "created_at": "2026-11-27T12:42:31Z"
+  "created_at": "2026-11-27T12:42:31Z",
+  "original_filename": "molineux.png",
+  "project_id": "060783d2-5d12-46d8-baae-6c41b6215675",
+  "r2_key": "a/v1/060783d2-5d12-46d8-baae-6c41b6215675/248bc685-907f-49ff-8186-bfb1d648a72a/molineux.png",
+  "size": 977207,
+  "url": "/__l5e/assets-v1/248bc685-907f-49ff-8186-bfb1d648a72a/molineux.png",
+  "version": 1
 }

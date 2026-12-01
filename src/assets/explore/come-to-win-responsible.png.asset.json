@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "e37cb7bd-d6db-4be5-b01e-485e1f467fd3",
-  "project_id": "99eda7af-ead6-40f8-a206-04bfcfe411c1",
-  "url": "/__l5e/assets-v1/e37cb7bd-d6db-4be5-b01e-485e1f467fd3/come-to-win-responsible.png",
-  "r2_key": "a/v1/99eda7af-ead6-40f8-a206-04bfcfe411c1/e37cb7bd-d6db-4be5-b01e-485e1f467fd3/come-to-win-responsible.png",
-  "original_filename": "come-to-win-responsible.png",
-  "size": 159924,
   "content_type": "image/png",
-  "created_at": "2026-11-27T12:39:59Z"
+  "created_at": "2026-11-27T12:39:59Z",
+  "original_filename": "come-to-win-responsible.png",
+  "project_id": "060783d2-5d12-46d8-baae-6c41b6215675",
+  "r2_key": "a/v1/060783d2-5d12-46d8-baae-6c41b6215675/e37cb7bd-d6db-4be5-b01e-485e1f467fd3/come-to-win-responsible.png",
+  "size": 159924,
+  "url": "/__l5e/assets-v1/e37cb7bd-d6db-4be5-b01e-485e1f467fd3/come-to-win-responsible.png",
+  "version": 1
 }

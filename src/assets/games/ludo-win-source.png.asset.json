@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "04247ca1-0a4e-4d50-8b15-787b2447ff89",
-  "project_id": "99eda7af-ead6-40f8-a206-04bfcfe411c1",
-  "url": "/__l5e/assets-v1/04247ca1-0a4e-4d50-8b15-787b2447ff89/ludo-win-source.png",
-  "r2_key": "a/v1/99eda7af-ead6-40f8-a206-04bfcfe411c1/04247ca1-0a4e-4d50-8b15-787b2447ff89/ludo-win-source.png",
-  "original_filename": "ludo-win-source.png",
-  "size": 37609,
   "content_type": "image/png",
-  "created_at": "2026-11-27T12:40:51Z"
+  "created_at": "2026-11-27T12:40:51Z",
+  "original_filename": "ludo-win-source.png",
+  "project_id": "060783d2-5d12-46d8-baae-6c41b6215675",
+  "r2_key": "a/v1/060783d2-5d12-46d8-baae-6c41b6215675/04247ca1-0a4e-4d50-8b15-787b2447ff89/ludo-win-source.png",
+  "size": 37609,
+  "url": "/__l5e/assets-v1/04247ca1-0a4e-4d50-8b15-787b2447ff89/ludo-win-source.png",
+  "version": 1
 }

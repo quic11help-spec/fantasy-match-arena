@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "64af3b03-187e-4a7a-b622-6bfd53c633a5",
-  "project_id": "99eda7af-ead6-40f8-a206-04bfcfe411c1",
-  "url": "/__l5e/assets-v1/64af3b03-187e-4a7a-b622-6bfd53c633a5/mine-exploded.png",
-  "r2_key": "a/v1/99eda7af-ead6-40f8-a206-04bfcfe411c1/64af3b03-187e-4a7a-b622-6bfd53c633a5/mine-exploded.png",
-  "original_filename": "mine-exploded.png",
-  "size": 4197,
   "content_type": "image/png",
-  "created_at": "2026-11-27T12:42:31Z"
+  "created_at": "2026-11-27T12:42:31Z",
+  "original_filename": "mine-exploded.png",
+  "project_id": "060783d2-5d12-46d8-baae-6c41b6215675",
+  "r2_key": "a/v1/060783d2-5d12-46d8-baae-6c41b6215675/64af3b03-187e-4a7a-b622-6bfd53c633a5/mine-exploded.png",
+  "size": 4197,
+  "url": "/__l5e/assets-v1/64af3b03-187e-4a7a-b622-6bfd53c633a5/mine-exploded.png",
+  "version": 1
 }

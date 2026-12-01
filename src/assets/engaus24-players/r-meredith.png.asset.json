@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "7e5d4f96-42e6-46da-9ad1-72e1a0f30afe",
-  "project_id": "99eda7af-ead6-40f8-a206-04bfcfe411c1",
-  "url": "/__l5e/assets-v1/7e5d4f96-42e6-46da-9ad1-72e1a0f30afe/engaus24-r-meredith.png",
-  "r2_key": "a/v1/99eda7af-ead6-40f8-a206-04bfcfe411c1/7e5d4f96-42e6-46da-9ad1-72e1a0f30afe/engaus24-r-meredith.png",
-  "original_filename": "engaus24-r-meredith.png",
-  "size": 13704,
   "content_type": "image/png",
-  "created_at": "2026-11-27T12:39:51Z"
+  "created_at": "2026-11-27T12:39:51Z",
+  "original_filename": "engaus24-r-meredith.png",
+  "project_id": "060783d2-5d12-46d8-baae-6c41b6215675",
+  "r2_key": "a/v1/060783d2-5d12-46d8-baae-6c41b6215675/7e5d4f96-42e6-46da-9ad1-72e1a0f30afe/engaus24-r-meredith.png",
+  "size": 13704,
+  "url": "/__l5e/assets-v1/7e5d4f96-42e6-46da-9ad1-72e1a0f30afe/engaus24-r-meredith.png",
+  "version": 1
 }

@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "d55ba2bd-6f5f-4b3c-8112-95221424013f",
-  "project_id": "99eda7af-ead6-40f8-a206-04bfcfe411c1",
-  "url": "/__l5e/assets-v1/d55ba2bd-6f5f-4b3c-8112-95221424013f/aswstw26-p-litchfield.png",
-  "r2_key": "a/v1/99eda7af-ead6-40f8-a206-04bfcfe411c1/d55ba2bd-6f5f-4b3c-8112-95221424013f/aswstw26-p-litchfield.png",
-  "original_filename": "aswstw26-p-litchfield.png",
-  "size": 117117,
   "content_type": "image/png",
-  "created_at": "2026-11-27T12:38:29Z"
+  "created_at": "2026-11-27T12:38:29Z",
+  "original_filename": "aswstw26-p-litchfield.png",
+  "project_id": "060783d2-5d12-46d8-baae-6c41b6215675",
+  "r2_key": "a/v1/060783d2-5d12-46d8-baae-6c41b6215675/d55ba2bd-6f5f-4b3c-8112-95221424013f/aswstw26-p-litchfield.png",
+  "size": 117117,
+  "url": "/__l5e/assets-v1/d55ba2bd-6f5f-4b3c-8112-95221424013f/aswstw26-p-litchfield.png",
+  "version": 1
 }

@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "29f8d7bd-9598-4249-90a8-f71c5b5ac2e7",
-  "project_id": "99eda7af-ead6-40f8-a206-04bfcfe411c1",
-  "url": "/__l5e/assets-v1/29f8d7bd-9598-4249-90a8-f71c5b5ac2e7/traffic-light.2baf13e6.png",
-  "r2_key": "a/v1/99eda7af-ead6-40f8-a206-04bfcfe411c1/29f8d7bd-9598-4249-90a8-f71c5b5ac2e7/traffic-light.2baf13e6.png",
-  "original_filename": "traffic-light.2baf13e6.png",
-  "size": 6106,
   "content_type": "image/png",
-  "created_at": "2026-11-27T12:39:25Z"
+  "created_at": "2026-11-27T12:39:25Z",
+  "original_filename": "traffic-light.2baf13e6.png",
+  "project_id": "060783d2-5d12-46d8-baae-6c41b6215675",
+  "r2_key": "a/v1/060783d2-5d12-46d8-baae-6c41b6215675/29f8d7bd-9598-4249-90a8-f71c5b5ac2e7/traffic-light.2baf13e6.png",
+  "size": 6106,
+  "url": "/__l5e/assets-v1/29f8d7bd-9598-4249-90a8-f71c5b5ac2e7/traffic-light.2baf13e6.png",
+  "version": 1
 }

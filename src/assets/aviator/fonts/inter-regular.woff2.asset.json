@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "b3f09209-e8a8-447e-b7b2-9ac2be7cf872",
-  "project_id": "99eda7af-ead6-40f8-a206-04bfcfe411c1",
-  "url": "/__l5e/assets-v1/b3f09209-e8a8-447e-b7b2-9ac2be7cf872/aviator-inter-regular.woff2",
-  "r2_key": "a/v1/99eda7af-ead6-40f8-a206-04bfcfe411c1/b3f09209-e8a8-447e-b7b2-9ac2be7cf872/aviator-inter-regular.woff2",
-  "original_filename": "aviator-inter-regular.woff2",
-  "size": 310252,
   "content_type": "font/ttf",
-  "created_at": "2026-11-27T12:38:44Z"
+  "created_at": "2026-11-27T12:38:44Z",
+  "original_filename": "aviator-inter-regular.woff2",
+  "project_id": "060783d2-5d12-46d8-baae-6c41b6215675",
+  "r2_key": "a/v1/060783d2-5d12-46d8-baae-6c41b6215675/b3f09209-e8a8-447e-b7b2-9ac2be7cf872/aviator-inter-regular.woff2",
+  "size": 310252,
+  "url": "/__l5e/assets-v1/b3f09209-e8a8-447e-b7b2-9ac2be7cf872/aviator-inter-regular.woff2",
+  "version": 1
 }

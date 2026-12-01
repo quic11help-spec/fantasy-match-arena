@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "8ae82a5d-b349-4fe4-8c46-403ff1e7aba9",
-  "project_id": "99eda7af-ead6-40f8-a206-04bfcfe411c1",
-  "url": "/__l5e/assets-v1/8ae82a5d-b349-4fe4-8c46-403ff1e7aba9/earn-on.png",
-  "r2_key": "a/v1/99eda7af-ead6-40f8-a206-04bfcfe411c1/8ae82a5d-b349-4fe4-8c46-403ff1e7aba9/earn-on.png",
-  "original_filename": "earn-on.png",
-  "size": 3824,
   "content_type": "image/png",
-  "created_at": "2026-11-27T12:39:52Z"
+  "created_at": "2026-11-27T12:39:52Z",
+  "original_filename": "earn-on.png",
+  "project_id": "060783d2-5d12-46d8-baae-6c41b6215675",
+  "r2_key": "a/v1/060783d2-5d12-46d8-baae-6c41b6215675/8ae82a5d-b349-4fe4-8c46-403ff1e7aba9/earn-on.png",
+  "size": 3824,
+  "url": "/__l5e/assets-v1/8ae82a5d-b349-4fe4-8c46-403ff1e7aba9/earn-on.png",
+  "version": 1
 }

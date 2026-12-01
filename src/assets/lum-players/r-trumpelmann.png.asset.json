@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "b55ba3d1-7030-4e91-8b1a-1de1c6c2ee24",
-  "project_id": "99eda7af-ead6-40f8-a206-04bfcfe411c1",
-  "url": "/__l5e/assets-v1/b55ba3d1-7030-4e91-8b1a-1de1c6c2ee24/lum-r-trumpelmann.png",
-  "r2_key": "a/v1/99eda7af-ead6-40f8-a206-04bfcfe411c1/b55ba3d1-7030-4e91-8b1a-1de1c6c2ee24/lum-r-trumpelmann.png",
-  "original_filename": "lum-r-trumpelmann.png",
-  "size": 20129,
   "content_type": "image/png",
-  "created_at": "2026-11-27T12:42:24Z"
+  "created_at": "2026-11-27T12:42:24Z",
+  "original_filename": "lum-r-trumpelmann.png",
+  "project_id": "060783d2-5d12-46d8-baae-6c41b6215675",
+  "r2_key": "a/v1/060783d2-5d12-46d8-baae-6c41b6215675/b55ba3d1-7030-4e91-8b1a-1de1c6c2ee24/lum-r-trumpelmann.png",
+  "size": 20129,
+  "url": "/__l5e/assets-v1/b55ba3d1-7030-4e91-8b1a-1de1c6c2ee24/lum-r-trumpelmann.png",
+  "version": 1
 }

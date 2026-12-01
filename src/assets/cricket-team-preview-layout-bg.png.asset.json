@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "29d4c817-84b5-4758-8a15-32b881fb1128",
-  "project_id": "99eda7af-ead6-40f8-a206-04bfcfe411c1",
-  "url": "/__l5e/assets-v1/29d4c817-84b5-4758-8a15-32b881fb1128/cricket-team-preview-layout-bg.png",
-  "r2_key": "a/v1/99eda7af-ead6-40f8-a206-04bfcfe411c1/29d4c817-84b5-4758-8a15-32b881fb1128/cricket-team-preview-layout-bg.png",
-  "original_filename": "cricket-team-preview-layout-bg.png",
-  "size": 6775,
   "content_type": "image/png",
-  "created_at": "2026-11-27T12:37:49Z"
+  "created_at": "2026-11-27T12:37:49Z",
+  "original_filename": "cricket-team-preview-layout-bg.png",
+  "project_id": "060783d2-5d12-46d8-baae-6c41b6215675",
+  "r2_key": "a/v1/060783d2-5d12-46d8-baae-6c41b6215675/29d4c817-84b5-4758-8a15-32b881fb1128/cricket-team-preview-layout-bg.png",
+  "size": 6775,
+  "url": "/__l5e/assets-v1/29d4c817-84b5-4758-8a15-32b881fb1128/cricket-team-preview-layout-bg.png",
+  "version": 1
 }

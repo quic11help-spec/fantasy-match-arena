@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "18afd0a7-5cc2-4bcc-a855-cb52d64d2219",
-  "project_id": "99eda7af-ead6-40f8-a206-04bfcfe411c1",
-  "url": "/__l5e/assets-v1/18afd0a7-5cc2-4bcc-a855-cb52d64d2219/mrwbhw25-g-wareham.png",
-  "r2_key": "a/v1/99eda7af-ead6-40f8-a206-04bfcfe411c1/18afd0a7-5cc2-4bcc-a855-cb52d64d2219/mrwbhw25-g-wareham.png",
-  "original_filename": "mrwbhw25-g-wareham.png",
-  "size": 29790,
   "content_type": "image/png",
-  "created_at": "2026-11-27T12:42:37Z"
+  "created_at": "2026-11-27T12:42:37Z",
+  "original_filename": "mrwbhw25-g-wareham.png",
+  "project_id": "060783d2-5d12-46d8-baae-6c41b6215675",
+  "r2_key": "a/v1/060783d2-5d12-46d8-baae-6c41b6215675/18afd0a7-5cc2-4bcc-a855-cb52d64d2219/mrwbhw25-g-wareham.png",
+  "size": 29790,
+  "url": "/__l5e/assets-v1/18afd0a7-5cc2-4bcc-a855-cb52d64d2219/mrwbhw25-g-wareham.png",
+  "version": 1
 }

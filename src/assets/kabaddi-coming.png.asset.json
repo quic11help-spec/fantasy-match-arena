@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "293b2384-95ba-4166-9753-61714fb28add",
-  "project_id": "99eda7af-ead6-40f8-a206-04bfcfe411c1",
-  "url": "/__l5e/assets-v1/293b2384-95ba-4166-9753-61714fb28add/kabaddi-coming.png",
-  "r2_key": "a/v1/99eda7af-ead6-40f8-a206-04bfcfe411c1/293b2384-95ba-4166-9753-61714fb28add/kabaddi-coming.png",
-  "original_filename": "kabaddi-coming.png",
-  "size": 235505,
   "content_type": "image/png",
-  "created_at": "2026-11-27T12:37:56Z"
+  "created_at": "2026-11-27T12:37:56Z",
+  "original_filename": "kabaddi-coming.png",
+  "project_id": "060783d2-5d12-46d8-baae-6c41b6215675",
+  "r2_key": "a/v1/060783d2-5d12-46d8-baae-6c41b6215675/293b2384-95ba-4166-9753-61714fb28add/kabaddi-coming.png",
+  "size": 235505,
+  "url": "/__l5e/assets-v1/293b2384-95ba-4166-9753-61714fb28add/kabaddi-coming.png",
+  "version": 1
 }

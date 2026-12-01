@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "ca3a4d9b-dd0c-49d8-9d70-57689c426705",
-  "project_id": "99eda7af-ead6-40f8-a206-04bfcfe411c1",
-  "url": "/__l5e/assets-v1/ca3a4d9b-dd0c-49d8-9d70-57689c426705/c-knott.png",
-  "r2_key": "a/v1/99eda7af-ead6-40f8-a206-04bfcfe411c1/ca3a4d9b-dd0c-49d8-9d70-57689c426705/c-knott.png",
-  "original_filename": "c-knott.png",
-  "size": 17249,
   "content_type": "image/png",
-  "created_at": "2026-11-27T12:38:51Z"
+  "created_at": "2026-11-27T12:38:51Z",
+  "original_filename": "c-knott.png",
+  "project_id": "060783d2-5d12-46d8-baae-6c41b6215675",
+  "r2_key": "a/v1/060783d2-5d12-46d8-baae-6c41b6215675/ca3a4d9b-dd0c-49d8-9d70-57689c426705/c-knott.png",
+  "size": 17249,
+  "url": "/__l5e/assets-v1/ca3a4d9b-dd0c-49d8-9d70-57689c426705/c-knott.png",
+  "version": 1
 }

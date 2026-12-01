@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "973ab3ad-1152-4d37-9149-0eb20638d591",
-  "project_id": "99eda7af-ead6-40f8-a206-04bfcfe411c1",
-  "url": "/__l5e/assets-v1/973ab3ad-1152-4d37-9149-0eb20638d591/n-fernando.png",
-  "r2_key": "a/v1/99eda7af-ead6-40f8-a206-04bfcfe411c1/973ab3ad-1152-4d37-9149-0eb20638d591/n-fernando.png",
-  "original_filename": "n-fernando.png",
-  "size": 16458,
   "content_type": "image/png",
-  "created_at": "2026-11-27T12:44:22Z"
+  "created_at": "2026-11-27T12:44:22Z",
+  "original_filename": "n-fernando.png",
+  "project_id": "060783d2-5d12-46d8-baae-6c41b6215675",
+  "r2_key": "a/v1/060783d2-5d12-46d8-baae-6c41b6215675/973ab3ad-1152-4d37-9149-0eb20638d591/n-fernando.png",
+  "size": 16458,
+  "url": "/__l5e/assets-v1/973ab3ad-1152-4d37-9149-0eb20638d591/n-fernando.png",
+  "version": 1
 }
