@@ -1,5 +1,6 @@
 import { focusBoxInput } from "./focus-box-input";
 import { AutoRunner } from "./AutoRunner";
+import { PlayModeTabs, type PlayMode } from "./PlayModeTabs";
 import { GameControlBar } from "./GameControlBar";
 import { NativeGameInfo } from "./NativeGameInfo";
 import bettingIcon from "@/assets/games/betting.png.asset.json";
@@ -30,6 +31,7 @@ export function OriginalLimbo() {
   const [chanceEditing, setChanceEditing] = useState(false);
   const [chanceDraft, setChanceDraft] = useState("");
   const [autoRunning, setAutoRunning] = useState(false);
+  const [mode, setMode] = useState<PlayMode>("manual");
   const [shown, setShown] = useState<{ v: number; win: boolean } | null>(null);
   const step = (d: number) => setTarget(t => limboTarget(t + d));
   const runRound = async (stake: number) => {
@@ -48,16 +50,16 @@ export function OriginalLimbo() {
     {msg && <p role="status" className="om-msg">{msg}</p>}
     <fieldset className="om-manual-lock" disabled={autoRunning}>
     <div className={`om-panel${pending ? " is-busy" : ""}`}>
-      <Button className="om-bet" onClick={play} disabled={pending} aria-busy={pending}>{pending ? <img src={bettingIcon.url} alt="Betting" width={23} height={23} /> : "Bet"}</Button>
+      {mode === "manual" && <Button className="om-bet" onClick={play} disabled={pending} aria-busy={pending}>{pending ? <img src={bettingIcon.url} alt="Betting" width={23} height={23} /> : "Bet"}</Button>}
       <WalletBetAmount amount={amount} balance={balance} onChange={setAmount} />
       <div className="ol-field" onClick={focusBoxInput}><div><span>Target Multiplier</span><p><input aria-label="Target Multiplier" inputMode="decimal" value={editing ? targetDraft : target.toFixed(2)} onFocus={() => { setEditing(true); setTargetDraft(target.toFixed(2)); }} onBlur={() => setEditing(false)} onChange={e => { setTargetDraft(e.target.value); setTarget(limboTarget(Number(e.target.value))); }} /> <em>x</em></p></div><div className="ol-steps"><Button variant="ghost" aria-label="Increase target" onClick={() => step(0.01)}><ChevronUp /></Button><Button variant="ghost" aria-label="Decrease target" onClick={() => step(-0.01)}><ChevronDown /></Button></div></div>
       <div className="ol-field" onClick={focusBoxInput}><div><span>Win Chance</span><p><input aria-label="Win Chance" inputMode="decimal" value={chanceEditing ? chanceDraft : limboChance(target).toFixed(8)} onFocus={() => { setChanceEditing(true); setChanceDraft(limboChance(target).toFixed(8)); }} onBlur={() => setChanceEditing(false)} onChange={e => { setChanceDraft(e.target.value); setTarget(limboTarget(99 / Math.max(0.000099, Number(e.target.value) || 0.000099))); }} /> <em>%</em></p></div><div className="ol-steps"><Button variant="ghost" aria-label="Increase chance" onClick={() => setTarget(t => limboTarget(99 / Math.min(99 / 1.01, limboChance(t) + 1)))}><ChevronUp /></Button><Button variant="ghost" aria-label="Decrease chance" onClick={() => setTarget(t => limboTarget(99 / Math.max(0.000099, limboChance(t) - 1)))}><ChevronDown /></Button></div></div>
       <label className="om-label">Profit on Win</label>
       <div className="ol-profit"><span>{(amount * target - amount).toFixed(2)}</span><Flag code="IN" size={18} /></div>
-      <div className="om-tabs"><Button variant="ghost" className="on">Manual</Button></div>
+      <PlayModeTabs mode={mode} onChange={setMode} locked={autoRunning} />
     </div>
     </fieldset>
-    <AutoRunner baseStake={amount} available={balance} runRound={runRound} onRunningChange={setAutoRunning} disabled={pending} />
+    {mode !== "manual" && <AutoRunner mode={mode} baseStake={amount} available={balance} runRound={runRound} onRunningChange={setAutoRunning} disabled={pending} />}
     <GameControlBar />
     <NativeGameInfo game="limbo" />
     <CasinoHistory game="limbo" />

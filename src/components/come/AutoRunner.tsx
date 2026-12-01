@@ -38,12 +38,15 @@ function OnResult({ label, pct, onChange, disabled }: { label: string; pct: numb
   </>;
 }
 
-export function AutoRunner({ baseStake, available, runRound, disabled = false, onRunningChange }: {
+export function AutoRunner({ baseStake, available, runRound, disabled = false, onRunningChange, mode: controlledMode }: {
   baseStake: number; available: number; disabled?: boolean;
   runRound: (stake: number, signal: AbortSignal) => Promise<AutoRound | null>;
   onRunningChange?: (running: boolean) => void;
+  /** When the game panel owns the Manual/Auto/Strategy tabs, it passes the mode and the inner tabs hide. */
+  mode?: AutoMode;
 }) {
-  const [mode, setMode] = useState<AutoMode>('auto');
+  const [ownMode, setMode] = useState<AutoMode>('auto');
+  const mode = controlledMode ?? ownMode;
   const [auto, setAuto] = useState<AutoSettings>(DEFAULT_AUTO);
   const [bets, setBets] = useState(0);
   const [running, setRunning] = useState(false), [done, setDone] = useState(0), [error, setError] = useState('');
@@ -81,9 +84,9 @@ export function AutoRunner({ baseStake, available, runRound, disabled = false, o
       <div className="oa-box"><select aria-label="Select Strategy" disabled={running} value="martingale"><option value="martingale">Martingale</option></select></div>
     </>}
     {(running || done > 0 || error) && <p className="om-auto-status" role="status">{error || (running ? `Bets placed: ${done}` : `${done} bets completed`)}</p>}
-    <div className="oa-tabs">
+    {!controlledMode && <div className="oa-tabs">
       <Button variant="ghost" aria-pressed={mode === 'auto'} className={mode === 'auto' ? 'on' : ''} disabled={running} onClick={() => setMode('auto')}>Auto</Button>
       <Button variant="ghost" aria-pressed={mode === 'strategy'} className={mode === 'strategy' ? 'on' : ''} disabled={running} onClick={() => setMode('strategy')}>Strategy</Button>
-    </div>
+    </div>}
   </section>;
 }

@@ -1,4 +1,5 @@
 import { AutoRunner } from "./AutoRunner";
+import { PlayModeTabs, type PlayMode } from "./PlayModeTabs";
 import { GameControlBar } from "./GameControlBar";
 import { NativeGameInfo } from "./NativeGameInfo";
 import { quotedPayout } from "@/lib/native-game-rules";
@@ -39,6 +40,7 @@ export function OriginalMines() {
   const [amount, setAmount] = useState(1);
   const [count, setCount] = useState(3);
   const [autoRunning, setAutoRunning] = useState(false);
+  const [mode, setMode] = useState<PlayMode>("manual");
   const [board, setBoard] = useState<number[] | null>(null);
   const [opened, setOpened] = useState<number[]>([]);
   const [boom, setBoom] = useState<number | null>(null);
@@ -119,14 +121,14 @@ export function OriginalMines() {
     {msg && <p role="status" className="om-msg">{msg}</p>}
     <fieldset className="om-manual-lock" disabled={autoRunning}>
     <div className="om-panel">
-      <Button className="om-bet" onClick={bet} disabled={live && !opened.length}>{live ? (opened.length ? `Cashout ₹${quotedPayout(amount, originalMinesMultiplier(opened.length, count)).toFixed(2)}` : "Cashout") : "Bet"}</Button>
+      {(mode === "manual" || live) && <Button className="om-bet" onClick={bet} disabled={live && !opened.length}>{live ? (opened.length ? `Cashout ₹${quotedPayout(amount, originalMinesMultiplier(opened.length, count)).toFixed(2)}` : "Cashout") : "Bet"}</Button>}
       <WalletBetAmount amount={amount} balance={coins} onChange={setAmount} disabled={live} />
       <label className="om-label" htmlFor="om-count">Number of Mines</label>
       <div className="om-select"><select id="om-count" disabled={live} value={count} onChange={e => setCount(+e.target.value)}>{Array.from({ length: 24 }, (_, i) => <option key={i} value={i + 1}>{i + 1}</option>)}</select><ChevronDown className="h-5 w-5" /></div>
-      <div className="om-tabs"><Button variant="ghost" className="on">Manual</Button></div>
+      <PlayModeTabs mode={mode} onChange={setMode} locked={autoRunning} />
     </div>
     </fieldset>
-    <AutoRunner baseStake={amount} available={coins} runRound={runRound} onRunningChange={setAutoRunning} disabled={live} />
+    {mode !== "manual" && <AutoRunner mode={mode} baseStake={amount} available={coins} runRound={runRound} onRunningChange={setAutoRunning} disabled={live} />}
     <GameControlBar />
     <NativeGameInfo game="mines" />
     <CasinoHistory game="mines" />

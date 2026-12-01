@@ -1,4 +1,5 @@
 import { AutoRunner } from "./AutoRunner";
+import { PlayModeTabs, type PlayMode } from "./PlayModeTabs";
 import { GameControlBar } from "./GameControlBar";
 import { NativeGameInfo } from "./NativeGameInfo";
 import type { RecentResult } from "./ResultPills";
@@ -27,6 +28,7 @@ export function OriginalWheel() {
   const [recent, setRecent] = useState<(RecentResult & { m: number })[]>([]);
   const [payout, setPayout] = useState(0);
   const [autoRunning, setAutoRunning] = useState(false);
+  const [mode, setMode] = useState<PlayMode>("manual");
   const [amount, setAmount] = useState(1);
   const [risk, setRisk] = useState<Risk>("low");
   const [angle, setAngle] = useState(0);
@@ -65,15 +67,15 @@ export function OriginalWheel() {
     {msg && <p role="status" className="om-msg">{msg}</p>}
     <fieldset className="om-manual-lock" disabled={autoRunning}>
     <div className={`om-panel${pending || spinning ? " is-busy" : ""}`}>
-      <Button className="om-bet" onClick={play} disabled={spinning || pending} aria-busy={spinning || pending}>{spinning || pending ? <img src={bettingIcon.url} alt="Betting" width={23} height={23} /> : "Bet"}</Button>
+      {mode === "manual" && <Button className="om-bet" onClick={play} disabled={spinning || pending} aria-busy={spinning || pending}>{spinning || pending ? <img src={bettingIcon.url} alt="Betting" width={23} height={23} /> : "Bet"}</Button>}
       <WalletBetAmount amount={amount} balance={balance} onChange={setAmount} disabled={spinning} />
       <label className="om-label" htmlFor="ow-risk">Difficulty</label>
       <div className="om-select"><select id="ow-risk" disabled={spinning} value={risk} onChange={e => { setRisk(e.target.value as Risk); setHit(null); }}><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option></select><ChevronDown className="h-5 w-5" /></div>
       <label className="om-label">Segments</label><div className="om-select ow-segments">30</div>
-      <div className="om-tabs"><Button variant="ghost" className="on">Manual</Button></div>
+      <PlayModeTabs mode={mode} onChange={setMode} locked={autoRunning} />
     </div>
     </fieldset>
-    <AutoRunner baseStake={amount} available={balance} runRound={runRound} onRunningChange={setAutoRunning} disabled={pending || spinning} />
+    {mode !== "manual" && <AutoRunner mode={mode} baseStake={amount} available={balance} runRound={runRound} onRunningChange={setAutoRunning} disabled={pending || spinning} />}
     <GameControlBar />
     <NativeGameInfo game="wheel" />
     <CasinoHistory game="wheel" />

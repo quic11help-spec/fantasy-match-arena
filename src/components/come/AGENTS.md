@@ -31,4 +31,4 @@
 <!-- AGENT-MEMORY:END -->
 - Screenshot cutouts whose shoulders were hidden by the DT shield are completed with scripts/restore_portrait_shoulders.py (mirror the visible shoulder, strip shield yellow only on non-yellow jerseys) so faces never look cut off.
 - Original Games catalog artwork can be visible without a playable integration: mark those tiles unavailable and keep server-settled wallet games separately accessible; never restore local demo engines as substitutes.
-- AutoRunner mirrors the original Auto/Strategy fields (Number of Bets with 0 = ∞, On Win/On Loss Reset or Increase %, Stop on Profit/Loss, Max Bet, Martingale); auto never goes all-in, it stops when the next stake exceeds the balance, because the owner rejected silent full-balance bets.
+- Original games put Manual/Auto/Strategy tabs inside the bet panel (PlayModeTabs) and pass the mode to AutoRunner; AutoRunner mirrors the original Auto/Strategy fields (Number of Bets with 0 = ∞, On Win/On Loss Reset or Increase %, Stop on Profit/Loss, Max Bet, Martingale); auto never goes all-in, it stops when the next stake exceeds the balance, because the owner rejected silent full-balance bets.

@@ -1,4 +1,5 @@
 import { AutoRunner } from "./AutoRunner";
+import { PlayModeTabs, type PlayMode } from "./PlayModeTabs";
 import { GameControlBar } from "./GameControlBar";
 import { NativeGameInfo } from "./NativeGameInfo";
 import { quotedPayout } from "@/lib/native-game-rules";
@@ -39,6 +40,7 @@ export function OriginalChicken() {
   const [amount, setAmount] = useState(1);
   const [level, setLevel] = useState<ChickenDifficulty>("easy");
   const [autoRunning, setAutoRunning] = useState(false);
+  const [mode, setMode] = useState<PlayMode>("manual");
   const [round, setRound] = useState<string | null>(null);
   const [pos, setPos] = useState(-1); // -1 = sidewalk
   const [crash, setCrash] = useState<number | null>(null);
@@ -120,7 +122,7 @@ export function OriginalChicken() {
     <div className="om-panel">
       {playing
         ? <Button className="om-bet" onClick={cash} disabled={busy || pos < 0}>Cash out {pos >= 0 ? `₹${quotedPayout(amount, current).toFixed(2)}` : ""}</Button>
-        : <Button className="om-bet" onClick={bet}>Bet</Button>}
+        : mode === "manual" && <Button className="om-bet" onClick={bet}>Bet</Button>}
       <WalletBetAmount amount={amount} balance={balance} onChange={setAmount} disabled={playing} />
       <Button variant="ghost" className="oc-go" disabled={!playing || busy} onClick={go}>Go</Button>
       <label className="om-label">Difficulty</label>
@@ -129,10 +131,10 @@ export function OriginalChicken() {
       </select><ChevronDown /></div>
       <label className="om-label">Profit on Win({current.toFixed(2)}x)</label>
       <div className="ol-profit"><span>{(amount * current - amount).toFixed(2)}</span><Flag code="IN" size={18} /></div>
-      <div className="om-tabs"><Button variant="ghost" className="on">Manual</Button></div>
+      <PlayModeTabs mode={mode} onChange={setMode} locked={autoRunning} />
     </div>
     </fieldset>
-    <AutoRunner baseStake={amount} available={balance} runRound={runRound} onRunningChange={setAutoRunning} disabled={playing || busy} />
+    {mode !== "manual" && <AutoRunner mode={mode} baseStake={amount} available={balance} runRound={runRound} onRunningChange={setAutoRunning} disabled={playing || busy} />}
     <GameControlBar />
     <NativeGameInfo game="chicken" />
     <CasinoHistory game="chicken" />

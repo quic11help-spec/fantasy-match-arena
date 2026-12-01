@@ -1,5 +1,6 @@
 import { focusBoxInput } from "./focus-box-input";
 import { AutoRunner } from "./AutoRunner";
+import { PlayModeTabs, type PlayMode } from "./PlayModeTabs";
 import { GameControlBar } from "./GameControlBar";
 import { NativeGameInfo } from "./NativeGameInfo";
 import bettingIcon from "@/assets/games/betting.png.asset.json";
@@ -40,6 +41,7 @@ export function OriginalDice() {
   const targetInput = useRef<HTMLInputElement>(null);
   const [over, setOver] = useState(true);
   const [autoRunning, setAutoRunning] = useState(false);
+  const [mode, setMode] = useState<PlayMode>("manual");
   const [roll, setRoll] = useState<{ v: number; win: boolean } | null>(null);
   const [msg, setMsg] = useState("");
   const busy = useRef(false);
@@ -88,12 +90,12 @@ export function OriginalDice() {
     {msg && <p role="status" className="om-msg">{msg}</p>}
     <fieldset className="om-manual-lock" disabled={autoRunning}>
     <div className={`om-panel od-panel${pending ? " is-busy" : ""}`}>
-      <Button className="om-bet" onClick={play} disabled={pending} aria-busy={pending}>{pending ? <img src={bettingIcon.url} alt="Betting" width={23} height={23} /> : "Bet"}</Button>
+      {mode === "manual" && <Button className="om-bet" onClick={play} disabled={pending} aria-busy={pending}>{pending ? <img src={bettingIcon.url} alt="Betting" width={23} height={23} /> : "Bet"}</Button>}
       <WalletBetAmount amount={amount} balance={balance} onChange={setAmount} />
-      <div className="om-tabs"><Button variant="ghost" className="on">Manual</Button></div>
+      <PlayModeTabs mode={mode} onChange={setMode} locked={autoRunning} />
     </div>
     </fieldset>
-    <AutoRunner baseStake={amount} available={balance} runRound={runRound} onRunningChange={setAutoRunning} disabled={pending} />
+    {mode !== "manual" && <AutoRunner mode={mode} baseStake={amount} available={balance} runRound={runRound} onRunningChange={setAutoRunning} disabled={pending} />}
     <GameControlBar />
     <NativeGameInfo game="dice" />
     <CasinoHistory game="dice" />
