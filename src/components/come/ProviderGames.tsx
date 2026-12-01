@@ -145,7 +145,7 @@ export function OriginalAndarBahar({ title = "Super Andar Bahar", art = andarArt
       <img src={art.url} alt="" className="ng-frame-art" />
       <p className="ng-joker">Joker: <b>{joker ?? "?"}</b>{winner ? ` · ${winner.toUpperCase()} jeeta` : ""}</p>
       <div className="ng-strip">
-        {body.map((c, i) => <span key={i} className={`ng-mini${i % 2 ? " side-bahar" : " side-andar"}${/[♥♦]/.test(c) ? " red" : ""}`}>{c}</span>)}
+        {body.map((c, i) => <span key={i} className={`ng-mini${i % 2 ? " side-bahar" : " side-andar"}${/[♥���]/.test(c) ? " red" : ""}`}>{c}</span>)}
       </div>
     </div>
     {msg && <p role="status" className="om-msg">{msg}</p>}
