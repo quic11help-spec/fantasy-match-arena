@@ -13,7 +13,7 @@ import freeroll from "@/assets/promos/rummy_freeroll.png.asset.json";
 // Platform announcements copied from the original app's Notifications > Platform tab.
 const RUMMY_TOUR = "🎟️ Entry Fee: ₹0\n🏆 Total Prize Pool: ₹20,000\n🥇 Champion Reward: ₹2,000\n⏰ Time: 12:30–13:00\n🌟 Freshly launched — grab your free seat at the all-new noon battle!";
 const PLATFORM = [
-  { id: "p3", title: "���� NEW FREE RUMMY TOURNAMENT JUST DROPPED!", at: "05/11 07:00", body: RUMMY_TOUR, cta: "JOIN NOW", game: "rummyTour", img: null },
+  { id: "p3", title: "🆕 NEW FREE RUMMY TOURNAMENT JUST DROPPED!", at: "05/11 07:00", body: RUMMY_TOUR, cta: "JOIN NOW", game: "rummyTour", img: null },
   { id: "p2", title: "🆕 NEW FREE RUMMY TOURNAMENT JUST DROPPED!", at: "28/10 07:00", body: RUMMY_TOUR, cta: "JOIN NOW", game: "rummyTour", img: null },
   { id: "p1", title: "🎁 Free for New Rummy Players: Win ₹50", at: "22/10 07:30", body: "🎟️ Entry Fee: FREE\n🏆 Win up to ₹50\n⏰ Time: 13:00–13:30 & 19:00–20:00\n✅ No deposit needed\nJoin free, play smart, and take your shot at a cash win today!", cta: "PLAY NOW", game: "rummy", img: freeroll.url },
 ] as const;

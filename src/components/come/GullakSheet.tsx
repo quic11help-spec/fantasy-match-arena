@@ -10,7 +10,7 @@ import t3 from "@/assets/gullak/gullak_t3.png.asset.json";
 // Copied from the original app's Gullak Cash sheet. Display only: nothing here credits the wallet.
 const TASKS = [
   { title: "Invite (0 / 1)", sub: "Earn ₹10 on daily first invite", cta: "Invite", to: "/refer", img: t1.url },
-  { title: "Casino & Games Betting (₹0 / ₹10)", sub: "Earn ₹2 on daily Casino & Games bet", cta: "Bet", to: "/casino", img: t2.url },
+  { title: "Casino & Games Betting (₹0 / ₹10)", sub: "Earn ��2 on daily Casino & Games bet", cta: "Bet", to: "/casino", img: t2.url },
   { title: "Rummy Entry", sub: "Earn ₹2 on daily first Rummy entry", cta: "Play", to: "/games", img: t3.url },
   { title: "Fantasy Entry", sub: "Earn ₹2 on daily first Fantasy entry", cta: "Join", to: "/matches", img: t3.url },
 ] as const;

@@ -29,7 +29,7 @@ it('replacement wallet is only the three current winnings, not the old balance',
   const ownIds=new Set(sswEntries('o').filter(e=>e.userId==='o').map(e=>e.id));
   expect(sswResults().filter(r=>ownIds.has(r.entryId)).reduce((sum,r)=>sum+(r.payout??0),0)).toBe(100098);
 });
-it('T2 lower-band display points stay below T3 and above the next ₹49 T1',()=>{
+it('T2 lower-band display points stay below T3 and above the next ���49 T1',()=>{
   const results=sswResults();
   expect(results.find(r=>r.entryId==='owner-ssw-rank-0')?.points).toBe(703);
   expect(results.find(r=>r.entryId==='owner-ssw-t1')?.points).toBe(702.5);
