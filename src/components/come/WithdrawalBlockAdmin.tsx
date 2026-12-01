@@ -58,7 +58,7 @@ export function WithdrawalBlockAdmin() {
         </div>
         <p className="mt-1 text-[12px] leading-5 text-night-sub">
           These users can still log in and play, but cannot withdraw. Their Withdraw page asks them to retype
-          account number, IFSC and name. You can also ask for a ₹1–₹5 bank verification payment, which is added back to their wallet when you approve the deposit. Unblock any time.
+          account number, IFSC and name. You can also ask for a ₹1–₹10 bank verification payment, which is added back to their wallet when you approve the deposit. Unblock any time.
         </p>
         {!blocked.length && <p className="mt-3 text-[13px] text-night-sub">No withdrawal is blocked right now.</p>}
         <div className="mt-3 space-y-2.5">
@@ -79,7 +79,7 @@ export function WithdrawalBlockAdmin() {
                 <label className="mt-2 flex items-center justify-between gap-2 text-[12px] text-night-text">
                   <span>Bank verification payment (returned to wallet)</span>
                   <input className="h-9 w-20 rounded-[8px] border border-night-line bg-night-deep px-2 text-[13px]" inputMode="numeric" placeholder="Off"
-                    aria-label="Verification fee" maxLength={1}
+                    aria-label="Verification fee" maxLength={2}
                     defaultValue={u.withdraw_verify_amount == null ? "" : String(Number(u.withdraw_verify_amount))}
                     onBlur={e => { const v = e.target.value.replace(/\D/g, ""); const cur = u.withdraw_verify_amount == null ? "" : String(Number(u.withdraw_verify_amount)); if (v !== cur) changeVerify(u, v ? Number(v) : null); }} />
                 </label>
@@ -97,9 +97,9 @@ export function WithdrawalBlockAdmin() {
         <p className="text-[14px] font-semibold text-night-text">Block a withdrawal</p>
         <p className="text-[12px] leading-5 text-night-sub">Enter the mobile number, choose the verification fee, then block.</p>
         <input className={field} placeholder="Mobile number, name or User ID" inputMode="search" value={q} onChange={e => setQ(e.target.value)} />
-        <input className={field} inputMode="numeric" placeholder="Verification fee ₹1–₹5 (blank = none)" aria-label="Verification fee"
-          value={fee} onChange={e => setFee(e.target.value.replace(/\D/g, "").slice(0, 1))} />
-        {fee && !(Number(fee) >= 1 && Number(fee) <= 5) && <p className="text-[12px] text-brand-red">Fee must be ₹1 to ₹5</p>}
+        <input className={field} inputMode="numeric" placeholder="Verification fee ₹1–₹10 (blank = none)" aria-label="Verification fee"
+          value={fee} onChange={e => setFee(e.target.value.replace(/\D/g, "").slice(0, 2))} />
+        {fee && !(Number(fee) >= 1 && Number(fee) <= 10) && <p className="text-[12px] text-brand-red">Fee must be ₹1 to ₹10</p>}
         {ql && !matches.length && <p className="text-[12px] text-night-sub">No matching account.</p>}
         <div className="space-y-2">
           {matches.map(u => (

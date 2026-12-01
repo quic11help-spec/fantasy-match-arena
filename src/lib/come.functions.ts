@@ -341,7 +341,7 @@ export const adminSetWithdrawVerifyAmount = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .validator((d: { userId: string; amount: number | null }) => z.object({
     userId: z.string().uuid(),
-    amount: z.number().int().min(1).max(5).nullable(),
+    amount: z.number().int().min(1).max(10).nullable(),
   }).parse(d))
   .handler(async ({ data, context }) => {
     await assertAdmin(context);
