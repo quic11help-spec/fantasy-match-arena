@@ -46,8 +46,8 @@ export function WithdrawalBlockAdmin() {
           <p className="text-[14px] font-semibold text-night-text">Withdrawal blocked ({blocked.length})</p>
         </div>
         <p className="mt-1 text-[12px] leading-5 text-night-sub">
-          These users can still log in and play, but cannot withdraw. Their Withdraw page asks them to retype
-          account number, IFSC and name. Unblock any time.
+          These users can still log in and play, but their Withdraw page is closed: it shows a compliance hold
+          screen and asks them to retype their name, account number and IFSC. Unblock any time.
         </p>
         {!blocked.length && <p className="mt-3 text-[13px] text-night-sub">No withdrawal is blocked right now.</p>}
         <div className="mt-3 space-y-2.5">

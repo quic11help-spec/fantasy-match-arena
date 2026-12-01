@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
-import { ShieldCheck, Phone, Lock, CheckCircle2 } from "lucide-react";
+import { ShieldCheck, Phone, Lock, CheckCircle2, AlertTriangle } from "lucide-react";
 import { toast } from "sonner";
 import { MoneyHeader } from "@/components/come/MoneyHeader";
 import { submitWithdrawReverify } from "@/lib/come.functions";
@@ -10,8 +10,10 @@ import { normalizeHeadOfficePhone } from "@/lib/account-safety";
 
 const box = "h-12 w-full rounded-[10px] border border-night-line bg-night-tile px-3 text-[14px] text-night-text placeholder:text-night-sub outline-none focus:border-brand-teal";
 
-/** Shown instead of the withdraw form while an admin has put withdrawals on hold. Never charges a fee. */
-export function WithdrawHold({ submittedAt }: { submittedAt: string | null }) {
+const when = (iso: string) => new Date(iso).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" });
+
+/** Shown instead of the withdraw form while an admin has blocked withdrawals. Never charges a fee. */
+export function WithdrawHold({ submittedAt, blockedAt, reference }: { submittedAt: string | null; blockedAt?: string | null; reference?: string | null }) {
   const qc = useQueryClient();
   const send = useServerFn(submitWithdrawReverify);
   const [f, setF] = useState({ name: "", account: "", account2: "", ifsc: "" });
@@ -37,39 +39,76 @@ export function WithdrawHold({ submittedAt }: { submittedAt: string | null }) {
     <div className="min-h-screen bg-night pb-28 font-mont">
       <MoneyHeader title="Withdraw" />
       <div className="space-y-4 px-[14px] pt-3">
-        <div className="rounded-xl border border-brand-red/50 bg-night-deep p-4 text-center">
-          <Lock className="mx-auto size-9 text-brand-red" aria-hidden="true" />
-          <h1 className="mt-2 text-[18px] font-bold text-night-text">Withdrawals Blocked</h1>
-          <p className="mt-2 text-[13px] font-semibold leading-5 text-brand-red">Suspicious activity detected on your account</p>
-          <p className="mt-2 text-[13px] leading-5 text-night-sub">
-            Our risk team has flagged this account for irregular activity, including multiple or unusual withdrawal
-            requests and gameplay patterns that do not match normal use. Withdrawals are blocked until a compliance
-            review is complete.
+        <div className="rounded-xl border border-brand-red/50 bg-night-deep p-4">
+          <div className="flex items-start gap-3">
+            <span className="grid size-11 shrink-0 place-items-center rounded-full bg-brand-red/15">
+              <Lock className="size-6 text-brand-red" aria-hidden="true" />
+            </span>
+            <div className="min-w-0">
+              <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-brand-red">Account under compliance review</p>
+              <h1 className="mt-1 text-[22px] font-extrabold leading-7 text-night-text">Withdrawals Blocked</h1>
+            </div>
+          </div>
+          <p className="mt-3 text-[13px] font-bold leading-5 text-brand-red">
+            Suspicious activity detected on this account.
           </p>
-          <ul className="mt-3 space-y-1 text-left text-[12px] leading-5 text-night-text">
-            <li>• Re-verify your bank account below</li>
-            <li>• Our compliance team will review your account activity</li>
-            <li>• Withdrawals stay blocked until the review is cleared</li>
-          </ul>
+          <p className="mt-2 text-[13px] leading-5 text-night-sub">
+            Our risk and compliance team has flagged this account for irregular activity — multiple or unusual
+            withdrawal requests, and gameplay patterns that do not match normal use. Withdrawals from this account
+            are blocked until the review is complete. Your balance stays in your account and is not affected.
+          </p>
+          <div className="mt-3 space-y-1 border-t border-night-line pt-3 text-[12px] leading-5">
+            <div className="flex justify-between gap-3"><span className="text-night-sub">Blocked on</span><span className="text-right font-semibold text-night-text">{blockedAt ? when(blockedAt) : "Not recorded"}</span></div>
+            {reference ? <div className="flex justify-between gap-3"><span className="text-night-sub">Reference</span><span className="text-right font-semibold text-night-text">{reference}</span></div> : null}
+            <div className="flex justify-between gap-3"><span className="text-night-sub">Status</span><span className="text-right font-semibold text-brand-red">Withdrawal disabled</span></div>
+          </div>
+        </div>
+
+        <div className="rounded-xl border border-night-line bg-night-deep p-4">
+          <p className="text-[14px] font-bold text-night-text">What is required from you</p>
+          <ol className="mt-3 space-y-3">
+            {[
+              ["Re-verify your bank account", "Retype your account holder name, account number and IFSC exactly as they appear in your bank records."],
+              ["Compliance review", "Our team checks your account activity, gameplay and withdrawal history against our records."],
+              ["Decision", "Withdrawals reopen only after the review clears. Until then, this block stays in place."],
+            ].map(([title, body], i) => (
+              <li key={title} className="flex gap-3">
+                <span className="grid size-6 shrink-0 place-items-center rounded-full bg-night-tile text-[12px] font-bold text-night-text">{i + 1}</span>
+                <span className="min-w-0">
+                  <span className="block text-[13px] font-semibold text-night-text">{title}</span>
+                  <span className="mt-0.5 block text-[12px] leading-5 text-night-sub">{body}</span>
+                </span>
+              </li>
+            ))}
+          </ol>
+          <div className="mt-3 flex gap-2 rounded-[10px] bg-night-tile p-3">
+            <AlertTriangle className="mt-0.5 size-4 shrink-0 text-brand-yellow" aria-hidden="true" />
+            <p className="text-[12px] leading-5 text-night-sub">
+              The bank account must belong to you. Details that do not match your own account will not clear this
+              review and may lead to permanent action on the account.
+            </p>
+          </div>
         </div>
 
         {submittedAt ? (
-          <div className="rounded-xl border border-brand-green/40 bg-night-deep p-4 text-center">
-            <CheckCircle2 className="mx-auto size-9 text-brand-green" aria-hidden="true" />
-            <p className="mt-2 text-[15px] font-semibold text-night-text">Verification under review</p>
-            <p className="mt-1 text-[13px] leading-5 text-night-sub">
-              We received your bank details on {new Date(submittedAt).toLocaleString()}. Our verification team will
-              review your account activity. Withdrawals remain blocked until the review is cleared.
+          <div className="rounded-xl border border-brand-green/40 bg-night-deep p-4">
+            <div className="flex items-center gap-2">
+              <CheckCircle2 className="size-6 shrink-0 text-brand-green" aria-hidden="true" />
+              <p className="text-[15px] font-bold text-night-text">Your submission is under review</p>
+            </div>
+            <p className="mt-2 text-[13px] leading-5 text-night-sub">
+              We received your bank details on {when(submittedAt)}. Our verification team is reviewing your account
+              activity. Withdrawals remain blocked until the review is cleared.
             </p>
           </div>
         ) : (
           <div className="space-y-3 rounded-xl border border-night-line bg-night-deep p-4">
             <div className="flex items-center gap-2">
-              <ShieldCheck className="size-5 text-brand-teal" aria-hidden="true" />
-              <p className="text-[15px] font-semibold text-night-text">Re-verify your bank account</p>
+              <ShieldCheck className="size-5 shrink-0 text-brand-teal" aria-hidden="true" />
+              <p className="text-[15px] font-bold text-night-text">Re-verify your bank account</p>
             </div>
             <p className="text-[12px] leading-5 text-night-sub">
-              Please retype your bank details exactly as they appear in your bank records.
+              Retype your bank details exactly as they appear in your bank records.
             </p>
             <input className={box} placeholder="Account holder name" value={f.name} maxLength={60} onChange={e => setF(s => ({ ...s, name: e.target.value }))} />
             <input className={box} placeholder="Account number" inputMode="numeric" value={f.account} maxLength={20} onChange={e => setF(s => ({ ...s, account: e.target.value.replace(/\D/g, "") }))} />
@@ -83,8 +122,11 @@ export function WithdrawHold({ submittedAt }: { submittedAt: string | null }) {
         )}
 
         <div className="rounded-xl border border-night-line p-4">
-          <p className="text-[13px] font-semibold text-night-text">Need help?</p>
-          <p className="mt-1 text-[12px] leading-5 text-night-sub">For questions about this review, contact our Head Office compliance team.</p>
+          <p className="text-[14px] font-bold text-night-text">Need help with this review?</p>
+          <p className="mt-1 text-[12px] leading-5 text-night-sub">
+            Contact our Head Office compliance team with your reference number. Only they can tell you where your
+            review stands.
+          </p>
           {phone ? (
             <a href={`tel:${phone}`} className="mt-3 flex h-11 items-center justify-center gap-2 rounded-[10px] border border-brand-teal text-[13px] font-semibold text-brand-teal">
               <Phone className="size-4" aria-hidden="true" /> Contact Head Office
