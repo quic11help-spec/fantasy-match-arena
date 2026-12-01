@@ -1,5 +1,9 @@
 # Phone comparison
 
+## Complete ZIP additions
+- [x] Merge new game screens and bounded Auto/Strategy controls without reverting current fixes.
+- [x] Verify imported screens and auto stop/error behavior; ten engines tested with temporary account, existing Cloud data and integrations preserved.
+
 ## Current schedule request
 - [x] Agle 30 din ke upcoming matches backend cache me refresh aur preserve karna.
 - [x] Admin/home upcoming list ke liye 63 backend fixtures aur 30-day retention tests verify karna.

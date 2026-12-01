@@ -1,3 +1,5 @@
+import { AutoRunner } from "./AutoRunner";
+import { GameControlBar } from "./GameControlBar";
 import { NativeGameInfo } from "./NativeGameInfo";
 import { quotedPayout } from "@/lib/native-game-rules";
 import { WalletBetAmount } from "./WalletBetAmount";
@@ -36,7 +38,7 @@ export function OriginalChicken() {
   const { balance, msg, setMsg, run, settled } = useWalletRound("chicken");
   const [amount, setAmount] = useState(1);
   const [level, setLevel] = useState<ChickenDifficulty>("easy");
-  const [tab, setTab] = useState<"Manual" | "Auto">("Manual");
+  const [autoRunning, setAutoRunning] = useState(false);
   const [round, setRound] = useState<string | null>(null);
   const [pos, setPos] = useState(-1); // -1 = sidewalk
   const [crash, setCrash] = useState<number | null>(null);
@@ -76,6 +78,24 @@ export function OriginalChicken() {
     catch (e) { setMsg(e instanceof Error ? e.message : "Kuch galat hua"); }
     finally { setBusy(false); }
   };
+  const runRound = async (stake: number) => {
+    if (busy || round) return null;
+    setBusy(true);
+    try {
+      const start = await run<{ round: string; balance: number }>("casino_chicken_start", stake, { _difficulty: level });
+      if (!start) return null;
+      setAmount(stake); setRound(start.round); setPos(-1); setCrash(null);
+      const step = await casinoRpc<Step>("casino_chicken_step", { _round: start.round });
+      setPos(step.lane);
+      if (step.crash || step.cashed) {
+        setRound(null); if (step.crash) setCrash(step.lane); settled(step.win ?? 0, false, step);
+        return { win: step.win ?? 0, ...(typeof step.balance === "number" ? { balance: step.balance } : {}) };
+      }
+      const result = await casinoRpc<{ win: number; balance: number }>("casino_chicken_cash", { _round: start.round });
+      setRound(null); settled(result.win, false, result); return result;
+    } catch (e) { setMsg(e instanceof Error ? e.message : "Round could not finish"); return null; }
+    finally { setBusy(false); }
+  };
   const playing = !!round;
 
   return <div className="om native-matched native-chicken min-h-screen pb-10 font-mont" onPointerDown={() => { stopAmbience.current ??= startGameAmbience("chicken"); }}>
@@ -96,6 +116,7 @@ export function OriginalChicken() {
       </div>)}
     </div>
     {msg && <p role="status" className="om-msg">{msg}</p>}
+    <fieldset className="om-manual-lock" disabled={autoRunning}>
     <div className="om-panel">
       {playing
         ? <Button className="om-bet" onClick={cash} disabled={busy || pos < 0}>Cash out {pos >= 0 ? `₹${quotedPayout(amount, current).toFixed(2)}` : ""}</Button>
@@ -108,8 +129,11 @@ export function OriginalChicken() {
       </select><ChevronDown /></div>
       <label className="om-label">Profit on Win({current.toFixed(2)}x)</label>
       <div className="ol-profit"><span>{(amount * current - amount).toFixed(2)}</span><Flag code="IN" size={18} /></div>
-      <div className="om-tabs">{(["Manual", "Auto"] as const).map(t => <Button key={t} variant="ghost" disabled={t !== "Manual"} title={t !== "Manual" ? "Unavailable" : undefined} className={tab === t ? "on" : ""} onClick={() => setTab(t)}>{t}</Button>)}</div>
+      <div className="om-tabs"><Button variant="ghost" className="on">Manual</Button></div>
     </div>
+    </fieldset>
+    <AutoRunner baseStake={amount} available={balance} runRound={runRound} onRunningChange={setAutoRunning} disabled={playing || busy} />
+    <GameControlBar />
     <NativeGameInfo game="chicken" />
     <CasinoHistory game="chicken" />
   </div>;

@@ -1,0 +1,107 @@
+[
+  {
+    "capability": "code",
+    "source": "complete-lovable.zip: 1551 identical files, 11 changed, 7 additions",
+    "outcome": "merge compatible additions; retain current UI and wallet synchronization",
+    "status": "verified",
+    "next_action": "none: merge finished; current animations, balances, metadata and fallback games preserved"
+  },
+  {
+    "capability": "schema",
+    "source": "same-project archive; existing Lovable Cloud remains authoritative",
+    "outcome": "preserve existing; no record exports or new schema supplied",
+    "status": "preserved",
+    "next_action": "verify no Cloud writes from archive import"
+  },
+  {
+    "capability": "records",
+    "source": "same-project archive; existing Lovable Cloud remains authoritative",
+    "outcome": "preserve existing; no record exports or new schema supplied",
+    "status": "preserved",
+    "next_action": "verify no Cloud writes from archive import"
+  },
+  {
+    "capability": "auth identities",
+    "source": "same-project archive; existing Lovable Cloud remains authoritative",
+    "outcome": "preserve existing; no record exports or new schema supplied",
+    "status": "preserved",
+    "next_action": "verify no Cloud writes from archive import"
+  },
+  {
+    "capability": "authorization",
+    "source": "same-project archive; existing Lovable Cloud remains authoritative",
+    "outcome": "preserve existing; no record exports or new schema supplied",
+    "status": "preserved",
+    "next_action": "verify no Cloud writes from archive import"
+  },
+  {
+    "capability": "secrets",
+    "source": "same-project archive; existing Lovable Cloud remains authoritative",
+    "outcome": "preserve existing; no record exports or new schema supplied",
+    "status": "preserved",
+    "next_action": "verify no Cloud writes from archive import"
+  },
+  {
+    "capability": "uploaded file bytes",
+    "source": "archive files identical to current project",
+    "outcome": "preserve current production paths and assets",
+    "status": "preserved",
+    "next_action": "no cutover required"
+  },
+  {
+    "capability": "external providers",
+    "source": "archive files identical to current project",
+    "outcome": "preserve current production paths and assets",
+    "status": "preserved",
+    "next_action": "no cutover required"
+  },
+  {
+    "capability": "public endpoints",
+    "source": "archive files identical to current project",
+    "outcome": "preserve current production paths and assets",
+    "status": "preserved",
+    "next_action": "no cutover required"
+  },
+  {
+    "capability": "callbacks",
+    "source": "archive files identical to current project",
+    "outcome": "preserve current production paths and assets",
+    "status": "preserved",
+    "next_action": "no cutover required"
+  },
+  {
+    "capability": "webhooks",
+    "source": "archive files identical to current project",
+    "outcome": "preserve current production paths and assets",
+    "status": "preserved",
+    "next_action": "no cutover required"
+  },
+  {
+    "capability": "schedules",
+    "source": "archive files identical to current project",
+    "outcome": "preserve current production paths and assets",
+    "status": "preserved",
+    "next_action": "no cutover required"
+  },
+  {
+    "capability": "cutover",
+    "source": "archive files identical to current project",
+    "outcome": "preserve current production paths and assets",
+    "status": "preserved",
+    "next_action": "no cutover required"
+  },
+  {
+    "capability": "verification",
+    "source": "new game screens, auto/strategy",
+    "outcome": "tests and signed-in browser checks",
+    "status": "verified",
+    "next_action": "none: ten game engines exercised as temporary test account; three Dice auto rounds read back in history; mobile and desktop screenshots, no runtime errors; cleanup completed"
+  },
+  {
+    "capability": "unsupported game aliases",
+    "source": "archive routes unknown modes to Wheel; callbreak aliases Dragon Tiger",
+    "outcome": "retain existing fallback rather than silently replace games",
+    "status": "preserved",
+    "next_action": "no new provider credentials detected"
+  }
+]

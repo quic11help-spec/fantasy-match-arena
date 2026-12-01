@@ -19,6 +19,22 @@ export const nativeGameRules = {
     title: "Chicken", rtp: "98.00%",
     rules: ["Choose Easy, Medium, High or Expert difficulty before betting.", "Press Go to move the chicken forward. Every successful step increases the reward multiplier.", "A hazard ends the round and loses the bet. Cash out after a successful step to claim the current payout.", "Lower difficulty increases the multiplier slowly with fewer hazards. Higher difficulty increases it faster with more hazards.", "Cash out at 2.00x to receive twice your bet. Reaching the last safe step cashes out automatically."],
   },
+  gems: {
+    title: "Fortune Gems", rtp: "89.35%",
+    rules: ["Three equal symbols pay their displayed multiplier. Any pair pays 1.5x; all different loses.", "The server settles every spin. Winnings are rounded down to whole rupees."],
+  },
+  updown: {
+    title: "7UP 7DOWN", rtp: "83.33%",
+    rules: ["Two dice are rolled. Down wins on totals 2–6, Up on 8–12, each at 2x. Seven wins only on exactly 7 at 5x.", "Choose a side before starting Auto; Auto repeats your selected side."],
+  },
+  dragontiger: {
+    title: "Dragon Tiger", rtp: "Varies by pick",
+    rules: ["The higher card rank wins; A is lowest. Dragon and Tiger pay 2x. Tie pays 8x.", "A tied deal returns half the stake when Dragon or Tiger was selected. Auto repeats your selected side."],
+  },
+  andarbahar: {
+    title: "Super Andar Bahar", rtp: "Varies by pick",
+    rules: ["Cards are dealt alternately to Andar and Bahar until a joker rank matches, for up to forty cards.", "The server's winning side pays 1.9x; winnings round down to whole rupees. Auto repeats your selected side."],
+  },
 } as const;
 export type NativeGame = keyof typeof nativeGameRules;
 export const MAX_GAME_BET = 1_000_000;

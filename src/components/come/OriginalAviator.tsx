@@ -1,3 +1,5 @@
+import { AutoRunner } from "./AutoRunner";
+import { GameControlBar } from "./GameControlBar";
 import { useEffect, useRef, useState } from "react";
 import { TopHeader } from "@/components/come/TopHeader";
 import { CategoryBar } from "@/components/come/CategoryBar";
@@ -25,6 +27,9 @@ type Cash = { crashed: boolean; win: number; multiplier?: number; crash: number;
 /** Aviator on the real wallet: the crash point is hidden server-side; status/cash-out are decided by server time. */
 export function OriginalAviator() {
   const { balance, balanceReady, msg, setMsg, run, settled } = useWalletRound("aviator");
+  const [autoRunning, setAutoRunning] = useState(false);
+  const [cashoutAt, setCashoutAt] = useState(2);
+  const autoFlight = useRef(false);
   const [amount, setAmount] = useState(10);
   const [amountDraft, setAmountDraft] = useState("");
   const [amountEditing, setAmountEditing] = useState(false);
@@ -52,7 +57,7 @@ export function OriginalAviator() {
 
   // poll server while flying so the crash is revealed only by the server
   useEffect(() => {
-    if (phase !== "fly" && phase !== "wait") return;
+    if (autoRunning || (phase !== "fly" && phase !== "wait")) return;
     const t = setInterval(async () => {
       const r = round.current; if (!r.id || phaseRef.current !== "fly") return;
       try {
@@ -65,7 +70,7 @@ export function OriginalAviator() {
       } catch { /* retry next tick */ }
     }, 250);
     return () => clearInterval(t);
-  }, [phase]);
+  }, [phase, autoRunning]);
 
   const bet = async () => {
     const res = await run<Start>("casino_aviator_start", amount, {});
@@ -83,6 +88,32 @@ export function OriginalAviator() {
       else { r.cashed = c.win; settled(c.win, false, c); }
     } catch (e) { setMsg(e instanceof Error ? e.message : "Kuch galat hua"); }
     finally { setBusy(false); }
+  };
+
+  const runRound = async (stake: number, signal: AbortSignal) => {
+    if (autoFlight.current || !balanceReady || phaseRef.current === "wait" || phaseRef.current === "fly") return null;
+    autoFlight.current = true;
+    try {
+      const start = await run<Start>("casino_aviator_start", stake, {});
+      if (!start) return null;
+      const n = Date.now(); setAmount(stake);
+      round.current = { id: start.round, start: n, flyAt: n + start.fly_in_ms, crashAt: 0, crash: 1, cashed: 0 };
+      set("wait");
+      // Stopping prevents another bet; the already funded flight still settles on the server.
+      await new Promise<void>(resolve => setTimeout(resolve, start.fly_in_ms + 100));
+      for (let i = 0; i < 400; i++) {
+        const status = await casinoRpc<Status>("casino_aviator_status", { _round: start.round });
+        if (status.crashed || signal.aborted || aviatorMultiplierAt(status.elapsed_ms ?? 0) >= cashoutAt) break;
+        if (status.elapsed_ms != null) round.current.flyAt = Date.now() - status.elapsed_ms;
+        await new Promise<void>(resolve => setTimeout(resolve, 250));
+      }
+      const result = await casinoRpc<Cash>("casino_aviator_cash", { _round: start.round });
+      settled(result.win, false, result);
+      if (result.crashed) finish(result.crash);
+      else { round.current.cashed = result.win; set("idle"); }
+      return { win: result.win, ...(typeof result.balance === "number" ? { balance: result.balance } : {}) };
+    } catch (e) { setMsg(e instanceof Error ? e.message : "Flight could not finish"); return null; }
+    finally { autoFlight.current = false; }
   };
 
   const r = round.current;
@@ -107,8 +138,8 @@ export function OriginalAviator() {
           : <>{phase === "crash" && <p>FLEW AWAY!</p>}<b className={phase === "crash" ? "crash" : ""}>{mult.toFixed(2)}x</b></>}
       </div>
     </div>
-    <div className="sa-panel">
-      <div className="sa-switch"><Button variant="ghost" className="on">Bet</Button><Button variant="ghost" disabled title="Unavailable">Auto</Button></div>
+    <fieldset className="om-manual-lock" disabled={autoRunning}><div className="sa-panel">
+      <div className="sa-switch"><Button variant="ghost" className="on">Bet</Button></div>
       <div className="sa-body">
         <div className="sa-left">
           <div className="sa-amt">
@@ -123,6 +154,10 @@ export function OriginalAviator() {
           : <Button className="sa-go bet" onClick={bet} disabled={!balanceReady || phase === "wait" || phase === "fly"} aria-label="Place bet"><span>{phase === "wait" ? "Waiting" : r.cashed && phase !== "idle" ? "Won" : "Bet"}</span><b>{r.cashed && phase !== "idle" ? r.cashed.toFixed(2) : amount.toFixed(2)} INR</b></Button>}
       </div>
     </div>
+    </fieldset>
+    <label className="sa-cashout-target">Cashout At <input className="om-auto-input" aria-label="Cashout target" type="number" min={1.01} max={1000000} step={.01} value={cashoutAt} disabled={autoRunning} onChange={e => setCashoutAt(Math.min(1000000, Math.max(1.01, Number(e.target.value) || 2)))} /><span>x</span></label>
+    <AutoRunner baseStake={amount} available={balance} runRound={runRound} onRunningChange={setAutoRunning} disabled={!balanceReady || phase === "wait" || phase === "fly"} />
+    <GameControlBar />
     {msg && <p role="status" className="sa-msg">{msg}</p>}
     <CasinoHistory game="aviator" />
   </div>;

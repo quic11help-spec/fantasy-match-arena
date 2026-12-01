@@ -9,7 +9,7 @@ export function NativeGameInfo({ game }: { game: NativeGame }) {
   const [tab, setTab] = useState<"Rules" | "Limits">("Rules");
   const info = nativeGameRules[game];
   return <>
-    <div className="od-info"><div><b>{info.title}<Button variant="ghost" size="icon" aria-label="Game info" title="Game info" onClick={() => setOpen(true)}><CircleHelp /></Button></b><span>Originals</span></div><p>RTP <em>{Number.parseFloat(info.rtp).toFixed(2)}%</em></p><Button variant="ghost" size="icon" aria-label="Game details" onClick={() => setOpen(true)}><ChevronDown /></Button></div>
+    <div className="od-info"><div><b>{info.title}<Button variant="ghost" size="icon" aria-label="Game info" title="Game info" onClick={() => setOpen(true)}><CircleHelp /></Button></b><span>Originals</span></div><p>RTP <em>{Number.isFinite(Number.parseFloat(info.rtp)) ? `${Number.parseFloat(info.rtp).toFixed(2)}%` : info.rtp}</em></p><Button variant="ghost" size="icon" aria-label="Game details" onClick={() => setOpen(true)}><ChevronDown /></Button></div>
     <Dialog open={open} onOpenChange={setOpen}><DialogContent className="native-game-dialog">
       <DialogTitle>Game Info</DialogTitle><DialogDescription>{info.title}</DialogDescription>
       <div className="om-tabs">{(["Rules", "Limits"] as const).map(t => <Button variant="ghost" key={t} className={tab === t ? "on" : ""} onClick={() => setTab(t)}>{t}</Button>)}</div>

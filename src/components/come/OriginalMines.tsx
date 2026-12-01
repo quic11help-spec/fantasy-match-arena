@@ -1,3 +1,5 @@
+import { AutoRunner } from "./AutoRunner";
+import { GameControlBar } from "./GameControlBar";
 import { NativeGameInfo } from "./NativeGameInfo";
 import { quotedPayout } from "@/lib/native-game-rules";
 import { WalletBetAmount } from "./WalletBetAmount";
@@ -36,7 +38,7 @@ export function OriginalMines() {
   const fail = (e: unknown) => setMsg(e instanceof Error ? e.message : "Kuch galat hua");
   const [amount, setAmount] = useState(1);
   const [count, setCount] = useState(3);
-  const [tab, setTab] = useState<"Manual" | "Auto" | "Strategy">("Manual");
+  const [autoRunning, setAutoRunning] = useState(false);
   const [board, setBoard] = useState<number[] | null>(null);
   const [opened, setOpened] = useState<number[]>([]);
   const [boom, setBoom] = useState<number | null>(null);
@@ -74,6 +76,28 @@ export function OriginalMines() {
       else { playSound("tick", "mines"); setOpened(o => [...o, i]); if (r.cashed) { setBoard(r.mines ?? []); setRoundId(null); refresh(r.balance); setBoom(-1); } }
     } catch (e) { fail(e); } finally { busy.current = false; }
   };
+  const runRound = async (stake: number) => {
+    if (busy.current || live) return null;
+    const amt = Math.round(stake * 100) / 100;
+    if (amt < 1 || amt > coins) { setMsg("Wallet mein balance kam hai — deposit karein"); return null; }
+    busy.current = true; prepareGameAudio("mines");
+    try {
+      const start = await casinoRpc<{ round: string; balance: number }>("casino_mines_start", { _bet: amt, _count: count });
+      refresh(start.balance); setAmount(amt); setRoundId(start.round); setBoard([]); setOpened([]); setBoom(null);
+      for (let tile = 0; tile < Math.min(3, 25 - count); tile++) {
+        const result = await casinoRpc<{ boom: boolean; mines?: number[]; cashed?: boolean; win?: number; balance?: number }>("casino_mines_open", { _round: start.round, _tile: tile });
+        if (result.boom || result.cashed) {
+          setBoard(result.mines ?? []); setRoundId(null); setBoom(result.boom ? tile : -1); refresh(result.balance);
+          playSound(result.boom ? "lose" : "win", "mines");
+          return { win: result.win ?? 0, ...(typeof result.balance === "number" ? { balance: result.balance } : {}) };
+        }
+        setOpened(list => [...list, tile]);
+      }
+      const result = await casinoRpc<Cash>("casino_mines_cash", { _round: start.round });
+      setBoard(result.mines); setRoundId(null); setBoom(-1); refresh(result.balance); playSound("win", "mines");
+      return { win: result.win, balance: result.balance };
+    } catch (e) { fail(e); return null; } finally { busy.current = false; }
+  };
   const tile = (i: number) => {
     const shown = board && boom !== null;
     if (boom === i || (shown && board?.includes(i))) return <img src={mineBoom.url} alt="mine" className={`h-full w-full ${boom === i ? "" : "opacity-50"}`} />;
@@ -89,17 +113,21 @@ export function OriginalMines() {
       <div ref={strip} className="om-ladder">{ladder.slice(page * 5, page * 5 + 5).map(s => <div key={s.n} className={opened.length === s.n ? "on" : ""}><span>{s.n} <img src={gem.url} alt="" /></span><b>x{s.x.toFixed(2)}</b></div>)}</div>
       <Button variant="ghost" aria-label="Next" disabled={page >= pages - 1} onClick={() => setPage(p => Math.min(p + 1, pages - 1))}><img src={arrowR.url} alt="" /></Button>
     </div>
-    <div className="om-grid">{Array.from({ length: 25 }, (_, i) => <Button key={i} variant="ghost" aria-label={`Tile ${i + 1}`} disabled={!live} onClick={() => open(i)}>{tile(i)}</Button>)}</div>
-    <div className="om-counts"><div><img src={gemCount.url} alt="gems" /><span>{25 - count - opened.length}</span></div>{live && <Button className="om-random" onClick={() => { const left = Array.from({ length: 25 }, (_, i) => i).filter(i => !opened.includes(i)); const pick = left[Math.floor(Math.random() * left.length)]; if (pick !== undefined) open(pick); }}>Random Pick</Button>}<div><img src={mineCount.url} alt="mines" /><span>{String(count).padStart(2, "0")}</span></div></div>
+    <div className="om-grid">{Array.from({ length: 25 }, (_, i) => <Button key={i} variant="ghost" aria-label={`Tile ${i + 1}`} disabled={!live || autoRunning} onClick={() => open(i)}>{tile(i)}</Button>)}</div>
+    <div className="om-counts"><div><img src={gemCount.url} alt="gems" /><span>{25 - count - opened.length}</span></div>{live && <Button className="om-random" disabled={autoRunning} onClick={() => { const left = Array.from({ length: 25 }, (_, i) => i).filter(i => !opened.includes(i)); const pick = left[Math.floor(Math.random() * left.length)]; if (pick !== undefined) open(pick); }}>Random Pick</Button>}<div><img src={mineCount.url} alt="mines" /><span>{String(count).padStart(2, "0")}</span></div></div>
     </div>
     {msg && <p role="status" className="om-msg">{msg}</p>}
+    <fieldset className="om-manual-lock" disabled={autoRunning}>
     <div className="om-panel">
       <Button className="om-bet" onClick={bet} disabled={live && !opened.length}>{live ? (opened.length ? `Cashout ₹${quotedPayout(amount, originalMinesMultiplier(opened.length, count)).toFixed(2)}` : "Cashout") : "Bet"}</Button>
       <WalletBetAmount amount={amount} balance={coins} onChange={setAmount} disabled={live} />
       <label className="om-label" htmlFor="om-count">Number of Mines</label>
       <div className="om-select"><select id="om-count" disabled={live} value={count} onChange={e => setCount(+e.target.value)}>{Array.from({ length: 24 }, (_, i) => <option key={i} value={i + 1}>{i + 1}</option>)}</select><ChevronDown className="h-5 w-5" /></div>
-      <div className="om-tabs">{(["Manual", "Auto", "Strategy"] as const).map(t => <Button key={t} variant="ghost" disabled={t !== "Manual"} title={t !== "Manual" ? "Unavailable" : undefined} className={tab === t ? "on" : ""} onClick={() => setTab(t)}>{t}</Button>)}</div>
+      <div className="om-tabs"><Button variant="ghost" className="on">Manual</Button></div>
     </div>
+    </fieldset>
+    <AutoRunner baseStake={amount} available={coins} runRound={runRound} onRunningChange={setAutoRunning} disabled={live} />
+    <GameControlBar />
     <NativeGameInfo game="mines" />
     <CasinoHistory game="mines" />
   </div>;

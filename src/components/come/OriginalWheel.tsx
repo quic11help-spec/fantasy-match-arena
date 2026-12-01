@@ -1,3 +1,5 @@
+import { AutoRunner } from "./AutoRunner";
+import { GameControlBar } from "./GameControlBar";
 import { NativeGameInfo } from "./NativeGameInfo";
 import type { RecentResult } from "./ResultPills";
 import bettingIcon from "@/assets/games/betting.png.asset.json";
@@ -24,24 +26,31 @@ export function OriginalWheel() {
   const { balance, msg, run, settled, pending } = useWalletRound("wheel");
   const [recent, setRecent] = useState<(RecentResult & { m: number })[]>([]);
   const [payout, setPayout] = useState(0);
+  const [autoRunning, setAutoRunning] = useState(false);
   const [amount, setAmount] = useState(1);
   const [risk, setRisk] = useState<Risk>("low");
   const [angle, setAngle] = useState(0);
   const [spinning, setSpinning] = useState(false);
   const [hit, setHit] = useState<number | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  useEffect(() => () => { if (timer.current) clearTimeout(timer.current); }, []);
+
   const seg = WHEEL_SEGMENTS[risk];
   const uniq = [...new Set(seg)].sort((a, b) => a - b);
   const ring = seg.map((m, i) => `${COLOR[String(m)]} ${i * 12}deg ${(i + 1) * 12}deg`).join(",");
-  const play = async () => {
-    if (spinning) return;
-    const r = await run<{ index: number; win: number; multiplier: number }>("casino_wheel", amount, { _risk: risk });
-    if (!r) return;
+  const runRound = async (stake: number) => {
+    if (spinning) return null;
+    const r = await run<{ index: number; win: number; multiplier: number; balance: number }>("casino_wheel", stake, { _risk: risk });
+    if (!r) return null;
     setSpinning(true); setHit(null);
     setAngle(a => a - (a % 360) + 1800 + (360 - (r.index * 12 + 6)));
-    timer.current = setTimeout(() => { setSpinning(false); setHit(r.multiplier); setPayout(r.win); setRecent(list => [...list, { id: Date.now(), label: `x${r.multiplier.toFixed(2)}`, win: r.win > 0, m: r.multiplier }].slice(-5)); settled(r.win); }, SPIN_MS);
+    await new Promise<void>(resolve => { timer.current = setTimeout(() => {
+      setSpinning(false); setHit(r.multiplier); setPayout(r.win);
+      setRecent(list => [...list, { id: Date.now(), label: `x${r.multiplier.toFixed(2)}`, win: r.win > 0, m: r.multiplier }].slice(-5));
+      settled(r.win, false, r); resolve();
+    }, SPIN_MS); });
+    return { win: r.win, balance: r.balance };
   };
+  const play = () => runRound(amount);
   return <div className="om native-matched native-wheel min-h-screen pb-10 font-mont">
     <TopHeader /><CategoryBar />
     <div className="native-wheel-stage"><div className="om-recent" aria-label="Recent results">{recent.map(x => <span key={x.id} className={x.m > 0 ? "tinted" : ""} style={{ ["--c" as string]: COLOR[String(x.m)], ["--s" as string]: STROKE[String(x.m)] }}>{x.label}</span>)}</div>
@@ -54,14 +63,18 @@ export function OriginalWheel() {
     <div className="ow-legend">{uniq.map(m => <div key={m} className={hit === m && !spinning ? "on" : ""} style={{ ["--c" as string]: COLOR[String(m)], ["--s" as string]: STROKE[String(m)] ?? "transparent" }}>x{m.toFixed(2)}</div>)}</div>
     </div>
     {msg && <p role="status" className="om-msg">{msg}</p>}
+    <fieldset className="om-manual-lock" disabled={autoRunning}>
     <div className={`om-panel${pending || spinning ? " is-busy" : ""}`}>
       <Button className="om-bet" onClick={play} disabled={spinning || pending} aria-busy={spinning || pending}>{spinning || pending ? <img src={bettingIcon.url} alt="Betting" width={23} height={23} /> : "Bet"}</Button>
       <WalletBetAmount amount={amount} balance={balance} onChange={setAmount} disabled={spinning} />
       <label className="om-label" htmlFor="ow-risk">Difficulty</label>
       <div className="om-select"><select id="ow-risk" disabled={spinning} value={risk} onChange={e => { setRisk(e.target.value as Risk); setHit(null); }}><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option></select><ChevronDown className="h-5 w-5" /></div>
       <label className="om-label">Segments</label><div className="om-select ow-segments">30</div>
-      <div className="om-tabs"><Button variant="ghost" className="on">Manual</Button><Button variant="ghost" disabled title="Unavailable">Auto</Button></div>
+      <div className="om-tabs"><Button variant="ghost" className="on">Manual</Button></div>
     </div>
+    </fieldset>
+    <AutoRunner baseStake={amount} available={balance} runRound={runRound} onRunningChange={setAutoRunning} disabled={pending || spinning} />
+    <GameControlBar />
     <NativeGameInfo game="wheel" />
     <CasinoHistory game="wheel" />
   </div>;

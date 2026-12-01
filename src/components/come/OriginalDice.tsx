@@ -1,3 +1,5 @@
+import { AutoRunner } from "./AutoRunner";
+import { GameControlBar } from "./GameControlBar";
 import { NativeGameInfo } from "./NativeGameInfo";
 import bettingIcon from "@/assets/games/betting.png.asset.json";
 import { ResultPills, pushRecent, type RecentResult } from "./ResultPills";
@@ -36,7 +38,7 @@ export function OriginalDice() {
   const [targetDraft, setTargetDraft] = useState("");
   const targetInput = useRef<HTMLInputElement>(null);
   const [over, setOver] = useState(true);
-  const [tab, setTab] = useState<"Manual" | "Auto" | "Strategy">("Manual");
+  const [autoRunning, setAutoRunning] = useState(false);
   const [roll, setRoll] = useState<{ v: number; win: boolean } | null>(null);
   const [msg, setMsg] = useState("");
   const busy = useRef(false);
@@ -47,19 +49,21 @@ export function OriginalDice() {
   // Source keeps the result hexagon on the rail for a few seconds, then fades it out.
   useEffect(() => { if (!rollSeq) return; setMarkerHidden(false); const t = setTimeout(() => setMarkerHidden(true), 3000); return () => clearTimeout(t); }, [rollSeq]);
   const { chance, multiplier } = originalDiceOdds(target, over);
-  const play = async () => {
-    if (busy.current) return;
-    const amt = Math.round(amount * 100) / 100;
-    if (amt < 1) { setMsg("Minimum bet ₹1"); return; }
-    if (amt > balance) { setMsg("Wallet mein balance kam hai — deposit karein"); return; }
+  const runRound = async (stake: number) => {
+    if (busy.current) return null;
+    const amt = Math.round(stake * 100) / 100;
+    if (amt < 1) { setMsg("Minimum bet ₹1"); return null; }
+    if (amt > balance) { setMsg("Wallet mein balance kam hai — deposit karein"); return null; }
     busy.current = true; setPending(true); setMsg(""); prepareGameAudio("dice");
     try {
       const r = await casinoRpc<{ roll: number; win: number; multiplier: number; balance: number }>("casino_dice", { _bet: amt, _target: target, _over: over });
       syncGameWallet(qc, r, "dice");
       setRoll({ v: r.roll, win: r.win > 0 }); setRollSeq(n => n + 1); setRecent(list => pushRecent(list, r.roll.toFixed(2), r.win > 0));
       playSound(r.win > 0 ? "win" : "lose", "dice");
-    } catch (e) { setMsg(e instanceof Error ? e.message : "Kuch galat hua"); } finally { busy.current = false; setPending(false); }
+      return { win: r.win, balance: r.balance };
+    } catch (e) { setMsg(e instanceof Error ? e.message : "Kuch galat hua"); return null; } finally { busy.current = false; setPending(false); }
   };
+  const play = () => runRound(amount);
   return <div className="om native-matched native-dice min-h-screen pb-10 font-mont">
     <TopHeader /><CategoryBar />
     <div className="native-dice-stage"><ResultPills items={recent} />
@@ -70,22 +74,26 @@ export function OriginalDice() {
         <div><span>Payout</span><b>₹{quotedPayout(amount, multiplier).toFixed(amount * multiplier % 1 ? 2 : 0)}</b></div>
         <div><span>Chance</span><b>{chance.toFixed(2)}%</b></div>
       </div>
-      <div className="od-target"><span>{over ? ">" : "<"}</span><input ref={targetInput} aria-label="Target" inputMode="decimal" value={editing ? targetDraft : target.toFixed(2)} onFocus={() => { setEditing(true); setTargetDraft(target.toFixed(2)); }} onBlur={() => setEditing(false)} onChange={e => { setTargetDraft(e.target.value); setTarget(diceTarget(Number(e.target.value))); }} /><Button variant="ghost" className="od-edit" aria-label="Edit target" title="Edit target" onClick={() => { targetInput.current?.focus(); targetInput.current?.select(); }}><img src={editArt.url} alt="" /></Button></div>
+      <div className="od-target"><span>{over ? ">" : "<"}</span><input ref={targetInput} aria-label="Target" disabled={autoRunning} inputMode="decimal" value={editing ? targetDraft : target.toFixed(2)} onFocus={() => { setEditing(true); setTargetDraft(target.toFixed(2)); }} onBlur={() => setEditing(false)} onChange={e => { setTargetDraft(e.target.value); setTarget(diceTarget(Number(e.target.value))); }} /><Button variant="ghost" className="od-edit" aria-label="Edit target" title="Edit target" onClick={() => { targetInput.current?.focus(); targetInput.current?.select(); }}><img src={editArt.url} alt="" /></Button></div>
       <div className="od-scale">{[0, 25, 50, 75, 100].map(n => <span key={n}>{n}<img src={scaleArt.url} alt="" /></span>)}</div>
       <div className="od-slider" style={{ ["--p" as string]: `${target}%` }} data-over={over}>
         <img src={sliderArt.url} alt="" className="od-slider-art" />
         {roll && <div className="od-result" style={{ left: `${roll.v}%` }} aria-live="polite"><div key={rollSeq} className={`od-result-hex${markerHidden ? " is-hidden" : ""}`}><img src={resultArt.url} alt="" /><b className={roll.win ? "win" : "lose"}>{roll.v.toFixed(2)}</b></div></div>}
-        <input type="range" aria-label="Target slider" min={2} max={98} step={0.01} value={target} onChange={e => { setTarget(+e.target.value); playSound("tick", "dice"); }} />
+        <input type="range" aria-label="Target slider" disabled={autoRunning} min={2} max={98} step={0.01} value={target} onChange={e => { setTarget(+e.target.value); playSound("tick", "dice"); }} />
       </div>
-      <Button variant="ghost" className="od-mode" onClick={() => { setOver(o => !o); setTarget(t => +(100 - t).toFixed(2)); }}><img src={switchArt.url} alt="" className="od-switch-art" /><RefreshCw className="h-5 w-5" />{over ? "Over" : "Under"}</Button>
+      <Button variant="ghost" className="od-mode" disabled={autoRunning} onClick={() => { setOver(o => !o); setTarget(t => +(100 - t).toFixed(2)); }}><img src={switchArt.url} alt="" className="od-switch-art" /><RefreshCw className="h-5 w-5" />{over ? "Over" : "Under"}</Button>
     </div>
     </div>
     {msg && <p role="status" className="om-msg">{msg}</p>}
+    <fieldset className="om-manual-lock" disabled={autoRunning}>
     <div className={`om-panel od-panel${pending ? " is-busy" : ""}`}>
       <Button className="om-bet" onClick={play} disabled={pending} aria-busy={pending}>{pending ? <img src={bettingIcon.url} alt="Betting" width={23} height={23} /> : "Bet"}</Button>
       <WalletBetAmount amount={amount} balance={balance} onChange={setAmount} />
-      <div className="om-tabs">{(["Manual", "Auto", "Strategy"] as const).map(t => <Button key={t} variant="ghost" disabled={t !== "Manual"} title={t !== "Manual" ? "Unavailable" : undefined} className={tab === t ? "on" : ""} onClick={() => setTab(t)}>{t}</Button>)}</div>
+      <div className="om-tabs"><Button variant="ghost" className="on">Manual</Button></div>
     </div>
+    </fieldset>
+    <AutoRunner baseStake={amount} available={balance} runRound={runRound} onRunningChange={setAutoRunning} disabled={pending} />
+    <GameControlBar />
     <NativeGameInfo game="dice" />
     <CasinoHistory game="dice" />
   </div>;

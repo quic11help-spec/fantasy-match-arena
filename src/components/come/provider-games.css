@@ -1,0 +1,33 @@
+/* Archive game layouts, scoped so existing native screens retain their measurements. */
+.om .ng-stage { position: relative; padding: 65px 12px 20px; min-height: 330px; }
+.om .ng-stage::before { content: ''; position: absolute; inset: 0 0 auto; height: 154px; background: var(--native-cap-gradient); pointer-events: none; }
+.ng-frame-art { display: block; width: 100%; max-width: 400px; margin: 0 auto; border-radius: 8px; }
+.ng-reels, .ng-cards, .ng-dicepair { position: absolute; inset: 110px 12px auto; display: flex; justify-content: center; gap: 12px; }
+.ng-reel { width: 80px; height: 80px; display: grid; place-items: center; font-size: 40px; background: var(--game-field); border: 2px solid var(--night-line); border-radius: 8px; }
+.ng-reel.spin { opacity: .6; }
+.ng-reel.hit { border-color: var(--brand-yellow); }
+.ng-payline { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; padding: 12px 0; font-size: 11px; color: var(--night-sub); }
+.ng-payline span { background: var(--game-field); border-radius: 6px; padding: 4px 6px; }
+.ng-card { width: 74px; height: 104px; display: grid; place-items: center; font: 800 28px var(--native-font); background: var(--paper); color: var(--ink); border-radius: 8px; }
+.ng-card.red, .ng-mini.red { color: var(--brand-red); }
+.ng-card.win { outline: 3px solid var(--brand-yellow); }
+.ng-card.empty, .ng-die.empty { background: var(--game-field); color: var(--night-sub); }
+.ng-strip { display: flex; flex-wrap: wrap; gap: 5px; justify-content: center; margin-top: 10px; }
+.ng-mini { width: 26px; height: 34px; display: grid; place-items: center; font: 700 12px var(--native-font); background: var(--paper); color: var(--ink); border-radius: 4px; }
+.ng-mini.side-andar { outline: 1px solid var(--brand-red); }
+.ng-mini.side-bahar { outline: 1px solid var(--brand-green); }
+.ng-die { width: 84px; height: 84px; display: grid; place-items: center; font: 800 44px var(--native-font); background: var(--paper); color: var(--ink); border-radius: 8px; }
+.ng-seat { text-align: center; }
+.ng-seat p { font-size: 12px; color: var(--night-text); margin-bottom: 8px; }
+.ng-total, .ng-joker { margin-top: 12px; text-align: center; color: var(--night-text); font-size: 15px; }
+.ng-total { position: absolute; inset: 210px 12px auto; }
+.ng-joker b { color: var(--brand-yellow); }
+.om-picks { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 6px; }
+.om-picks-2 { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.om-pick { min-height: 44px; height: auto; white-space: normal; font-size: 12px; padding: 8px 4px; }
+.om-pick[aria-pressed='true'] { outline: 2px solid var(--brand-yellow); }
+.gi-card { width: min(320px, 86vw); text-align: center; border-radius: 8px; }
+.gi-card h2 { color: var(--brand-yellow); }
+.gi-continue { width: 100%; min-height: 48px; }
+.gi-dontshow { display: flex; justify-content: center; align-items: center; gap: 8px; font-size: 13px; }
+.gi-dontshow input { width: 18px; height: 18px; accent-color: var(--brand-teal); }

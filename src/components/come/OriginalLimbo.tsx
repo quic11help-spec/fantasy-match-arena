@@ -1,3 +1,5 @@
+import { AutoRunner } from "./AutoRunner";
+import { GameControlBar } from "./GameControlBar";
 import { NativeGameInfo } from "./NativeGameInfo";
 import bettingIcon from "@/assets/games/betting.png.asset.json";
 import { ResultPills, pushRecent, type RecentResult } from "./ResultPills";
@@ -26,20 +28,24 @@ export function OriginalLimbo() {
   const [targetDraft, setTargetDraft] = useState("");
   const [chanceEditing, setChanceEditing] = useState(false);
   const [chanceDraft, setChanceDraft] = useState("");
-  const [tab, setTab] = useState<"Manual" | "Auto" | "Strategy">("Manual");
+  const [autoRunning, setAutoRunning] = useState(false);
   const [shown, setShown] = useState<{ v: number; win: boolean } | null>(null);
   const step = (d: number) => setTarget(t => limboTarget(t + d));
-  const play = async () => {
-    const r = await run<{ result: number; win: number }>("casino_limbo", amount, { _target: target });
+  const runRound = async (stake: number) => {
+    const r = await run<{ result: number; win: number; balance: number }>("casino_limbo", stake, { _target: target });
     if (r) {
       const row = { v: r.result, win: r.win > 0 };
-      setShown(row); setRecent(list => pushRecent(list, `${row.v.toFixed(2)}x`, row.win)); settled(r.win);
+      setShown(row); setRecent(list => pushRecent(list, `${row.v.toFixed(2)}x`, row.win)); settled(r.win, false, r);
+      return { win: r.win, balance: r.balance };
     }
+    return null;
   };
+  const play = () => runRound(amount);
   return <div className="om native-matched native-limbo min-h-screen pb-10 font-mont">
     <TopHeader /><CategoryBar />
     <div className="ol-stage"><ResultPills items={recent} /><img src={stageArt.url} alt="" className="ol-stage-art" /><b className={!pending && shown ? (shown.win ? "win" : "lose") : ""}>{(pending ? 1 : shown?.v ?? 1).toFixed(2)}x</b></div>
     {msg && <p role="status" className="om-msg">{msg}</p>}
+    <fieldset className="om-manual-lock" disabled={autoRunning}>
     <div className={`om-panel${pending ? " is-busy" : ""}`}>
       <Button className="om-bet" onClick={play} disabled={pending} aria-busy={pending}>{pending ? <img src={bettingIcon.url} alt="Betting" width={23} height={23} /> : "Bet"}</Button>
       <WalletBetAmount amount={amount} balance={balance} onChange={setAmount} />
@@ -47,8 +53,11 @@ export function OriginalLimbo() {
       <div className="ol-field"><div><span>Win Chance</span><p><input aria-label="Win Chance" inputMode="decimal" value={chanceEditing ? chanceDraft : limboChance(target).toFixed(8)} onFocus={() => { setChanceEditing(true); setChanceDraft(limboChance(target).toFixed(8)); }} onBlur={() => setChanceEditing(false)} onChange={e => { setChanceDraft(e.target.value); setTarget(limboTarget(99 / Math.max(0.000099, Number(e.target.value) || 0.000099))); }} /> <em>%</em></p></div><div className="ol-steps"><Button variant="ghost" aria-label="Increase chance" onClick={() => setTarget(t => limboTarget(99 / Math.min(99 / 1.01, limboChance(t) + 1)))}><ChevronUp /></Button><Button variant="ghost" aria-label="Decrease chance" onClick={() => setTarget(t => limboTarget(99 / Math.max(0.000099, limboChance(t) - 1)))}><ChevronDown /></Button></div></div>
       <label className="om-label">Profit on Win</label>
       <div className="ol-profit"><span>{(amount * target - amount).toFixed(2)}</span><Flag code="IN" size={18} /></div>
-      <div className="om-tabs">{(["Manual", "Auto", "Strategy"] as const).map(t => <Button key={t} variant="ghost" disabled={t !== "Manual"} title={t !== "Manual" ? "Unavailable" : undefined} className={tab === t ? "on" : ""} onClick={() => setTab(t)}>{t}</Button>)}</div>
+      <div className="om-tabs"><Button variant="ghost" className="on">Manual</Button></div>
     </div>
+    </fieldset>
+    <AutoRunner baseStake={amount} available={balance} runRound={runRound} onRunningChange={setAutoRunning} disabled={pending} />
+    <GameControlBar />
     <NativeGameInfo game="limbo" />
     <CasinoHistory game="limbo" />
   </div>;
