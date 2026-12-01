@@ -1,5 +1,6 @@
 import { focusBoxInput } from "./focus-box-input";
 import { AutoRunner } from "./AutoRunner";
+import { PlayModeTabs, type PlayMode } from "./PlayModeTabs";
 import { GameControlBar } from "./GameControlBar";
 import { useEffect, useRef, useState } from "react";
 import { TopHeader } from "@/components/come/TopHeader";
@@ -29,6 +30,7 @@ type Cash = { crashed: boolean; win: number; multiplier?: number; crash: number;
 export function OriginalAviator() {
   const { balance, balanceReady, msg, setMsg, run, settled } = useWalletRound("aviator");
   const [autoRunning, setAutoRunning] = useState(false);
+  const [mode, setMode] = useState<PlayMode>("manual");
   const [cashoutAt, setCashoutAt] = useState(2);
   const autoFlight = useRef(false);
   const [amount, setAmount] = useState(10);
@@ -157,7 +159,8 @@ export function OriginalAviator() {
     </div>
     </fieldset>
     <label className="sa-cashout-target">Cashout At <input className="om-auto-input" aria-label="Cashout target" type="number" min={1.01} max={1000000} step={.01} value={cashoutAt} disabled={autoRunning} onChange={e => setCashoutAt(Math.min(1000000, Math.max(1.01, Number(e.target.value) || 2)))} /><span>x</span></label>
-    <AutoRunner baseStake={amount} available={balance} runRound={runRound} onRunningChange={setAutoRunning} disabled={!balanceReady || phase === "wait" || phase === "fly"} />
+    <PlayModeTabs mode={mode} onChange={setMode} locked={autoRunning} modes={["manual", "auto"]} className="mx-2.5" />
+    {mode === "auto" && <AutoRunner mode="auto" baseStake={amount} available={balance} runRound={runRound} onRunningChange={setAutoRunning} disabled={!balanceReady || phase === "wait" || phase === "fly"} />}
     <GameControlBar />
     {msg && <p role="status" className="sa-msg">{msg}</p>}
     <CasinoHistory game="aviator" />
