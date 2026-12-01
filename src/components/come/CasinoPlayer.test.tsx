@@ -28,13 +28,12 @@ describe("real-wallet casino", () => {
     expect(rpc).toHaveBeenCalledWith("casino_play", { _mode: "dice", _bet: 10, _target: 50 });
   });
 
-  it("caps a ₹500 chip at the remaining ₹100 before sending the wager", async () => {
-    rpc.mockResolvedValue({ roll: 80, balance: 0, win: 0, multiplier: 0 });
+  it("never turns a ₹500 chip into an all-in bet of the remaining ₹100", async () => {
     wrap(<CasinoPlayer mode="dice" title="Dice" />);
     fireEvent.click(screen.getByRole("button", { name: "500" }));
-    fireEvent.click(screen.getByRole("button", { name: "Roll (100)" }));
-    await waitFor(() => expect(rpc).toHaveBeenCalledWith("casino_play", { _mode: "dice", _bet: 100, _target: 50 }));
-    await waitFor(() => expect(screen.getByText("₹0")).toBeInTheDocument());
+    fireEvent.click(screen.getByRole("button", { name: "Roll (500)" }));
+    await waitFor(() => expect(screen.getByText("Insufficient balance")).toBeInTheDocument());
+    expect(rpc).not.toHaveBeenCalled();
   });
 
   it("publishes the settled wheel balance before animation and preserves it on exit", async () => {

@@ -1,10 +1,22 @@
 .om-auto { margin: 15px 10px 0; font-family: var(--native-font); color: var(--night-text); }
-.om-auto .om-tabs { margin-top: 0; }
-.om-auto-row { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 12px; font-size: 13px; }
-.om-auto-input { width: 64px; height: 36px; text-align: center; color: var(--night-text); background: var(--game-field); border: 1px solid var(--night-line); border-radius: 8px; }
-.om-auto-choice { display: flex; align-items: center; gap: 6px; }
-.om-auto-choice input { width: 18px; height: 18px; accent-color: var(--brand-red); }
-.om-auto .om-auto-run { margin-top: 12px; width: 100%; min-height: 46px; font-size: 14px; white-space: normal; }
+.om-auto .oa-start { width: 100%; min-height: 40px; border-radius: 6px; background: #1fd82a; color: #fff; font-size: 14px; font-weight: 700; }
+.om-auto .oa-start:disabled { opacity: .5; }
+.om-auto .oa-label { margin: 14px 0 8px; font-size: 13px; color: #c5cad6; }
+.om-auto .oa-box { display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 6px 0 15px; border: 1px solid #2c3242; border-radius: 6px; background: #12161f; cursor: text; }
+.om-auto .oa-box input, .om-auto .oa-box select { flex: 1; min-width: 0; height: 38px; background: transparent; border: 0; outline: none; color: #fff; font-size: 14px; font-weight: 600; font-family: inherit; }
+.om-auto .oa-box select { cursor: pointer; }
+.om-auto .oa-box select option { background: #12161f; }
+.om-auto .oa-coin { display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: #2a8cf0; color: #fff; font-size: 11px; font-weight: 700; margin-right: 6px; }
+.om-auto .oa-inf { height: 30px; width: 48px; border-radius: 4px; background: #2c3242; color: #c5cad6; }
+.om-auto .oa-split { display: grid; grid-template-columns: 98px minmax(0, 1fr); gap: 10px; }
+.om-auto .oa-reset { height: 38px; border-radius: 6px; background: #12161f; color: #8a90a0; font-size: 13px; }
+.om-auto .oa-reset.on { background: #2c3242; color: #fff; }
+.om-auto .oa-split .oa-box input { text-align: right; color: #8a90a0; }
+.om-auto .oa-split .oa-box.on input { color: #fff; }
+.om-auto .oa-muted { font-size: 12px; color: #8a90a0; white-space: nowrap; }
+.om-auto .oa-tabs { display: grid; grid-template-columns: 1fr 1fr; margin-top: 15px; padding: 4px; border-radius: 8px; background: #12161f; }
+.om-auto .oa-tabs button { height: 34px; color: #8a90a0; font-size: 14px; border-radius: 6px; }
+.om-auto .oa-tabs button.on { color: #fff; background: linear-gradient(180deg, transparent, #0b3b5e); box-shadow: inset 0 -2px #1aa3ff; }
 .om-auto-status { min-height: 18px; margin-top: 8px; text-align: center; font-size: 12px; color: var(--night-sub); }
 .om-manual-lock { min-width: 0; border: 0; margin: 0; padding: 0; }
 .om-manual-lock:disabled { opacity: .6; pointer-events: none; }
@@ -12,7 +24,4 @@
 .om-controls .om-mode { color: var(--brand-teal); font-weight: 700; font-size: 13px; }
 .om-controls button { color: var(--night-text); }
 .sa .om-auto { padding: 10px; }
-.sa .om-auto .om-tabs { display: flex; gap: 8px; }
-.sa .om-auto .om-tabs .on { color: var(--brand-red); }
-.sa .om-auto .om-bet { background: var(--brand-green); color: var(--night-text); }
 .sa-cashout-target { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 15px 20px; color: var(--night-text); font-size: 13px; }
