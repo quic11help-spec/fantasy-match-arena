@@ -1,3 +1,4 @@
+import { focusBoxInput } from "./focus-box-input";
 import { AutoRunner } from "./AutoRunner";
 import { GameControlBar } from "./GameControlBar";
 import { useEffect, useRef, useState } from "react";
@@ -142,7 +143,7 @@ export function OriginalAviator() {
       <div className="sa-switch"><Button variant="ghost" className="on">Bet</Button></div>
       <div className="sa-body">
         <div className="sa-left">
-          <div className="sa-amt">
+          <div className="sa-amt" onClick={focusBoxInput}>
             <Button variant="ghost" size="icon" aria-label="Decrease bet" disabled={phase === "wait" || phase === "fly"} onClick={() => setAmount(nativeStake(Math.max(1, amount - 1)))}><Minus className="h-3 w-3" /></Button>
             <input aria-label="Bet amount" inputMode="decimal" disabled={phase === "wait" || phase === "fly"} value={amountEditing ? amountDraft : amount.toFixed(2)} onFocus={() => { setAmountEditing(true); setAmountDraft(amount.toFixed(2)); }} onChange={e => { setAmountDraft(e.target.value); setAmount(nativeStake(Number(e.target.value))); }} onBlur={() => setAmountEditing(false)} />
             <Button variant="ghost" size="icon" aria-label="Increase bet" disabled={phase === "wait" || phase === "fly"} onClick={() => setAmount(nativeStake(amount + 1))}><Plus className="h-3 w-3" /></Button>

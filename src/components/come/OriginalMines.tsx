@@ -60,7 +60,7 @@ export function OriginalMines() {
       return;
     }
     const amt = Math.round(amount * 100) / 100;
-    if (amt > coins || amt < 1) { setMsg(amt < 1 ? "Minimum bet ₹1" : "Wallet mein balance kam hai — deposit karein"); return; }
+    if (amt > coins || amt < 1) { setMsg(amt < 1 ? "Minimum bet ₹1" : "Insufficient balance"); return; }
     busy.current = true;
     try {
       const r = await casinoRpc<{ round: string; balance: number }>("casino_mines_start", { _bet: amt, _count: count });
@@ -79,7 +79,7 @@ export function OriginalMines() {
   const runRound = async (stake: number) => {
     if (busy.current || live) return null;
     const amt = Math.round(stake * 100) / 100;
-    if (amt < 1 || amt > coins) { setMsg("Wallet mein balance kam hai — deposit karein"); return null; }
+    if (amt < 1 || amt > coins) { setMsg("Insufficient balance"); return null; }
     busy.current = true; prepareGameAudio("mines");
     try {
       const start = await casinoRpc<{ round: string; balance: number }>("casino_mines_start", { _bet: amt, _count: count });

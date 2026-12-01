@@ -1,3 +1,4 @@
+import { focusBoxInput } from "./focus-box-input";
 import { AutoRunner } from "./AutoRunner";
 import { GameControlBar } from "./GameControlBar";
 import { NativeGameInfo } from "./NativeGameInfo";
@@ -53,7 +54,7 @@ export function OriginalDice() {
     if (busy.current) return null;
     const amt = Math.round(stake * 100) / 100;
     if (amt < 1) { setMsg("Minimum bet ₹1"); return null; }
-    if (amt > balance) { setMsg("Wallet mein balance kam hai — deposit karein"); return null; }
+    if (amt > balance) { setMsg("Insufficient balance"); return null; }
     busy.current = true; setPending(true); setMsg(""); prepareGameAudio("dice");
     try {
       const r = await casinoRpc<{ roll: number; win: number; multiplier: number; balance: number }>("casino_dice", { _bet: amt, _target: target, _over: over });
@@ -74,7 +75,7 @@ export function OriginalDice() {
         <div><span>Payout</span><b>₹{quotedPayout(amount, multiplier).toFixed(amount * multiplier % 1 ? 2 : 0)}</b></div>
         <div><span>Chance</span><b>{chance.toFixed(2)}%</b></div>
       </div>
-      <div className="od-target"><span>{over ? ">" : "<"}</span><input ref={targetInput} aria-label="Target" disabled={autoRunning} inputMode="decimal" value={editing ? targetDraft : target.toFixed(2)} onFocus={() => { setEditing(true); setTargetDraft(target.toFixed(2)); }} onBlur={() => setEditing(false)} onChange={e => { setTargetDraft(e.target.value); setTarget(diceTarget(Number(e.target.value))); }} /><Button variant="ghost" className="od-edit" aria-label="Edit target" title="Edit target" onClick={() => { targetInput.current?.focus(); targetInput.current?.select(); }}><img src={editArt.url} alt="" /></Button></div>
+      <div className="od-target" onClick={focusBoxInput}><span>{over ? ">" : "<"}</span><input ref={targetInput} aria-label="Target" disabled={autoRunning} inputMode="decimal" value={editing ? targetDraft : target.toFixed(2)} onFocus={() => { setEditing(true); setTargetDraft(target.toFixed(2)); }} onBlur={() => setEditing(false)} onChange={e => { setTargetDraft(e.target.value); setTarget(diceTarget(Number(e.target.value))); }} /><Button variant="ghost" className="od-edit" aria-label="Edit target" title="Edit target" onClick={() => { targetInput.current?.focus(); targetInput.current?.select(); }}><img src={editArt.url} alt="" /></Button></div>
       <div className="od-scale">{[0, 25, 50, 75, 100].map(n => <span key={n}>{n}<img src={scaleArt.url} alt="" /></span>)}</div>
       <div className="od-slider" style={{ ["--p" as string]: `${target}%` }} data-over={over}>
         <img src={sliderArt.url} alt="" className="od-slider-art" />

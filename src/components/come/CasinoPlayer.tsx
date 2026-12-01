@@ -29,11 +29,11 @@ export function CasinoPlayer({ mode, title }: { mode: CasinoMode; title: string 
   useEffect(() => () => clearRound(), []);
   const [msg, setMsg] = useState("Bet chuno aur khelo — asli wallet se");
   const refresh = (balance?: number) => syncGameWallet(qc, { balance }, mode);
-  const winText = (win: number, mult: number) => win ? `Jeet gaye ₹${win} (${mult}x)` : "Haar gaye, dobara try karo";
+  const winText = (win: number, mult: number) => win ? `You won ₹${win} (${mult}x)` : "You lost, try again";
   /** Every round is debited and decided on the server; the browser only animates the result. */
   const round = async <T extends { balance?: number; win?: number; multiplier?: number }>(fn: string, args: Record<string, unknown>): Promise<T | null> => {
     if (pending.current) return null;
-    if (bet > coins) { setMsg("Wallet mein balance kam hai — deposit karein"); return null; }
+    if (bet > coins) { setMsg("Insufficient balance"); return null; }
     pending.current = true; setBusy(true);
     try { const result = await casinoRpc<T>(fn, args); refresh(result.balance); return result; }
     catch (e) { setMsg(e instanceof Error ? e.message : "Kuch galat hua"); pending.current = false; setBusy(false); return null; }
@@ -67,7 +67,7 @@ export function CasinoPlayer({ mode, title }: { mode: CasinoMode; title: string 
       <h1 className="flex-1 truncate text-base font-semibold">{title}</h1>
       <span className="flex items-center gap-1 rounded-full bg-night-bar px-3 py-1 text-sm tabular-nums"><Coins className="h-4 w-4 text-brand-yellow" />{profile ? `₹${money(coins)}` : "—"}</span>
     </header>
-    <p className="px-4 pt-2 text-center text-[11px] text-brand-green">REAL WALLET · bet wallet se katega, jeet wallet mein judegi</p>
+    <p className="px-4 pt-2 text-center text-[11px] text-brand-green">REAL WALLET · bets and wins use your wallet balance</p>
     <div className="mx-3 mt-3 min-h-[300px] rounded-2xl bg-night-tile p-4">
       {mode === "mines" && <><div className="grid grid-cols-5 gap-2">{Array.from({ length: 25 }, (_, i) => <button key={i} type="button" aria-label={`Tile ${i + 1}`} onClick={() => open(i)} disabled={!live} className={`aspect-square rounded-lg text-xl ${boom === i ? "bg-brand-red" : opened.includes(i) ? "bg-brand-green/40" : !live && mines?.includes(i) ? "bg-brand-red/40" : "bg-night-bar"}`}>{boom === i || (!live && mines?.includes(i)) ? "💣" : opened.includes(i) ? "💎" : ""}</button>)}</div>
         <div className="mt-4 flex gap-2">{!live ? <Button className="flex-1 bg-brand-green" disabled={busy} onClick={startMines}>Start ({bet})</Button> : <Button className="flex-1 bg-brand-yellow text-ink" disabled={!opened.length} onClick={cashMines}>Cash out {Math.floor(bet * originalMinesMultiplier(opened.length, 3))}</Button>}</div></>}

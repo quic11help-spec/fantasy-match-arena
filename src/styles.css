@@ -1632,3 +1632,5 @@ html:has(.app-frame.light-chrome), body:has(.app-frame.light-chrome) { backgroun
 .reference-header { zoom: 1; }
 .reference-header ~ .come-category-bar { top: 61px; margin-top: 0; }
 .app-frame:has(.om) .come-category-bar, .app-frame:has(.bank-add-screen) .come-category-bar { top: 61px; margin-top: 0; }
+
+.ol-field, .om-amount, .od-target, .sa-amt { cursor: text; }
