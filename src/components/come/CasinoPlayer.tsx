@@ -1,4 +1,3 @@
-import { walletBet } from "@/lib/wallet-bet";
 import { CasinoHistory } from "./CasinoHistory";
 import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
@@ -79,7 +78,7 @@ export function CasinoPlayer({ mode, title }: { mode: CasinoMode; title: string 
       {mode === "andarbahar" && <><p className="text-center text-sm">Joker: <b className="text-brand-yellow">{cards[0] ?? "?"}</b></p><div className="mt-3 flex flex-wrap justify-center gap-1">{cards.slice(1).map((c, i) => <span key={i} className={`grid h-12 w-9 place-items-center rounded bg-paper text-xs font-bold ${i % 2 ? "outline outline-2 outline-brand-green" : "outline outline-2 outline-brand-red"} ${/[♥♦]/.test(c) ? "text-brand-red" : "text-ink"}`}>{c}</span>)}</div><div className="mt-5 grid grid-cols-2 gap-2"><Button className="bg-brand-red" onClick={() => playAB("andar")}>Andar 1.9x</Button><Button className="bg-brand-green" onClick={() => playAB("bahar")}>Bahar 1.9x</Button></div></>}
       <p role="status" className="mt-4 text-center text-sm">{msg}</p>
     </div>
-    <div className="mx-3 mt-3 flex items-center gap-2">{[10, 50, 100, 500].map(v => <Button key={v} variant="ghost" disabled={busy || live} onClick={() => setBet(walletBet(v, coins))} className={`flex-1 border ${bet === v ? "border-brand-yellow text-brand-yellow" : "border-night-line"}`}>{v}</Button>)}</div>
+    <div className="mx-3 mt-3 flex items-center gap-2">{[10, 50, 100, 500].map(v => <Button key={v} variant="ghost" disabled={busy || live} onClick={() => setBet(v)} className={`flex-1 border ${bet === v ? "border-brand-yellow text-brand-yellow" : "border-night-line"}`}>{v}</Button>)}</div>
     <CasinoHistory game={mode} />
   </div>;
 }
