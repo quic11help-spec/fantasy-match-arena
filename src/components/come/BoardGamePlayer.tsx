@@ -31,7 +31,7 @@ export function SnakesPlayer() {
     <div role="group" aria-label="Board" className="mx-auto grid aspect-square w-full max-w-[430px] grid-cols-10 gap-px bg-night-line p-px">
       {cells.map(n => <div key={n} className={`relative flex aspect-square flex-col items-center justify-center text-[10px] ${SNAKES[n] ? "bg-brand-red/30" : LADDERS[n] ? "bg-brand-green/30" : (n % 2 ? "bg-night-tile" : "bg-night-bar")}`}>
         <span className="text-night-sub">{n}</span>
-        {SNAKES[n] && <span className="text-[9px] text-brand-red">↓{SNAKES[n]}</span>}
+        {SNAKES[n] && <span className="text-[9px] text-brand-red">���{SNAKES[n]}</span>}
         {LADDERS[n] && <span className="text-[9px] text-brand-green">↑{LADDERS[n]}</span>}
         <span className="absolute inset-x-0 bottom-0.5 flex justify-center gap-0.5">{pos[0] === n && <i className="h-2.5 w-2.5 rounded-full bg-brand-yellow" />}{pos[1] === n && <i className="h-2.5 w-2.5 rounded-full bg-brand-red" />}</span>
       </div>)}

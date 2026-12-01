@@ -20,7 +20,7 @@ export const Route = createFileRoute('/_authenticated/fantasy-record')({
   head: () => ({ links: [portrait, banner, logo].map(asset => ({ rel: 'preload', as: 'image', href: asset.url })), meta: [
     { title: 'Fantasy Payout Records – Come Sports' },
     { name: 'description', content: 'Original fantasy payout history, IPL and ICC winners and their published lineups.' },
-    { property: 'og:title', content: 'Fantasy Payout Records �� Come Sports' },
+    { property: 'og:title', content: 'Fantasy Payout Records – Come Sports' },
     { property: 'og:description', content: 'Published fantasy winnings and original winner lineups.' },
     { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary' },
   ] }),
