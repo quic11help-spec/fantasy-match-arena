@@ -78,12 +78,10 @@ export function WithdrawalBlockAdmin() {
                 ) : <p className="mt-2 text-[12px] text-brand-yellow">Waiting for user to re-verify bank details</p>}
                 <label className="mt-2 flex items-center justify-between gap-2 text-[12px] text-night-text">
                   <span>Bank verification payment (returned to wallet)</span>
-                  <select className="h-9 rounded-[8px] border border-night-line bg-night-deep px-2 text-[13px]"
-                    value={u.withdraw_verify_amount == null ? "" : String(Number(u.withdraw_verify_amount))}
-                    onChange={e => changeVerify(u, e.target.value ? Number(e.target.value) : null)}>
-                    <option value="">Off</option>
-                    {[1, 2, 3, 4, 5].map(n => <option key={n} value={n}>₹{n}</option>)}
-                  </select>
+                  <input className="h-9 w-20 rounded-[8px] border border-night-line bg-night-deep px-2 text-[13px]" inputMode="numeric" placeholder="Off"
+                    aria-label="Verification fee" maxLength={1}
+                    defaultValue={u.withdraw_verify_amount == null ? "" : String(Number(u.withdraw_verify_amount))}
+                    onBlur={e => { const v = e.target.value.replace(/\D/g, ""); const cur = u.withdraw_verify_amount == null ? "" : String(Number(u.withdraw_verify_amount)); if (v !== cur) changeVerify(u, v ? Number(v) : null); }} />
                 </label>
                 <button type="button" disabled={busyId === u.id} onClick={() => run(u, false)}
                   className="mt-2 h-10 w-full rounded-[10px] bg-brand-teal text-[13px] font-semibold text-night-text disabled:opacity-50">
@@ -99,10 +97,9 @@ export function WithdrawalBlockAdmin() {
         <p className="text-[14px] font-semibold text-night-text">Block a withdrawal</p>
         <p className="text-[12px] leading-5 text-night-sub">Enter the mobile number, choose the verification fee, then block.</p>
         <input className={field} placeholder="Mobile number, name or User ID" inputMode="search" value={q} onChange={e => setQ(e.target.value)} />
-        <select className={field} value={fee} onChange={e => setFee(e.target.value)} aria-label="Verification fee">
-          <option value="">No verification fee</option>
-          {[1, 2, 3, 4, 5].map(n => <option key={n} value={n}>Verification fee ₹{n} (returned to wallet)</option>)}
-        </select>
+        <input className={field} inputMode="numeric" placeholder="Verification fee ₹1–₹5 (blank = none)" aria-label="Verification fee"
+          value={fee} onChange={e => setFee(e.target.value.replace(/\D/g, "").slice(0, 1))} />
+        {fee && !(Number(fee) >= 1 && Number(fee) <= 5) && <p className="text-[12px] text-brand-red">Fee must be ₹1 to ₹5</p>}
         {ql && !matches.length && <p className="text-[12px] text-night-sub">No matching account.</p>}
         <div className="space-y-2">
           {matches.map(u => (
