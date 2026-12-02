@@ -3,6 +3,7 @@ import { ENGAUS27_OWNER, ENGAUS27_IDS } from './engaus27-owner-reference';
 import { ASWSTW26_OWNER } from './aswstw26-owner-reference';
 import { MRWBHW25_OWNER } from './mrwbhw25-owner-reference';
 import { MRWBHW01_OWNER } from './mrwbhw01-owner-reference';
+import { ENGAUS02_OWNER } from './engaus02-owner-reference';
 import { GGMIE24_OWNER } from './ggmie24-owner-reference';
 import { ENGAUS24_RANK2 as ENGAUS24_OWNER } from './engaus24-owner-reference';
 import { DVSW24_RANK2 as DVSW24_OWNER } from './dvsw24-owner-reference';
@@ -72,7 +73,7 @@ export const myWinsQuery = queryOptions({
       };
     });
     if (userId === OWNER_RANK_REFERENCE.ownerId) {
-      const { data: selected, error: selectedError } = await supabase.from("match_contests").select("*").in("id", [MRWBHW01_OWNER.id, ...ENGAUS27_IDS, SLINDA27_OWNER.id, ASWSTW26_OWNER.id, MRWBHW25_OWNER.id, GGMIE24_OWNER.id, ENGAUS24_OWNER.id, DVSW24_OWNER.id, PAKWSLW23_OWNER.id, INDAPKS23_OWNER.id, BHWASW22_OWNER.id, DVMIE22_OWNER.id, AUSENG21_OWNER.id, SSWPSW21_OWNER.id, ASWMRW20.ownerContestId, UTTEME19_OWNER.id, HBWPSW19_OWNER.id, HBWSTW21_OWNER.id, UABUTT18_OWNER.id, OWNER_RANK_REFERENCE.id, LUM_REFERENCE.id, EMB_REFERENCE.id, AJM_REFERENCE.id, IND_ODI_REFERENCE.id, STW_REFERENCE.id, ABD_REFERENCE.id, MRW_REFERENCE.id, OWNER_INDNZ_REFERENCE.id, BHW_REFERENCE.id, SSW_REFERENCE.id, YLS_REFERENCE.id, PKA_REFERENCE.id, CWR_REFERENCE.id, ABA_REFERENCE.id, UTT_REFERENCE.id, HAW_REFERENCE.id, UTY_REFERENCE.id, UAB_REFERENCE.id, PSW_REFERENCE.id, RDC_REFERENCE.id, ABAYLS_REFERENCE.id, NZIND13_REFERENCE.id]);
+      const { data: selected, error: selectedError } = await supabase.from("match_contests").select("*").in("id", [ENGAUS02_OWNER.id, MRWBHW01_OWNER.id, ...ENGAUS27_IDS, SLINDA27_OWNER.id, ASWSTW26_OWNER.id, MRWBHW25_OWNER.id, GGMIE24_OWNER.id, ENGAUS24_OWNER.id, DVSW24_OWNER.id, PAKWSLW23_OWNER.id, INDAPKS23_OWNER.id, BHWASW22_OWNER.id, DVMIE22_OWNER.id, AUSENG21_OWNER.id, SSWPSW21_OWNER.id, ASWMRW20.ownerContestId, UTTEME19_OWNER.id, HBWPSW19_OWNER.id, HBWSTW21_OWNER.id, UABUTT18_OWNER.id, OWNER_RANK_REFERENCE.id, LUM_REFERENCE.id, EMB_REFERENCE.id, AJM_REFERENCE.id, IND_ODI_REFERENCE.id, STW_REFERENCE.id, ABD_REFERENCE.id, MRW_REFERENCE.id, OWNER_INDNZ_REFERENCE.id, BHW_REFERENCE.id, SSW_REFERENCE.id, YLS_REFERENCE.id, PKA_REFERENCE.id, CWR_REFERENCE.id, ABA_REFERENCE.id, UTT_REFERENCE.id, HAW_REFERENCE.id, UTY_REFERENCE.id, UAB_REFERENCE.id, PSW_REFERENCE.id, RDC_REFERENCE.id, ABAYLS_REFERENCE.id, NZIND13_REFERENCE.id]);
       if (selectedError) throw selectedError;
       const joined = myContestCards((selected ?? []) as unknown as Contest[], userId);
       const reference = joined;

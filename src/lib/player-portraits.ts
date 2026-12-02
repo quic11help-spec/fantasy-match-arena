@@ -221,6 +221,11 @@ export function playerPortrait(name: string, playerId?: string) {
   return playerPhoto(resolvePortrait(name, playerId));
 }
 function resolvePortrait(name: string, playerId?: string) {
+  if (playerId?.startsWith('engaus02-p')) {
+    // Reuse original faces from earlier ENG–AUS screenshots; J Davies and H Crocombe show silhouettes in the source.
+    const file = ({ 'S Harper': 'auseng21-players/s-harper', 'M Marsh': 'engaus24-players/m-marsh', 'S Curran': 'engaus24-players/s-curran', 'J Overton': 'engaus24-rank2-players/j-overton', 'L Dawson': 'auseng21-players/l-dawson', 'A Zampa': 'auseng21-players/a-zampa', 'A Rashid': 'engaus24-players/a-rashid', 'R Meredith': 'engaus24-players/r-meredith', 'S Johnson': 'auseng15-players/s-johnson' } as Record<string, string>)[name];
+    return file ? allArt[`../assets/${file}.png.asset.json`]?.default.url : undefined;
+  }
   if (playerId?.startsWith('mrwbhw01-p')) {
     // Reuse the same original faces from earlier MR-W/BH-W screenshots; Redmayne, Webb and Stafford show silhouettes in the source.
     const file = ({ 'G Wareham': 'mrwbhw25-players/g-wareham', 'H Matthews': 'mrwbhw25-players/h-matthews', 'C Knott': 'mrwbhw25-players/c-knott', 'G Harris': 'mrwbhw25-players/g-harris', 'L Hamilton': 'mrwbhw25-players/l-hamilton', 'S Molineux': 'mrwbhw25-players/s-molineux', 'D Dottin': 'mrwssw15-players/d-dottin', 'C Tryon': 'mrwssw15-players/c-tryon' } as Record<string, string>)[name];
