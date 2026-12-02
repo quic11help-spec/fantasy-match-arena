@@ -8,9 +8,14 @@ export const getPayoutRecords = createServerFn({ method: 'GET' })
   .handler(async ({ data }) => {
     const url = new URL('https://come-sports-worker.meemanshoo.workers.dev/api/payout');
     if (data.cursor) { url.searchParams.set('cursor', data.cursor); url.searchParams.set('limit', '10'); }
-    const response = await fetch(url, { signal: AbortSignal.timeout(10000) });
-    if (!response.ok) throw new Error('Payout records are temporarily unavailable.');
-    const parsed = payoutResponse.safeParse(await response.json());
-    if (!parsed.success) throw new Error('Payout records are temporarily unavailable.');
-    return parsed.data.data;
+    try {
+      const response = await fetch(url, { signal: AbortSignal.timeout(10000) });
+      if (!response.ok) { console.error('payout feed status', response.status); return null; }
+      const parsed = payoutResponse.safeParse(await response.json());
+      if (!parsed.success) { console.error('payout feed invalid'); return null; }
+      return parsed.data.data;
+    } catch (error) {
+      console.error('payout feed failed', error);
+      return null;
+    }
   });
