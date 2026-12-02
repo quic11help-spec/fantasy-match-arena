@@ -109,4 +109,3 @@ use the editor.
 - Remove unused demo UI; unavailable tiles prevent fake integrations.
 
 - Withdrawal holds charge no fee.
-- Screenshot rank switch (admin Rank Switch tab) rewrites only display entries/referenceResults; copies for other numbers carry final_snapshot.referenceBaseId and id lookups go through referenceBaseId, so wallets and frozen payouts never change.

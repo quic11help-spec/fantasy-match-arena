@@ -36,3 +36,4 @@
 - Prediction cards read saved markets first and run ensurePredictionMarkets in the background (awaited only when no open market exists), so the screen never waits on market creation.
 - When the main cricket provider is down, the backup live feed is merged with the last-good schedule's not-started fixtures (withSavedSchedule), so upcoming lists and the admin match picker still run weeks ahead.
 - Owner screenshot fixtures list non-winning owner teams through ownerRefundTeams (every team read, stable mixed order, fixed ₹49 display refund); never wallet credit.
+- Screenshot rank switch (admin Rank Switch tab) edits only display entries/referenceResults; copies for other numbers carry final_snapshot.referenceBaseId, resolved via referenceBaseId, so wallets and frozen payouts never change.
