@@ -6,6 +6,7 @@ import { aswstw26OwnerTeam } from './aswstw26-owner-reference';
 import { mrwbhw25OwnerTeam } from './mrwbhw25-owner-reference';
 import { mrwbhw01OwnerTeam } from './mrwbhw01-owner-reference';
 import { engaus02OwnerTeam } from './engaus02-owner-reference';
+import { adkrdv02OwnerTeam } from './adkrdv02-owner-reference';
 import { ggmie24OwnerTeam } from './ggmie24-owner-reference';
 import { engaus24OwnerTeam } from './engaus24-owner-reference';
 import { dvsw24OwnerTeam } from './dvsw24-owner-reference';
@@ -65,7 +66,8 @@ import { sswpsw21OwnerTeam } from './sswpsw21-owner-reference';
 export function completedReferenceTeam(contest: Contest, entry: ContestEntry) {
   if (!contest.final_snapshot || !contest.private_testing) return null;
   const sides: [string, string] = [contest.match.a.name, contest.match.b.name];
-  return engaus02OwnerTeam(referenceBaseId(contest), entry, sides)
+  return adkrdv02OwnerTeam(referenceBaseId(contest), entry, sides)
+    ?? engaus02OwnerTeam(referenceBaseId(contest), entry, sides)
     ?? mrwbhw01OwnerTeam(contest.id, entry, sides)
     ?? engaus27OwnerTeam(contest.id, entry, sides)
     ?? slinda27Team(contest.id, entry, sides)

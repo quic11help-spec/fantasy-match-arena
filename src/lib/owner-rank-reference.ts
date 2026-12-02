@@ -6,6 +6,7 @@ import { SSWMSW26_IDS, SSWMSW26_TIERS } from './sswmsw26-reference';
 import { ASWSTW26_OWNER, ASWSTW26_TIERS } from './aswstw26-owner-reference';
 import { MRWBHW25_OWNER, MRWBHW25_TIERS } from './mrwbhw25-owner-reference';
 import { ENGAUS02_OWNER, ENGAUS02_TIERS } from './engaus02-owner-reference';
+import { ADKRDV02_OWNER, ADKRDV02_TIERS } from './adkrdv02-owner-reference';
 import { MRWBHW01_OWNER, MRWBHW01_TIERS } from './mrwbhw01-owner-reference';
 import { GGMIE24_OWNER, GGMIE24_TIERS } from './ggmie24-owner-reference';
 import { ENGAUS24_OWNER, ENGAUS24_RANK2, ENGAUS24_TIERS } from './engaus24-owner-reference';
@@ -93,6 +94,7 @@ export function ownerContestVisible(contest: { id: string; match?: { a: { code: 
   const match = contest.match;
   const sides = [match.a.code, match.b.code].sort().join("-");
   if (sides === 'AUS-ENG' && match.day === '2 Dec') return contest.id === ENGAUS02_OWNER.id;
+  if (sides === 'ADKR-DV' && match.day === '2 Dec') return contest.id === ADKRDV02_OWNER.id;
   if (sides === 'BH-W-MR-W' && match.day === '1 Dec') return contest.id === MRWBHW01_OWNER.id;
   if (sides === 'AUS-ENG' && match.day === '27 Nov') return contest.id === ENGAUS27_OWNER.id;
   if (sides === 'IND-A-SL-A' && match.day === '27 Nov') return contest.id === SLINDA27_OWNER.id;
@@ -193,6 +195,7 @@ export function ownerHomeMatches<T extends { a: { code: string }; b: { code: str
   const engaus27 = matches.filter(match => sides(match) === 'AUS-ENG' && match.time === 'Completed' && match.day === '27 Nov');
   const slinda27 = matches.filter(match => sides(match) === 'INDA-SLA' && match.time === 'Completed' && match.day === '27 Nov');
   const aswstw26 = matches.filter(match => sides(match) === 'ASW-STW' && match.time === 'Completed' && match.day === '26 Nov');
+  const adkrdv02 = matches.filter(match => sides(match) === 'ADKR-DV' && match.time === 'Completed' && match.day === '2 Dec');
   const engaus02 = matches.filter(match => sides(match) === 'AUS-ENG' && match.time === 'Completed' && match.day === '2 Dec');
   const mrwbhw01 = matches.filter(match => sides(match) === 'BHW-MRW' && match.time === 'Completed' && match.day === '1 Dec');
   const mrwbhw25 = matches.filter(match => sides(match) === 'BHW-MRW' && match.time === 'Completed' && match.day === '25 Nov');
@@ -216,7 +219,7 @@ export function ownerHomeMatches<T extends { a: { code: string }; b: { code: str
   const mswstw16 = matches.filter(match => sides(match) === 'MSW-STW' && match.time === 'Completed' && match.day === '16 Nov');
   const aswmrw20 = matches.filter(match => sides(match) === 'ASW-MRW' && match.time === 'Completed' && match.day === '20 Nov');
   const completed = [...aswmrw20.slice(0, 1), ...mswstw16.slice(0, 1), ...abaeme14.slice(0, 1), ...pakind19.slice(0, 1), ...pswasw14.slice(0, 1), ...rdcyls13.slice(0, 1), ...nzind13.slice(0, 1), ...abayls11.slice(0, 1), ...rdc11.slice(0, 1), ...psw11.slice(0, 1), ...uab.slice(0, 1), ...uty.slice(0, 1), ...haw.slice(0, 1), ...utt.slice(0, 1), ...aba.slice(0, 1), ...cwr.slice(0, 1), ...pka.slice(0, 1), ...yls.slice(0, 1), ...ssw.slice(0, 1), ...bhw.slice(0, 1), ...indNz.slice(0, 1), ...mrw.slice(0, 1), ...abd.slice(0, 1), ...stw.slice(0, 1), ...indOdi.slice(0, 1), ...ajm.slice(0, 1), ...emb.slice(0, 1), ...lum.slice(0, 1), ...afg.filter(match => match.time === "Completed"), ...psw.filter(match => match.time === "Completed")].sort((x, y) => timeOf(y) - timeOf(x));
-  return [...matches.filter(match => match.time !== "Completed"), ...[...engaus02.slice(0,1), ...mrwbhw01.slice(0,1), ...engaus27.slice(0,1), ...slinda27.slice(0,1), ...aswstw26.slice(0,1), ...mrwbhw25.slice(0,1), ...ggmie24.slice(0,1), ...engaus24.slice(0,1), ...dvsw24.slice(0,1), ...pakwslw23.slice(0,1), ...indapks23.slice(0,1), ...bhwasw22.slice(0,1), ...dvmie22.slice(0,1), ...auseng21.slice(0,1), ...sswpsw21.slice(0,1), ...hbwstw21.slice(0,1), ...utteme19.slice(0,1), ...hbwpsw19.slice(0,1), ...uabutt18.slice(0,1), ...uabrdc17.slice(0,1), ...ssasw17.slice(0,1), ...emerdc16.slice(0,1), ...rdcaba15.slice(0,1), ...auseng15.slice(0,1), ...nzind15.slice(0,1), ...mrwssw15.slice(0,1), ...completed].sort((x,y)=>timeOf(y)-timeOf(x))];
+  return [...matches.filter(match => match.time !== "Completed"), ...[...adkrdv02.slice(0,1), ...engaus02.slice(0,1), ...mrwbhw01.slice(0,1), ...engaus27.slice(0,1), ...slinda27.slice(0,1), ...aswstw26.slice(0,1), ...mrwbhw25.slice(0,1), ...ggmie24.slice(0,1), ...engaus24.slice(0,1), ...dvsw24.slice(0,1), ...pakwslw23.slice(0,1), ...indapks23.slice(0,1), ...bhwasw22.slice(0,1), ...dvmie22.slice(0,1), ...auseng21.slice(0,1), ...sswpsw21.slice(0,1), ...hbwstw21.slice(0,1), ...utteme19.slice(0,1), ...hbwpsw19.slice(0,1), ...uabutt18.slice(0,1), ...uabrdc17.slice(0,1), ...ssasw17.slice(0,1), ...emerdc16.slice(0,1), ...rdcaba15.slice(0,1), ...auseng15.slice(0,1), ...nzind15.slice(0,1), ...mrwssw15.slice(0,1), ...completed].sort((x,y)=>timeOf(y)-timeOf(x))];
 }
 // Owner keeps one ₹49 team here; the other rows are screenshot competitors.
 const ownerTeams: Record<number, string> = { 3: "T1" };
@@ -254,6 +257,7 @@ function rawOwnerReferenceTiers(contest: { id: string; private_testing: boolean;
   if (contest.private_testing && contest.id === SLINDA27_OWNER.id) return SLINDA27_TIERS;
   if (contest.private_testing && contest.id === ASWSTW26_OWNER.id) return ASWSTW26_TIERS;
   if (contest.private_testing && referenceBaseId(contest) === ENGAUS02_OWNER.id) return ENGAUS02_TIERS;
+  if (contest.private_testing && referenceBaseId(contest) === ADKRDV02_OWNER.id) return ADKRDV02_TIERS;
   if (contest.private_testing && contest.id === MRWBHW01_OWNER.id) return MRWBHW01_TIERS;
   if (contest.private_testing && contest.id === MRWBHW25_OWNER.id) return MRWBHW25_TIERS;
   if (contest.private_testing && contest.id === GGMIE24_OWNER.id) return GGMIE24_TIERS;

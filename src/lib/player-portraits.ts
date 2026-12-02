@@ -209,7 +209,7 @@ const shortKey = (n: string) => {
 };
 const autoIndex = new Map<string, string>();
 for (const [path, mod] of Object.entries(allArt)) {
-  if (!playerPhoto(mod.default.url) || (path.includes('/slinda27-players/') || path.includes('/aswstw26-players/') || path.includes('/sswmsw26-players/') || path.includes('/mrwbhw25-players/') || path.includes('/ggmie24-players/') || path.includes('/engaus24-players/') || path.includes('/engaus24-rank2-players/') || path.includes('/dvsw24-rank2-players/') || path.includes('/dvsw24-players/') || path.includes('/auseng21-players/') || path.includes('/dvmie22-players/') || path.includes('/bhwasw22-players/') || path.includes('/indapks23-players/'))) continue;
+  if (!playerPhoto(mod.default.url) || (path.includes('/slinda27-players/') || path.includes('/aswstw26-players/') || path.includes('/sswmsw26-players/') || path.includes('/mrwbhw25-players/') || path.includes('/ggmie24-players/') || path.includes('/engaus24-players/') || path.includes('/engaus24-rank2-players/') || path.includes('/dvsw24-rank2-players/') || path.includes('/dvsw24-players/') || path.includes('/auseng21-players/') || path.includes('/dvmie22-players/') || path.includes('/bhwasw22-players/') || path.includes('/indapks23-players/') || path.includes('/adkrdv02-players/'))) continue;
   const file = path
     .split("/")
     .pop()!
@@ -221,6 +221,11 @@ export function playerPortrait(name: string, playerId?: string) {
   return playerPhoto(resolvePortrait(name, playerId));
 }
 function resolvePortrait(name: string, playerId?: string) {
+  if (playerId?.startsWith('adkrdv02-')) {
+    // Same faces as the supplied ADKR–DV screenshots; N Khan shows a silhouette in the source.
+    const file = ({ 'A Fletcher': 'uab-players/a-fletcher', 'F Allen': 'adkrdv02-players/f-allen', 'B Azam': 'dvsw24-players/b-azam', 'S Hetmyer': 'yls-players/s-hetmyer', 'J Holder': 'yls-players/j-holder', 'M Ali': 'adkrdv02-players/m-ali', 'S Narine': 'uab-players/s-narine', 'S Khan': 'uab-players/s-khan', 'A Russell': 'aba-players/a-russell', 'T Curran': 'dvsw24-players/t-curran', 'Q Ahmad': 'adkrdv02-players/q-ahmad' } as Record<string, string>)[name];
+    return file ? allArt[`../assets/${file}.png.asset.json`]?.default.url : undefined;
+  }
   if (playerId?.startsWith('engaus02-p')) {
     // Reuse original faces from earlier ENG–AUS screenshots; J Davies and H Crocombe show silhouettes in the source.
     const file = ({ 'S Harper': 'auseng21-players/s-harper', 'M Marsh': 'engaus24-players/m-marsh', 'S Curran': 'engaus24-players/s-curran', 'J Overton': 'engaus24-rank2-players/j-overton', 'L Dawson': 'auseng21-players/l-dawson', 'A Zampa': 'auseng21-players/a-zampa', 'A Rashid': 'engaus24-players/a-rashid', 'R Meredith': 'engaus24-players/r-meredith', 'S Johnson': 'auseng15-players/s-johnson' } as Record<string, string>)[name];

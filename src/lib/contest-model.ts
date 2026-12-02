@@ -6,6 +6,7 @@ import { ASWSTW26_OWNER } from './aswstw26-owner-reference';
 import { MRWBHW25_OWNER } from './mrwbhw25-owner-reference';
 import { MRWBHW01_OWNER } from './mrwbhw01-owner-reference';
 import { ENGAUS02_OWNER } from './engaus02-owner-reference';
+import { ADKRDV02_OWNER } from './adkrdv02-owner-reference';
 import { GGMIE24_OWNER } from './ggmie24-owner-reference';
 import { ENGAUS24_OWNER, ENGAUS24_RANK2 } from './engaus24-owner-reference';
 import { DVSW24_OWNER, DVSW24_RANK2 } from './dvsw24-owner-reference';
@@ -168,6 +169,7 @@ export function joinedContestSize(contest: Contest) {
   if (contest.private_testing && contest.id === ASWSTW26_OWNER.id) return ASWSTW26_OWNER.spots;
   if (contest.private_testing && contest.id === MRWBHW01_OWNER.id) return MRWBHW01_OWNER.spots;
   if (contest.private_testing && referenceBaseId(contest) === ENGAUS02_OWNER.id) return ENGAUS02_OWNER.spots;
+  if (contest.private_testing && referenceBaseId(contest) === ADKRDV02_OWNER.id) return ADKRDV02_OWNER.spots;
   if (contest.private_testing && contest.id === MRWBHW25_OWNER.id) return MRWBHW25_OWNER.spots;
   if (contest.private_testing && contest.id === GGMIE24_OWNER.id) return GGMIE24_OWNER.spots;
   if (contest.private_testing && [ENGAUS24_OWNER.id,ENGAUS24_RANK2.id].includes(contest.id)) return ENGAUS24_OWNER.spots;

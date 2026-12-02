@@ -1,6 +1,7 @@
 import type { ContestEntry, ContestResult } from './contest-model';
 import { ownerRefundTeams } from './owner-refund-teams';
 import { ENGAUS02_OWNER } from './engaus02-owner-reference';
+import { ADKRDV02_OWNER } from './adkrdv02-owner-reference';
 
 /**
  * Admin rank switch for screenshot reference matches (display-only).
@@ -10,6 +11,7 @@ import { ENGAUS02_OWNER } from './engaus02-owner-reference';
 export type RankSwitchMatch = { baseId: string; label: string; prefix: string; totalTeams: number };
 export const RANK_SWITCH_MATCHES: RankSwitchMatch[] = [
   { baseId: ENGAUS02_OWNER.id, label: 'ENG vs AUS · 2 Dec', prefix: 'engaus02', totalTeams: 12 },
+  { baseId: ADKRDV02_OWNER.id, label: 'ADKR vs DV · 2 Dec', prefix: 'adkrdv02', totalTeams: 18 },
 ];
 export const rankSwitchMatch = (baseId: string) => RANK_SWITCH_MATCHES.find(m => m.baseId === baseId) ?? null;
 

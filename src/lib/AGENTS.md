@@ -38,3 +38,4 @@
 - Owner screenshot fixtures list non-winning owner teams through ownerRefundTeams (every team read, stable mixed order, fixed ₹49 display refund); never wallet credit.
 - Screenshot rank switch (admin Rank Switch tab) edits only display entries/referenceResults; copies for other numbers carry final_snapshot.referenceBaseId, resolved via referenceBaseId, so wallets and frozen payouts never change.
 - Rank switch: the viewer's team count always equals the chosen winner's T number (T3 → 1 winning + 2 × ₹49), never the base match's count.
+- Screenshot fixtures with several team photos keep one roster per rank (e.g. ADKRDV02_ROSTERS) keyed by the podium entry id '<prefix>-owner-rank-N', so Rank Switch shows the right team on DT and CR views.
