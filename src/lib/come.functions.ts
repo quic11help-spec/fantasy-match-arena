@@ -384,3 +384,38 @@ export const saveOwnBank = createServerFn({ method: "POST" })
     if (error) throw new Error("Could not save bank account");
     return { ok: true };
   });
+
+/** Screenshot rank switch: shows the chosen rank (1/2/3) on any number; display-only, never touches wallets. */
+export const adminReferenceRank = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .validator((d: { baseId: string; phone: string; rank: number }) =>
+    z.object({ baseId: z.string().uuid(), phone: z.string().regex(/^\d{10}$/), rank: z.union([z.literal(1), z.literal(2), z.literal(3)]) }).parse(d))
+  .handler(async ({ data, context }) => {
+    await assertAdmin(context);
+    const { rankSwitchMatch, applyReferenceRank } = await import("./reference-rank-switch");
+    const cfg = rankSwitchMatch(data.baseId);
+    if (!cfg) throw new Error("This match does not support rank switching");
+    const db = await admin();
+    const { data: viewer } = await db.from("profiles").select("id, username").eq("phone", data.phone).maybeSingle();
+    if (!viewer) throw new Error("No account with this number");
+    const { data: base, error } = await db.from("match_contests").select("*").eq("id", cfg.baseId).single();
+    if (error || !base) throw new Error("Match not found");
+    const snap = (base.final_snapshot ?? {}) as Record<string, any>;
+    const next = applyReferenceRank(base.entries as any, (snap["referenceResults"] ?? []) as any, cfg, data.rank as 1 | 2 | 3, viewer.id);
+    const isBaseViewer = viewer.id === base.private_owner_id;
+    const finalSnapshot = { ...snap, results: next.results, referenceResults: next.referenceResults, ...(isBaseViewer ? {} : { referenceBaseId: cfg.baseId }) };
+    if (isBaseViewer) {
+      const { error: upErr } = await db.from("match_contests").update({ entries: next.entries, final_snapshot: finalSnapshot }).eq("id", cfg.baseId);
+      if (upErr) throw new Error("Could not save");
+    } else {
+      const matchKey = `${base.match_key}:${viewer.id}`;
+      const { id: _id, created_at: _c, updated_at: _u, ...rest } = base as any;
+      const { data: existing } = await db.from("match_contests").select("id").eq("match_key", matchKey).maybeSingle();
+      const row = { ...rest, match_key: matchKey, entries: next.entries, final_snapshot: finalSnapshot };
+      const { error: wErr } = existing
+        ? await db.from("match_contests").update(row).eq("id", existing.id)
+        : await db.from("match_contests").insert(row);
+      if (wErr) throw new Error("Could not save");
+    }
+    return { username: viewer.username as string | null, ...next.chosen };
+  });

@@ -1,3 +1,4 @@
+import { referenceBaseId } from './reference-base-id';
 import { SLINDA27_OWNER } from './slinda27-owner-reference';
 import { ENGAUS27_OWNER, ENGAUS27_IDS } from './engaus27-owner-reference';
 import { SSWMSW26_IDS, SSWMSW26_A } from './sswmsw26-reference';
@@ -166,7 +167,7 @@ export function joinedContestSize(contest: Contest) {
   if (contest.private_testing && SSWMSW26_IDS.has(contest.id)) return SSWMSW26_A.spots;
   if (contest.private_testing && contest.id === ASWSTW26_OWNER.id) return ASWSTW26_OWNER.spots;
   if (contest.private_testing && contest.id === MRWBHW01_OWNER.id) return MRWBHW01_OWNER.spots;
-  if (contest.private_testing && contest.id === ENGAUS02_OWNER.id) return ENGAUS02_OWNER.spots;
+  if (contest.private_testing && referenceBaseId(contest) === ENGAUS02_OWNER.id) return ENGAUS02_OWNER.spots;
   if (contest.private_testing && contest.id === MRWBHW25_OWNER.id) return MRWBHW25_OWNER.spots;
   if (contest.private_testing && contest.id === GGMIE24_OWNER.id) return GGMIE24_OWNER.spots;
   if (contest.private_testing && [ENGAUS24_OWNER.id,ENGAUS24_RANK2.id].includes(contest.id)) return ENGAUS24_OWNER.spots;

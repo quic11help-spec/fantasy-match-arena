@@ -1,3 +1,4 @@
+import { referenceBaseId } from './reference-base-id';
 import { slinda27Team } from './slinda27-owner-reference';
 import { engaus27OwnerTeam } from './engaus27-owner-reference';
 import { sswmsw26Team } from './sswmsw26-reference';
@@ -64,7 +65,7 @@ import { sswpsw21OwnerTeam } from './sswpsw21-owner-reference';
 export function completedReferenceTeam(contest: Contest, entry: ContestEntry) {
   if (!contest.final_snapshot || !contest.private_testing) return null;
   const sides: [string, string] = [contest.match.a.name, contest.match.b.name];
-  return engaus02OwnerTeam(contest.id, entry, sides)
+  return engaus02OwnerTeam(referenceBaseId(contest), entry, sides)
     ?? mrwbhw01OwnerTeam(contest.id, entry, sides)
     ?? engaus27OwnerTeam(contest.id, entry, sides)
     ?? slinda27Team(contest.id, entry, sides)

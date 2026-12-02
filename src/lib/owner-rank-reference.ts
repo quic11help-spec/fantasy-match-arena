@@ -1,3 +1,4 @@
+import { referenceBaseId } from './reference-base-id';
 import { SLINDA27_OWNER, SLINDA27_TIERS } from './slinda27-owner-reference';
 import { ENGAUS27_OWNER, ENGAUS27_TIERS, ENGAUS27_IDS } from './engaus27-owner-reference';
 import { fillTierGaps } from './fill-tier-gaps';
@@ -244,15 +245,15 @@ export function ownerRankEntries(): ContestEntry[] {
 export function ownerRankResults(): ContestResult[] {
   return rows.map(([, , , points, rank, payout], i) => ({ entryId: `owner-afg-rank-${i}`, points: refundRanks[i] ? refundPoints[i] ?? null : points, rank: refundRanks[i] ?? rank, payout: refundRanks[i] ? 49 : payout }));
 }
-export function ownerReferenceTiers(contest: { id: string; private_testing: boolean }) {
+export function ownerReferenceTiers(contest: { id: string; private_testing: boolean; final_snapshot?: unknown }) {
   const tiers = rawOwnerReferenceTiers(contest);
   return tiers ? fillTierGaps(tiers) as typeof tiers : tiers;
 }
-function rawOwnerReferenceTiers(contest: { id: string; private_testing: boolean }) {
+function rawOwnerReferenceTiers(contest: { id: string; private_testing: boolean; final_snapshot?: unknown }) {
   if (contest.private_testing && ENGAUS27_IDS.has(contest.id)) return ENGAUS27_TIERS;
   if (contest.private_testing && contest.id === SLINDA27_OWNER.id) return SLINDA27_TIERS;
   if (contest.private_testing && contest.id === ASWSTW26_OWNER.id) return ASWSTW26_TIERS;
-  if (contest.private_testing && contest.id === ENGAUS02_OWNER.id) return ENGAUS02_TIERS;
+  if (contest.private_testing && referenceBaseId(contest) === ENGAUS02_OWNER.id) return ENGAUS02_TIERS;
   if (contest.private_testing && contest.id === MRWBHW01_OWNER.id) return MRWBHW01_TIERS;
   if (contest.private_testing && contest.id === MRWBHW25_OWNER.id) return MRWBHW25_TIERS;
   if (contest.private_testing && contest.id === GGMIE24_OWNER.id) return GGMIE24_TIERS;

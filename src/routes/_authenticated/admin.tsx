@@ -10,6 +10,7 @@ import { ContestAdmin } from "@/components/come/ContestAdmin";
 import { WinningAdmin } from "@/components/come/WinningAdmin";
 import { LeaderboardNamesAdmin } from "@/components/come/LeaderboardNamesAdmin";
 import { AdminFeePreview } from "@/components/come/AdminFeePreview";
+import { ReferenceRankAdmin } from "@/components/come/ReferenceRankAdmin";
 import { WithdrawalBlockAdmin } from "@/components/come/WithdrawalBlockAdmin";
 import { WithdrawalNotificationAdmin } from "@/components/come/WithdrawalNotifications";
 import { LIMIT_TIERS } from "@/lib/admin-fee-preview";
@@ -70,6 +71,7 @@ const field =
   "h-11 w-full rounded-[10px] border border-night-line bg-night-tile px-3 text-[14px] text-night-text placeholder:text-night-sub outline-none focus:border-brand-teal";
 
 type Tab =
+  | "rank"
   | "users"
   | "suspended"
   | "withdrawblock"
@@ -103,6 +105,7 @@ const TABS: [Tab, string][] = [
   ["banner", "Banner"],
   ["admins", "Admins"],
   ["fee-sample", "Fee Sample"],
+  ["rank", "Rank Switch"],
 ];
 
 function Admin() {
@@ -176,6 +179,7 @@ function Admin() {
         {tab === "banner" && <BannerSettings />}
         {tab === "admins" && <AdminAccess />}
         {tab === "fee-sample" && <AdminFeePreview />}
+        {tab === "rank" && <ReferenceRankAdmin />}
       </div>
     </div>
   );
