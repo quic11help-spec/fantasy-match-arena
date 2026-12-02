@@ -9,15 +9,15 @@ describe('screenshot rank switch', () => {
     it(`rank ${rank} makes ${user} ${team} the viewer's winning team, others ₹49`, () => {
       const r = applyReferenceRank(engaus02OwnerEntries(), engaus02OwnerResults(), cfg, rank, V);
       const mine = r.entries.filter(e => e.userId === V);
-      expect(mine).toHaveLength(12);
+      const n = Number(team.slice(1));
+      expect(mine).toHaveLength(n);
       const winner = mine.find(e => e.team === team && e.id.includes('rank'))!;
       expect(winner.user).toBe(user);
       expect(r.referenceResults.find(x => x.entryId === winner.id)?.payout).toBe(payout);
       const others = mine.filter(e => e !== winner);
       expect(others.every(e => e.user === user && r.referenceResults.find(x => x.entryId === e.id)?.payout === 49)).toBe(true);
-      expect(new Set(mine.map(e => e.team)).size).toBe(12);
+      expect(new Set(mine.map(e => e.team)).size).toBe(n);
       expect(r.results.every(x => x.payout === 0)).toBe(true);
-      expect(r.entries).toHaveLength(engaus02OwnerEntries().length);
     });
   }
 });

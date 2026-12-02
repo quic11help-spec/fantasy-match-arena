@@ -23,7 +23,7 @@ export function applyReferenceRank(
   const chosen = chosenResult && entries.find(e => e.id === chosenResult.entryId);
   if (!chosen) throw new Error(`Rank ${rank} is not available for this match`);
   const winnerTeam = Number(chosen.team.replace(/\D/g, '')) || 1;
-  const extras = ownerRefundTeams(cfg.prefix, Math.max(cfg.totalTeams, winnerTeam), winnerTeam);
+  const extras = ownerRefundTeams(cfg.prefix, winnerTeam, winnerTeam); // owner team count = winning user's T number (T6 → 6 teams: 1 winner + 5 × ₹49)
   const strip = ({ userId: _u, ...e }: ContestEntry) => e as ContestEntry;
   const podium = entries.filter(e => isPodium(e.id)).map(e => e.id === chosen.id ? { ...strip(e), userId: viewerId } : strip(e));
   const rest = entries.filter(e => !isPodium(e.id) && !isExtra(e.id));
