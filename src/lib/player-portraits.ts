@@ -221,6 +221,11 @@ export function playerPortrait(name: string, playerId?: string) {
   return playerPhoto(resolvePortrait(name, playerId));
 }
 function resolvePortrait(name: string, playerId?: string) {
+  if (playerId?.startsWith('mrwbhw01-p')) {
+    // Reuse the same original faces from earlier MR-W/BH-W screenshots; Redmayne, Webb and Stafford show silhouettes in the source.
+    const file = ({ 'G Wareham': 'mrwbhw25-players/g-wareham', 'H Matthews': 'mrwbhw25-players/h-matthews', 'C Knott': 'mrwbhw25-players/c-knott', 'G Harris': 'mrwbhw25-players/g-harris', 'L Hamilton': 'mrwbhw25-players/l-hamilton', 'S Molineux': 'mrwbhw25-players/s-molineux', 'D Dottin': 'mrwssw15-players/d-dottin', 'C Tryon': 'mrwssw15-players/c-tryon' } as Record<string, string>)[name];
+    return file ? allArt[`../assets/${file}.png.asset.json`]?.default.url : undefined;
+  }
   if (playerId?.startsWith('engaus27-p')) {
     // Reuse the same original faces from earlier ENG–AUS screenshots; M Owen, J Coles and J Davies have none yet.
     const file = ({ 'J Cox': 'auseng15-players/j-cox', 'S Harper': 'auseng21-players/s-harper', 'M Marsh': 'engaus24-players/m-marsh', 'A Donald': 'engaus24-players/a-donald-clean', 'S Curran': 'engaus24-players/s-curran', 'J Overton': 'engaus24-rank2-players/j-overton', 'L Dawson': 'auseng21-players/l-dawson', 'R Meredith': 'engaus24-players/r-meredith' } as Record<string, string>)[name];
