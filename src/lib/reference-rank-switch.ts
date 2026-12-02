@@ -41,3 +41,14 @@ export function applyReferenceRank(
   ];
   return { entries: nextEntries, referenceResults: nextResults, results: nextResults.map(r => ({ ...r, payout: 0 })), chosen: { user: chosen.user, team: chosen.team, payout: chosenResult!.payout } };
 }
+
+/** Older screenshot matches of a number: its winning team shows the admin-chosen old winning (₹49 or ₹60); other teams keep their shown amount. */
+export function oldWinOverrides(entries: ContestEntry[], results: ContestResult[], viewerId: string, oldWin: 49 | 60) {
+  const out: Record<string, number> = {};
+  for (const e of entries) {
+    if (e.userId !== viewerId) continue;
+    const pay = results.find(r => r.entryId === e.id)?.payout ?? 0;
+    out[e.id] = pay > oldWin ? oldWin : pay;
+  }
+  return out;
+}
