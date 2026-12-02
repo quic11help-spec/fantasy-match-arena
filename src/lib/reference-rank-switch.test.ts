@@ -26,6 +26,6 @@ import { oldWinOverrides } from './reference-rank-switch';
 describe('old match winning', () => {
   const entries = [{ id: 'w', userId: 'v' }, { id: 'r', userId: 'v' }, { id: 'x' }] as any;
   const results = [{ entryId: 'w', payout: 192320 }, { entryId: 'r', payout: 49 }, { entryId: 'x', payout: 5000 }] as any;
-  it('winning team becomes ₹49, ₹49 teams stay', () => expect(oldWinOverrides(entries, results, 'v', 49)).toEqual({ w: 49, r: 49 }));
-  it('winning team becomes ₹60', () => expect(oldWinOverrides(entries, results, 'v', 60)).toEqual({ w: 60, r: 49 }));
+  it('winning team becomes ₹49, ₹49 teams stay', () => expect(oldWinOverrides(entries, results, 'v', 49)).toEqual({ w: 49 }));
+  it('winning team becomes ₹60', () => expect(oldWinOverrides(entries, results, 'v', 60)).toEqual({ w: 60 }));
 });

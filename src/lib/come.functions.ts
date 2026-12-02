@@ -425,13 +425,13 @@ export const adminReferenceRank = createServerFn({ method: "POST" })
     const start = Number((base.match as any)?.start) || Infinity;
     for (const c of mine ?? []) {
       const snapC = (c.final_snapshot ?? {}) as Record<string, any>;
-      const pp = { ...(snapC["presentationPayouts"] ?? {}) } as Record<string, Record<string, number>>;
+      const pp = { ...(snapC["oldWinPayouts"] ?? {}) } as Record<string, Record<string, number>>;
       if (c.id === savedId) { if (!pp[viewer.id]) continue; delete pp[viewer.id]; }
       else {
         if (!c.finalized_at || !(Number((c.match as any)?.start) < start)) continue;
-        pp[viewer.id] = oldWinOverrides(c.entries as any, (snapC["referenceResults"] ?? snapC["results"] ?? []) as any, viewer.id, data.oldWin);
+        pp[viewer.id] = oldWinOverrides(c.entries as any, (snapC["presentationPayouts"]?.[viewer.id] ? (snapC["referenceResults"] ?? snapC["results"] ?? []).map((r: any) => ({ ...r, payout: snapC["presentationPayouts"][viewer.id][r.entryId] ?? r.payout })) : (snapC["referenceResults"] ?? snapC["results"] ?? [])) as any, viewer.id, data.oldWin);
       }
-      await db.from("match_contests").update({ final_snapshot: { ...snapC, presentationPayouts: pp } }).eq("id", c.id);
+      await db.from("match_contests").update({ final_snapshot: { ...snapC, oldWinPayouts: pp } }).eq("id", c.id);
     }
     return { username: viewer.username as string | null, ...next.chosen };
   });

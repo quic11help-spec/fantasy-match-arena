@@ -67,7 +67,7 @@ export type ContestPlayer = { id: string; name: string; role?: PlayerRole; side?
 export type ContestEntry = { id: string; userId?: string; user: string; code: string; team: string; players: ContestPlayer[]; captain: string; viceCaptain: string };
 export type PlayerScore = { name: string; pts: number };
 export type ContestResult = { entryId: string; points: number | null; rank: number | null; payout: number | null };
-export type FinalSnapshot = { points: PlayerScore[]; results: ContestResult[]; referenceResults?: ContestResult[]; presentationPayouts?: Record<string, Record<string, number>>; dreamPlayerIds: string[]; capturedAt: string; simulation?: { fieldSize: number; visibleSize: number; scoreCounts: [number, number][]; firstPrize?: number } };
+export type FinalSnapshot = { points: PlayerScore[]; results: ContestResult[]; referenceResults?: ContestResult[]; presentationPayouts?: Record<string, Record<string, number>>; oldWinPayouts?: Record<string, Record<string, number>>; dreamPlayerIds: string[]; capturedAt: string; simulation?: { fieldSize: number; visibleSize: number; scoreCounts: [number, number][]; firstPrize?: number } };
 export type Contest = { id: string; match_key: string; provider_id: string | null; match: Match; title: string; prize: string; entry_fee: number; total_spots: number; entries: ContestEntry[]; private_testing: boolean; final_snapshot: FinalSnapshot | null; finalized_at: string | null; payout_config?: PayoutConfig | null };
 export const ROLES: { key: PlayerRole; label: string }[] = [{ key: "WK", label: "WICKET-KEEPERS" }, { key: "BAT", label: "BATTERS" }, { key: "AR", label: "ALL-ROUNDERS" }, { key: "BOWL", label: "BOWLERS" }];
 export function validateEntry(entry: ContestEntry) {
@@ -121,6 +121,13 @@ export function referenceRatio(contest: Contest, results: ContestResult[]) {
 }
 /** Explicit per-viewer display corrections never replace frozen payouts or wallet credits. */
 export function viewerDisplayPayouts(contest: Contest, results: ContestResult[], userId?: string): ContestResult[] {
+  const base = viewerPresentationPayouts(contest, results, userId);
+  // Admin "old matches winning" (₹49/₹60): replaces only the listed winning teams, never the team count.
+  const oldWin = userId && contest.finalized_at ? contest.final_snapshot?.oldWinPayouts?.[userId] : undefined;
+  if (!oldWin) return base;
+  return base.map(row => typeof oldWin[row.entryId] === "number" && contest.entries.some(e => e.id === row.entryId && e.userId === userId) ? { ...row, payout: oldWin[row.entryId]! } : row);
+}
+function viewerPresentationPayouts(contest: Contest, results: ContestResult[], userId?: string): ContestResult[] {
   const overrides = userId && contest.finalized_at ? contest.final_snapshot?.presentationPayouts?.[userId] : undefined;
   if (!overrides) return ajmViewerSamples(contest, results, userId);
   // Samples first, so an explicit display correction always has the final say.
