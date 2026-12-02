@@ -35,10 +35,14 @@ async function run(url: string, savedPortrait: boolean): Promise<string | null> 
   const bounds = portraitBounds(data.data, w, h);
   if (!bounds) return null;
   const fitted = document.createElement("canvas");
-  fitted.width = 240; fitted.height = 240;
+  // Size the square to the source detail (no needless upscale), so the photo is resampled only once on screen.
+  const size = Math.min(720, Math.max(160, Math.ceil(Math.max(bounds.width, bounds.height) * 1.06)));
+  fitted.width = size; fitted.height = size;
   const output = fitted.getContext("2d");
   if (!output) return null;
-  const placement = portraitPlacement(bounds.width, bounds.height);
+  output.imageSmoothingEnabled = true;
+  output.imageSmoothingQuality = "high";
+  const placement = portraitPlacement(bounds.width, bounds.height, size);
   output.drawImage(canvas, bounds.x, bounds.y, bounds.width, bounds.height, placement.x, placement.y, placement.width, placement.height);
   const blob = await new Promise<Blob | null>((r) => fitted.toBlob(r, "image/png"));
   return blob ? URL.createObjectURL(blob) : null;
