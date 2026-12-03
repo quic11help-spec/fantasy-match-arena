@@ -41,9 +41,9 @@
 - [ ] Saare logo/banner/photos/fonts naye project me upload karna, report dena
 
 ## Admin rank switch for every match (current)
-- [ ] Rank Switch panel me har screenshot match (old + new) list ho; old match par bhi rank 1/2/3 lage
-- [ ] Old match par rank lagane par uska real winning aur baaki teams ₹49 dikhe; team count winner ke T number se
-- [ ] Panel ka test + build check; owner ke number par old match ka card verify
+- [x] Rank Switch panel me har screenshot match (old + new) list ho; old match par bhi rank 1/2/3 lage
+- [x] Old match par rank lagane par uska real winning aur baaki teams ₹49 dikhe; team count winner ke T number se
+- [x] Panel ka test + build check; test account par old match ka card verify (19 Nov: ₹1,30,000 + 2 × ₹49)
 
 ## Cloud app ko project dena
-- [ ] Ek baar project Cloud app ko dene ka setup (GitHub sync) aur yahan publish ka flow samjhana
+- [ ] GitHub sync connect karna (Project settings → Git) — owner ko UI me khud karna hai; uske baad Claude repo se edit karega aur yahan publish hoga
