@@ -44,7 +44,7 @@ function TeamPage() {
   const navigate = useNavigate();
   const { data: viewer } = useQuery(userIdQuery);
   const { data: contest, isPending } = useQuery({ ...contestQuery(c), enabled: !!c });
-  const provider = contest?.provider_id ?? "";
+  const provider = contest?.provider_id || contest?.match?.providerId || "";
   const { data: apiLive = [] } = useQuery({ queryKey: ["match-points", provider], enabled: !!provider && !contest?.final_snapshot, staleTime: LIVE_POINTS_CACHE_MS, refetchInterval: LIVE_POINTS_REFRESH_MS, queryFn: () => getMatchPoints({ data: { id: provider } }) });
   const live = isSswpsw21(contest ?? undefined) ? SSWPSW21_SCORES : apiLive;
   const storedEntry = contest?.entries.find((x) => x.id === e);

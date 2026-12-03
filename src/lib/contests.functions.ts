@@ -588,6 +588,40 @@ async function finalizeUttYls15(db: Db, key: string) {
   return true;
 }
 
+/** PS-W vs BH-W 3 Dec (account 8760992146): auto-completes when provider confirms matchEnded, freezing API points + #1 board in Completed without wallet credit. */
+async function finalizePrswBhw03(db: Db, key: string) {
+  const { PRSWBHW03_LIVE, PRSWBHW03_TIERS, prswBhw03Entries, prswBhw03Results } = await import("./prswbhw03-live-reference");
+  const { data: row } = await db.from("match_contests").select("*").eq("id", PRSWBHW03_LIVE.id).maybeSingle();
+  if (!row || row.finalized_at) return false;
+  const info = (await fetch(`https://api.cricapi.com/v1/match_info?apikey=${key}&id=${PRSWBHW03_LIVE.providerId}`)
+    .then((r) => r.json()).catch(() => null)) as { status?: string; data?: FinalMatchInfo } | null;
+  const { isEnded } = await import("./cricket.functions");
+  let ended: FinalMatchInfo | null = info?.status === "success" && info.data ? info.data : null;
+  if (!ended || !isEnded(ended as never)) {
+    const { cricbuzzFinalInfo, resolveCricbuzzId } = await import("./cricbuzz");
+    const cb = await resolveCricbuzzId(PRSWBHW03_LIVE.providerId, ["Perth Scorchers Women", "Brisbane Heat Women"], ["PS-W", "BH-W"], "2026-12-03T08:00:00Z");
+    const backup = cb ? await cricbuzzFinalInfo(cb) : null;
+    if (backup && isEnded(backup as never)) ended = backup as never;
+  }
+  if (!ended || !isEnded(ended as never)) return false;
+  const points = await fetchDream11Points(PRSWBHW03_LIVE.providerId, key).catch(() => [] as PlayerScore[]);
+  const entries = prswBhw03Entries();
+  const results = prswBhw03Results({ id: PRSWBHW03_LIVE.id }, [], points, Number.MAX_SAFE_INTEGER);
+  const { autoDreamTeam } = await import("./contest-model");
+  const dreamPlayerIds = points.length ? autoDreamTeam(entries, points) : [];
+  const match = completedMatch(row.match as unknown as Match, ended);
+  const capturedAt = new Date().toISOString();
+  const up = await db.from("match_contests").update({
+    entries: entries as never,
+    match: match as never,
+    payout_config: { totalTeams: PRSWBHW03_LIVE.spots, entryFee: 49, fixedTiers: PRSWBHW03_TIERS } as never,
+    finalized_at: capturedAt,
+    final_snapshot: { points, results, dreamPlayerIds, capturedAt } as never,
+  }).eq("id", PRSWBHW03_LIVE.id).is("finalized_at", null);
+  if (up.error) throw new Error("Could not finalize PS-W vs BH-W");
+  return true;
+}
+
 /** Shared by the signed-in trigger and the scheduled job: freezes every ended contest and retries pending settlement. */
 export async function runAutoFinalize() {
     const key = process.env["CRICKETDATA_API_KEY"];
@@ -636,6 +670,11 @@ export async function runAutoFinalize() {
     }
     try {
       if (await finalizeUttYls15(supabaseAdmin, key)) finalized += 1;
+    } catch {
+      failures += 1;
+    }
+    try {
+      if (await finalizePrswBhw03(supabaseAdmin, key)) finalized += 1;
     } catch {
       failures += 1;
     }

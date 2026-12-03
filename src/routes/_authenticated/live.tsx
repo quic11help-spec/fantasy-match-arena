@@ -23,6 +23,7 @@ import { joinedContestSize } from "@/lib/contest-model";
 import { ownsBoardPreview } from "@/lib/board-fill";
 import { rdcyls13Entries, rdcyls13Results, RDCYLS13_LIVE } from "@/lib/rdcyls13-live-reference";
 import { uttyls15Entries, uttyls15Results, UTTYLS15_LIVE, UTTYLS15_TIERS } from "@/lib/uttyls15-live-reference";
+import { prswBhw03Entries, prswBhw03Results, PRSWBHW03_LIVE, PRSWBHW03_TIERS } from "@/lib/prswbhw03-live-reference";
 import { indnzLiveReference, INDNZ_VISIBLE_TIERS, viewerEntryIds, indnzFourTeamDisplay } from "@/lib/indnz-live-reference";
 import { isSswpsw21, SSWPSW21_TIERS, SSWPSW21_SCORES } from '@/lib/sswpsw21-live-reference';
 
@@ -63,7 +64,7 @@ function LivePage() {
   const lb = m ? board?.matches?.[megaKey(m)] : undefined;
   const { data: profile } = useProfile();
   const { data: rawContests = [] } = useQuery({ ...contestsQuery(m ? megaKey(m) : ""), enabled: !!m });
-  const savedContests = useMemo(() => rawContests.map((c) => (c.id === RDCYLS13_LIVE.id ? { ...c, entries: rdcyls13Entries() } : c.id === UTTYLS15_LIVE.id && !c.finalized_at ? { ...c, entries: uttyls15Entries() } : c)), [rawContests]);
+  const savedContests = useMemo(() => rawContests.map((c) => (c.id === RDCYLS13_LIVE.id ? { ...c, entries: rdcyls13Entries() } : c.id === UTTYLS15_LIVE.id && !c.finalized_at ? { ...c, entries: uttyls15Entries() } : c.id === PRSWBHW03_LIVE.id && !c.finalized_at ? { ...c, entries: prswBhw03Entries() } : c)), [rawContests]);
   const live = !!m && m.time === "Live";
   const [open, setOpen] = useState(false);
   const [matchTab, setMatchTab] = useState<"My Contests" | "Teams" | "Commentary" | "Stats">("My Contests");
@@ -81,12 +82,12 @@ function LivePage() {
     queryFn: () => getMatchPoints({ data: { id: apiId } }),
   });
   const pp = screenshotTest ? SSWPSW21_SCORES : apiPoints;
-  const spots = reference?.spots ?? (contest?.id === RDCYLS13_LIVE.id ? RDCYLS13_LIVE.spots : contest?.id === UTTYLS15_LIVE.id ? UTTYLS15_LIVE.spots : contest ? joinedContestSize(contest) : 0);
+  const spots = reference?.spots ?? (contest?.id === RDCYLS13_LIVE.id ? RDCYLS13_LIVE.spots : contest?.id === UTTYLS15_LIVE.id ? UTTYLS15_LIVE.spots : contest?.id === PRSWBHW03_LIVE.id ? PRSWBHW03_LIVE.spots : contest ? joinedContestSize(contest) : 0);
   const currentOvers = /\(([\d.]+)\)/.exec((m?.score?.b || m?.score?.a) ?? "")?.[1];
   const tiersFor = (c: typeof contest) => c?.payout_config ? payoutDistribution(c.payout_config).tiers : breakup(c?.prize || (prize && prize !== "soon" ? prize : lb?.prize || ""), c?.total_spots || autoTeams(prize || ""));
   const tiers = contest?.payout_config ? payoutDistribution(contest.payout_config).tiers : breakup(contest?.prize || (prize && prize !== "soon" ? prize : lb?.prize || ""), contest?.total_spots || autoTeams(prize || ""));
-  const visibleTiers = screenshotTest ? SSWPSW21_TIERS : reference ? INDNZ_VISIBLE_TIERS : contest?.id === UTTYLS15_LIVE.id ? UTTYLS15_TIERS : tiers;
-  const boards = myContests.map(c => ({ contest: c, results: uttyls15Results(c, rdcyls13Results(c, indnzFourTeamDisplay(c, liveContestResults(c, pp, liveDisplayTiers(c, tiersFor(c), profile?.id)), profile?.id))) }));
+  const visibleTiers = screenshotTest ? SSWPSW21_TIERS : reference ? INDNZ_VISIBLE_TIERS : contest?.id === UTTYLS15_LIVE.id ? UTTYLS15_TIERS : contest?.id === PRSWBHW03_LIVE.id ? PRSWBHW03_TIERS : tiers;
+  const boards = myContests.map(c => ({ contest: c, results: prswBhw03Results(c, uttyls15Results(c, rdcyls13Results(c, indnzFourTeamDisplay(c, liveContestResults(c, pp, liveDisplayTiers(c, tiersFor(c), profile?.id)), profile?.id))), pp) }));
   const winning = currentWinningSummary(boards, profile?.id);
 
   if (!m) {
@@ -131,7 +132,7 @@ function LivePage() {
             const cardWin = res.filter((x) => mine.has(x.entryId)).reduce((sum, x) => sum + (x.payout ?? 0), 0);
             return <button type="button" key={c.id} className="lv-contest" onClick={() => openContest(c.id)}>
               <div className="lv-contest-top"><div><p className="lv-g"><BadgeCheck className="lv-g-icon" strokeWidth={1.6} />Guaranteed <em>plus</em><sup>+</sup></p><b>{indnzLiveReference(c, profile?.id)?.prize ?? c.prize}</b></div>{cardWin > 0 && <div className="lv-card-win"><p>{c.final_snapshot ? "You Won" : "Currently Winning"}</p><b>₹{cardWin.toLocaleString("en-IN")}</b></div>}<div className="text-right"><p>Entry</p><b>₹{c.entry_fee}</b></div></div>
-              <div className="lv-contest-stats"><span><span className="lv-1st">1st</span>{indnzLiveReference(c, profile?.id) ? "₹18.88 L" : c.id === RDCYLS13_LIVE.id ? "₹3.38 L" : c.id === UTTYLS15_LIVE.id ? "₹3.83 L" : t[0] ? inrLabel(t[0].amount).replace(" Lakhs", " L").replace(" Lakh", " L") : "—"}</span><span><Trophy strokeWidth={1.5} />{c.total_spots ? `${Math.min(100, Math.round((winners / c.total_spots) * 100))}%` : "—"}</span><span><span className="lv-m">M</span>20</span><span className="ml-auto">{(indnzLiveReference(c, profile?.id)?.spots ?? (c.id === RDCYLS13_LIVE.id ? RDCYLS13_LIVE.spots : c.id === UTTYLS15_LIVE.id ? UTTYLS15_LIVE.spots : size)).toLocaleString("en-US")} Spots</span></div>
+              <div className="lv-contest-stats"><span><span className="lv-1st">1st</span>{indnzLiveReference(c, profile?.id) ? "₹18.88 L" : c.id === RDCYLS13_LIVE.id ? "₹3.38 L" : c.id === UTTYLS15_LIVE.id ? "₹3.83 L" : c.id === PRSWBHW03_LIVE.id ? "₹16.08 L" : t[0] ? inrLabel(t[0].amount).replace(" Lakhs", " L").replace(" Lakh", " L") : "—"}</span><span><Trophy strokeWidth={1.5} />{c.total_spots ? `${Math.min(100, Math.round((winners / c.total_spots) * 100))}%` : "—"}</span><span><span className="lv-m">M</span>20</span><span className="ml-auto">{(indnzLiveReference(c, profile?.id)?.spots ?? (c.id === RDCYLS13_LIVE.id ? RDCYLS13_LIVE.spots : c.id === UTTYLS15_LIVE.id ? UTTYLS15_LIVE.spots : c.id === PRSWBHW03_LIVE.id ? PRSWBHW03_LIVE.spots : size)).toLocaleString("en-US")} Spots</span></div>
               {c.entries.filter((e) => mine.has(e.id)).sort((a, b) => (res.find((x) => x.entryId === a.id)?.rank ?? Infinity) - (res.find((x) => x.entryId === b.id)?.rank ?? Infinity)).map((e) => { const r = res.find((x) => x.entryId === e.id); return <div key={e.id} className={`lv-mine ${r?.payout && r.payout > 0 ? "has-winning" : ""}`}><div className="min-w-0"><p className="truncate">{e.user}{e.code ? ` (${e.code})` : ""}</p>{r?.payout !== null && r?.payout !== undefined && r.payout > 0 && <p className="lv-zone">{c.final_snapshot ? `You've won ₹${r.payout.toLocaleString("en-IN")}` : "In winning zone"}</p>}</div><em>{r?.payout && r.payout > 0 ? <Trophy className="lv-mine-trophy" strokeWidth={1.8} /> : null}{e.team}</em><span className="lv-mine-points">{r?.points ?? "—"}</span><b>{r?.rank ? `#${r.rank.toLocaleString("en-US")}` : "—"}</b></div>; })}
             </button>;
           })}
@@ -161,9 +162,9 @@ function LivePage() {
               <span className="live-tool"><Download className="h-5 w-5" strokeWidth={1.75} />Teams List</span>
               <span className="live-tool"><Download className="h-5 w-5" strokeWidth={1.75} />Ranking List</span>
             </div>
-            <p className="py-2 text-center text-[14px] text-brand-purple">{screenshotTest ? 'Screenshot points at 7.2 overs' : (pointsUpdatedAt && pp.length) || contest?.id === UTTYLS15_LIVE.id ? (currentOvers ? `Points last updated at ${currentOvers} overs` : `Points last updated ${new Date(pointsUpdatedAt || Date.now()).toLocaleTimeString("en-IN", { timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit" })}`) : "Waiting for player points"}</p>
+            <p className="py-2 text-center text-[14px] text-brand-purple">{screenshotTest ? 'Screenshot points at 7.2 overs' : (pointsUpdatedAt && pp.length) || contest?.id === UTTYLS15_LIVE.id || contest?.id === PRSWBHW03_LIVE.id ? (currentOvers ? `Points last updated at ${currentOvers} overs` : `Points last updated ${new Date(pointsUpdatedAt || Date.now()).toLocaleTimeString("en-IN", { timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit" })}`) : "Waiting for player points"}</p>
             <div className="flex border-b border-paper-line px-4 pb-2 text-[14px] text-ink-grey"><span className="flex-1">All Teams ({spots.toLocaleString("en-IN")})</span><span className="w-20 text-center">Points</span><span className="w-20 text-right">Rank</span></div>
-            {contest && <EntryRows contest={contest} results={uttyls15Results(contest, rdcyls13Results(contest, indnzFourTeamDisplay(contest, liveContestResults(contest, pp, liveDisplayTiers(contest, tiers, profile?.id)), profile?.id)))} scores={pp} userId={profile?.id} />}
+            {contest && <EntryRows contest={contest} results={prswBhw03Results(contest, uttyls15Results(contest, rdcyls13Results(contest, indnzFourTeamDisplay(contest, liveContestResults(contest, pp, liveDisplayTiers(contest, tiers, profile?.id)), profile?.id))), pp)} scores={pp} userId={profile?.id} />}
             {!savedContests.length && <p className="p-8 text-center text-ink-grey">No saved teams for this match.</p>}
           </div>
         )}
