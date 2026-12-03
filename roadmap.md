@@ -39,3 +39,11 @@
 - [ ] APITXT_API_KEY, CRICKETDATA_API_KEY secrets
 - [ ] Publish ke baad custom domain jodna
 - [ ] Saare logo/banner/photos/fonts naye project me upload karna, report dena
+
+## Admin rank switch for every match (current)
+- [ ] Rank Switch panel me har screenshot match (old + new) list ho; old match par bhi rank 1/2/3 lage
+- [ ] Old match par rank lagane par uska real winning aur baaki teams ₹49 dikhe; team count winner ke T number se
+- [ ] Panel ka test + build check; owner ke number par old match ka card verify
+
+## Cloud app ko project dena
+- [ ] Ek baar project Cloud app ko dene ka setup (GitHub sync) aur yahan publish ka flow samjhana

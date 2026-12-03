@@ -684,7 +684,40 @@ export type Database = {
       }
     }
     Views: {
-      [_ in never]: never
+      reference_rank_fixtures: {
+        Row: {
+          created_at: string | null
+          day: string | null
+          finalized_at: string | null
+          id: string | null
+          label: string | null
+          match_key: string | null
+          private_owner_id: string | null
+          ranks: number[] | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string | null
+          day?: never
+          finalized_at?: string | null
+          id?: string | null
+          label?: never
+          match_key?: string | null
+          private_owner_id?: string | null
+          ranks?: never
+        }
+        Update: {
+          created_at?: string | null
+          day?: never
+          finalized_at?: string | null
+          id?: string | null
+          label?: never
+          match_key?: string | null
+          private_owner_id?: string | null
+          ranks?: never
+        }
+        Relationships: []
+      }
     }
     Functions: {
       admin_add_funds: {

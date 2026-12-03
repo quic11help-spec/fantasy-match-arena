@@ -386,27 +386,53 @@ export const saveOwnBank = createServerFn({ method: "POST" })
   });
 
 /** Screenshot rank switch: shows the chosen rank (1/2/3) on any number; display-only, never touches wallets. */
+/** Every completed screenshot match the rank switch can use, newest first, one row per fixture. */
+export const adminReferenceRankMatches = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .handler(async ({ context }) => {
+    await assertAdmin(context);
+    const db = await admin();
+    const { data, error } = await db.from("reference_rank_fixtures")
+      .select("id, match_key, label, day, ranks")
+      .order("finalized_at", { ascending: false })
+      .limit(200);
+    if (error) throw new Error("Could not load the match list");
+    const seen = new Set<string>();
+    const matches: { id: string; label: string; ranks: number[] }[] = [];
+    for (const row of data ?? []) {
+      const key = String(row.match_key ?? row.id);
+      const ranks = ((row.ranks ?? []) as number[]).filter(r => r === 1 || r === 2 || r === 3);
+      if (!ranks.length || seen.has(key)) continue;
+      seen.add(key);
+      matches.push({ id: row.id as string, label: `${row.label} · ${row.day}`, ranks });
+    }
+    return { matches };
+  });
+
 export const adminReferenceRank = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .validator((d: { baseId: string; phone: string; rank: number; oldWin?: number }) =>
     z.object({ baseId: z.string().uuid(), phone: z.string().regex(/^\d{10}$/), rank: z.union([z.literal(1), z.literal(2), z.literal(3)]), oldWin: z.union([z.literal(49), z.literal(60)]).default(49) }).parse(d))
   .handler(async ({ data, context }) => {
     await assertAdmin(context);
-    const { rankSwitchMatch, applyReferenceRank } = await import("./reference-rank-switch");
-    const cfg = rankSwitchMatch(data.baseId);
-    if (!cfg) throw new Error("This match does not support rank switching");
+    const { applyReferenceRank, oldWinOverrides } = await import("./reference-rank-switch");
     const db = await admin();
     const { data: viewer } = await db.from("profiles").select("id, username").eq("phone", data.phone).maybeSingle();
     if (!viewer) throw new Error("No account with this number");
-    const { data: base, error } = await db.from("match_contests").select("*").eq("id", cfg.baseId).single();
-    if (error || !base) throw new Error("Match not found");
+    const { data: picked, error } = await db.from("match_contests").select("*").eq("id", data.baseId).single();
+    if (error || !picked) throw new Error("Match not found");
+    if (!picked.private_testing || !picked.finalized_at) throw new Error("This match is not a completed screenshot match");
+    // One fixture can hold one row per account: prefer the row this number already owns so the switch lands in place.
+    const { data: owned } = await db.from("match_contests").select("*")
+      .eq("match_key", picked.match_key).eq("private_owner_id", viewer.id).eq("private_testing", true).limit(1).maybeSingle();
+    const base = owned ?? picked;
     const snap = (base.final_snapshot ?? {}) as Record<string, any>;
-    const next = applyReferenceRank(base.entries as any, (snap["referenceResults"] ?? []) as any, cfg, data.rank as 1 | 2 | 3, viewer.id);
+    const next = applyReferenceRank(base.entries as any, (snap["referenceResults"] ?? []) as any, { rank: data.rank as 1 | 2 | 3, viewerId: viewer.id });
     const isBaseViewer = viewer.id === base.private_owner_id;
-    const finalSnapshot = { ...snap, results: next.results, referenceResults: next.referenceResults, ...(isBaseViewer ? {} : { referenceBaseId: cfg.baseId }) };
-    let savedId = cfg.baseId;
+    const finalSnapshot = { ...snap, results: next.results, referenceResults: next.referenceResults, ...(isBaseViewer ? {} : { referenceBaseId: base.id }) };
+    let savedId = base.id;
     if (isBaseViewer) {
-      const { error: upErr } = await db.from("match_contests").update({ entries: next.entries, final_snapshot: finalSnapshot }).eq("id", cfg.baseId);
+      const { error: upErr } = await db.from("match_contests").update({ entries: next.entries, final_snapshot: finalSnapshot }).eq("id", base.id);
       if (upErr) throw new Error("Could not save");
     } else {
       const matchKey = `${base.match_key}:${viewer.id}`;
@@ -420,7 +446,6 @@ export const adminReferenceRank = createServerFn({ method: "POST" })
       savedId = saved.id;
     }
     // Owner rule: once a match is set, this number's older screenshot matches show the chosen old winning (₹49/₹60). Display-only.
-    const { oldWinOverrides } = await import("./reference-rank-switch");
     const { data: mine } = await db.from("match_contests").select("id, entries, final_snapshot, match, finalized_at").eq("private_testing", true).contains("entries", [{ userId: viewer.id }]);
     const start = Number((base.match as any)?.start) || Infinity;
     for (const c of mine ?? []) {

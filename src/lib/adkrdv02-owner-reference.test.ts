@@ -1,6 +1,6 @@
 import { describe,it,expect } from 'vitest';
 import { ADKRDV02_OWNER,ADKRDV02_ROSTERS,adkrdv02OwnerEntries,adkrdv02OwnerResults,adkrdv02OwnerTeam } from './adkrdv02-owner-reference';
-import { applyReferenceRank, rankSwitchMatch } from './reference-rank-switch';
+import { applyReferenceRank } from './reference-rank-switch';
 import { contribution } from './contest-model';
 const V='00000000-0000-4000-8000-000000000002';
 describe('ADKR–DV 2 Dec owner screenshot',()=>{
@@ -16,5 +16,5 @@ describe('ADKR–DV 2 Dec owner screenshot',()=>{
   });
  }
  it('base: owner T18 wins, other 17 teams show 49',()=>{const mine=adkrdv02OwnerEntries().filter(e=>e.userId===ADKRDV02_OWNER.ownerId);expect(mine).toHaveLength(18);expect(adkrdv02OwnerResults().filter(x=>x.entryId.startsWith('adkrdv02-owner-t')).every(x=>x.payout===49)).toBe(true);});
- it('rank switch gives T1 winners exactly one team',()=>{const cfg=rankSwitchMatch(ADKRDV02_OWNER.id)!;for(const rank of [2,3] as const){const r=applyReferenceRank(adkrdv02OwnerEntries(),adkrdv02OwnerResults(),cfg,rank,V);expect(r.entries.filter(e=>e.userId===V)).toHaveLength(1);}});
+ it('rank switch gives T1 winners exactly one team',()=>{for(const rank of [2,3] as const){const r=applyReferenceRank(adkrdv02OwnerEntries(),adkrdv02OwnerResults(),{rank,viewerId:V});expect(r.entries.filter(e=>e.userId===V)).toHaveLength(1);}});
 });
