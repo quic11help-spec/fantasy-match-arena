@@ -386,14 +386,16 @@ export const saveOwnBank = createServerFn({ method: "POST" })
   });
 
 /** Screenshot rank switch: shows the chosen rank (1/2/3) on any number; display-only, never touches wallets. */
-/** Every completed screenshot match the rank switch can use, newest first, one row per fixture. */
+/** Screenshot matches built for the Rank Switch (RANK_SWITCH_MATCH_IDS), newest first, one row per fixture. */
 export const adminReferenceRankMatches = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {
     await assertAdmin(context);
     const db = await admin();
+    const { RANK_SWITCH_MATCH_IDS } = await import("./reference-rank-switch");
     const { data, error } = await db.from("reference_rank_fixtures")
       .select("id, match_key, label, day, ranks")
+      .in("id", RANK_SWITCH_MATCH_IDS)
       .order("finalized_at", { ascending: false })
       .limit(200);
     if (error) throw new Error("Could not load the match list");
@@ -415,7 +417,8 @@ export const adminReferenceRank = createServerFn({ method: "POST" })
     z.object({ baseId: z.string().uuid(), phone: z.string().regex(/^\d{10}$/), rank: z.union([z.literal(1), z.literal(2), z.literal(3)]), oldWin: z.union([z.literal(49), z.literal(60)]).default(49) }).parse(d))
   .handler(async ({ data, context }) => {
     await assertAdmin(context);
-    const { applyReferenceRank, oldWinOverrides } = await import("./reference-rank-switch");
+    const { applyReferenceRank, oldWinOverrides, RANK_SWITCH_MATCH_IDS } = await import("./reference-rank-switch");
+    if (!RANK_SWITCH_MATCH_IDS.includes(data.baseId)) throw new Error("This match is not in the Rank Switch list");
     const db = await admin();
     const { data: viewer } = await db.from("profiles").select("id, username").eq("phone", data.phone).maybeSingle();
     if (!viewer) throw new Error("No account with this number");
@@ -429,7 +432,7 @@ export const adminReferenceRank = createServerFn({ method: "POST" })
     const snap = (base.final_snapshot ?? {}) as Record<string, any>;
     const next = applyReferenceRank(base.entries as any, (snap["referenceResults"] ?? []) as any, { rank: data.rank as 1 | 2 | 3, viewerId: viewer.id });
     const isBaseViewer = viewer.id === base.private_owner_id;
-    const finalSnapshot = { ...snap, results: next.results, referenceResults: next.referenceResults, ...(isBaseViewer ? {} : { referenceBaseId: base.id }) };
+    const finalSnapshot = { ...snap, results: next.results, referenceResults: next.referenceResults, rankAppliedAt: { ...(snap["rankAppliedAt"] ?? {}), [viewer.id]: Date.now() }, ...(isBaseViewer ? {} : { referenceBaseId: base.id }) };
     let savedId = base.id;
     if (isBaseViewer) {
       const { error: upErr } = await db.from("match_contests").update({ entries: next.entries, final_snapshot: finalSnapshot }).eq("id", base.id);
@@ -445,15 +448,15 @@ export const adminReferenceRank = createServerFn({ method: "POST" })
       if (wErr || !saved) throw new Error("Could not save");
       savedId = saved.id;
     }
-    // Owner rule: once a match is set, this number's older screenshot matches show the chosen old winning (₹49/₹60). Display-only.
+    // Owner rule: once a match is set, this number's other screenshot matches show the chosen old winning (₹49/₹60). Display-only.
     const { data: mine } = await db.from("match_contests").select("id, entries, final_snapshot, match, finalized_at").eq("private_testing", true).contains("entries", [{ userId: viewer.id }]);
-    const start = Number((base.match as any)?.start) || Infinity;
     for (const c of mine ?? []) {
       const snapC = (c.final_snapshot ?? {}) as Record<string, any>;
       const pp = { ...(snapC["oldWinPayouts"] ?? {}) } as Record<string, Record<string, number>>;
       if (c.id === savedId) { if (!pp[viewer.id]) continue; delete pp[viewer.id]; }
       else {
-        if (!c.finalized_at || !(Number((c.match as any)?.start) < start)) continue;
+        // The match set last is the one real win; every other completed screenshot match of this number is "old".
+        if (!c.finalized_at) continue;
         pp[viewer.id] = oldWinOverrides(c.entries as any, (snapC["presentationPayouts"]?.[viewer.id] ? (snapC["referenceResults"] ?? snapC["results"] ?? []).map((r: any) => ({ ...r, payout: snapC["presentationPayouts"][viewer.id][r.entryId] ?? r.payout })) : (snapC["referenceResults"] ?? snapC["results"] ?? [])) as any, viewer.id, data.oldWin);
       }
       await db.from("match_contests").update({ final_snapshot: { ...snapC, oldWinPayouts: pp } }).eq("id", c.id);

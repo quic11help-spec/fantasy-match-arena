@@ -1,5 +1,13 @@
 import type { ContestEntry, ContestResult } from './contest-model';
 import { ownerRefundTeams } from './owner-refund-teams';
+import { ENGAUS02_OWNER } from './engaus02-owner-reference';
+import { ADKRDV02_OWNER } from './adkrdv02-owner-reference';
+
+/**
+ * Matches the admin Rank Switch lists: only screenshot matches built on the owner's request with rank 1/2/3 teams.
+ * Older matches stay out because their rank 2/3 teams were never supplied. Add every new screenshot match here.
+ */
+export const RANK_SWITCH_MATCH_IDS: string[] = [ENGAUS02_OWNER.id, ADKRDV02_OWNER.id];
 
 /**
  * Admin rank switch for screenshot reference matches (display-only).
